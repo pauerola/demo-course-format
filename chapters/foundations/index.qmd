@@ -1,0 +1,42 @@
+# Python foundations {#sec-foundations}
+
+::: section-question
+How do I tell a computer what to do?
+:::
+
+::: section-meta
+1 worksheet
+:::
+
+::: {.callout-tip .key-points title="In short"}
+- A program is a list of precise instructions, which the computer follows one by one.
+- Variables store data: numbers, strings, booleans, lists and dictionaries.
+- `if` statements choose which code to run, and `for` and `while` loops repeat it.
+- Error messages are there to help. Start reading them from the last line.
+:::
+
+By the end of this chapter you will be able to write and run simple programs in a notebook.
+
+{{< include _what-is-programming.qmd >}}
+
+{{< include _hello-python.qmd >}}
+
+{{< include _variables.qmd >}}
+
+{{< include _data-types.qmd >}}
+
+{{< include _operators.qmd >}}
+
+{{< include _lists.qmd >}}
+
+{{< include _dictionaries.qmd >}}
+
+{{< include _control-structures.qmd >}}
+
+{{< include _if-statements.qmd >}}
+
+{{< include _for-loops.qmd >}}
+
+{{< include _while-loops.qmd >}}
+
+{{< include _worksheet.qmd >}}

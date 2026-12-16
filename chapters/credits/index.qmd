@@ -1,0 +1,25 @@
+# Credits {.unnumbered}
+
+This book has been developed by the [Jean Golding Institute](https://www.bristol.ac.uk/golding/), University of Bristol. © [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/).
+
+It brings together four of our courses: Introduction to Python (parts 1 and 2) and Introduction to Data Analysis in Python (parts 1 and 2). They are based on materials written by Christopher Woods ([Beginning Python](https://chryswoods.com/beginning_python/) and [Intermediate Python](https://chryswoods.com/intermediate_python/)) and by Matt Williams ([Beginning Python](https://milliams.com/courses/beginning_python/), [Intermediate Python](https://milliams.com/courses/intermediate_python/) and [Introduction to Data Analysis in Python](https://milliams.com/courses/data_analysis_python/)), and developed over many years at the University's Advanced Computing Research Centre.
+
+## Contributors
+
+- Christopher Woods
+- Matt Williams
+- Léo Gorman
+- James Thomas
+- Pau Erola
+- Dan Lawson
+
+## Research advocates
+
+- Zhiyuan Xu
+- Zhengzhe Peng
+- Winfred Gatua
+- Vaishnudebi Dutta
+- Ruolin Wu
+- Catherine Upex
+- Bryony Clifton
+- Boyi Li

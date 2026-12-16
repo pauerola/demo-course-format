@@ -1,0 +1,38 @@
+# Writing reusable code {#sec-reusable-code}
+
+::: section-question
+How do I stop copying and pasting my code?
+:::
+
+::: section-meta
+1 project and 1 worksheet
+:::
+
+::: {.callout-tip .key-points title="In short"}
+- Functions package code so that you can use it again with different inputs.
+- Modules are files of functions. You can import the ones that come with Python, or write your own.
+- f-strings and list comprehensions make code shorter and easier to read.
+- Exceptions stop a program when something is wrong, so that mistakes can't go unnoticed.
+:::
+
+By the end of this chapter you will be able to organise your code into functions and modules, and check that it works.
+
+{{< include _writing-functions.qmd >}}
+
+{{< include _arguments.qmd >}}
+
+{{< include _built-in-functions.qmd >}}
+
+{{< include _importing-modules.qmd >}}
+
+{{< include _your-own-modules.qmd >}}
+
+{{< include _f-strings.qmd >}}
+
+{{< include _list-comprehensions.qmd >}}
+
+{{< include _errors.qmd >}}
+
+{{< include _morse-code.qmd >}}
+
+{{< include _worksheet.qmd >}}

@@ -1,0 +1,642 @@
+## Practice: Morse code
+
+In this project you will write some Python code which converts to and from [Morse code](https://simple.wikipedia.org/wiki/Morse_code), using everything in this chapter. Each step builds on the one before, so don't skip any.
+
+### Encode a message
+
+::: {.callout-note .exercise title="Exercise"}
+Copy the following code into a notebook code cell and run the cell:
+
+```{python}
+#| output: false
+letter_to_morse = {
+    'a':'.-', 'b':'-...', 'c':'-.-.', 'd':'-..', 'e':'.', 'f':'..-.', 
+    'g':'--.', 'h':'....', 'i':'..', 'j':'.---', 'k':'-.-', 'l':'.-..', 'm':'--', 
+    'n':'-.', 'o':'---', 'p':'.--.', 'q':'--.-', 'r':'.-.', 's':'...', 't':'-',
+    'u':'..-', 'v':'...-', 'w':'.--', 'x':'-..-', 'y':'-.--', 'z':'--..',
+    '0':'-----', '1':'.----', '2':'..---', '3':'...--','4':'....-',
+    '5':'.....', '6':'-....', '7':'--...', '8':'---..','9':'----.', ' ':'/'
+}
+
+message = "please help"
+
+# `morse` is a list which will eventually contain the 
+# strings for each morse code letter in the message.
+morse = []
+
+for letter in message:
+  morse_letter = letter_to_morse[letter]
+  morse.append(morse_letter)
+
+# We need to join together Morse code letters with spaces
+morse_message = " ".join(morse)
+  
+print(f"Incoming message: {message}")
+print(f"   Morse encoded: {morse_message}")
+```
+
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+The following code should be put into a notebook code cell and run:
+```{python}
+letter_to_morse = {
+    'a':'.-', 'b':'-...', 'c':'-.-.', 'd':'-..', 'e':'.', 'f':'..-.', 
+    'g':'--.', 'h':'....', 'i':'..', 'j':'.---', 'k':'-.-', 'l':'.-..', 'm':'--', 
+    'n':'-.', 'o':'---', 'p':'.--.', 'q':'--.-', 'r':'.-.', 's':'...', 't':'-',
+    'u':'..-', 'v':'...-', 'w':'.--', 'x':'-..-', 'y':'-.--', 'z':'--..',
+    '0':'-----', '1':'.----', '2':'..---', '3':'...--', '4':'....-',
+    '5':'.....', '6':'-....', '7':'--...', '8':'---..', '9':'----.', ' ':'/'
+}
+
+message = "please help"
+
+# `morse` is a list which will eventually contain the 
+# strings for each morse code letter in the message.
+morse = []
+
+for letter in message:
+    morse_letter = letter_to_morse[letter]
+    morse.append(morse_letter)
+
+# We need to join together Morse code letters with spaces
+morse_message = " ".join(morse)
+
+print(f"Incoming message: {message}")
+print(f"   Morse encoded: {morse_message}")
+```
+:::
+
+### Deal with capital letters
+
+::: {.callout-note .exercise title="Exercise"}
+Change the message to use both upper and lower case letters:
+
+```python
+message = "SOS We have hit an iceberg and need help quickly"
+```
+
+When you now run the code you will find that it gives you a `KeyError`. This is because it is looking for an upper case "S" in the dictionary `letter_to_morse` and not finding one (dictionary keys are case-sensitive).
+
+Read through the documentation for the [string methods](https://docs.python.org/3/library/stdtypes.html#string-methods) to find one that might help convert the letter you have into one that matches the keys in the dictionary. You should be able to add a single line of code in the loop straight after `for letter in message:`.
+
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+The function [`str.lower`](https://docs.python.org/3/library/stdtypes.html#str.lower) gives you back a copy of the string, but all made into lower case.
+
+In our situation, the first letter is "S" and so `letter.lower()` will give us `"s"`.
+
+```{python}
+letter_to_morse = {
+    'a':'.-', 'b':'-...', 'c':'-.-.', 'd':'-..', 'e':'.', 'f':'..-.', 
+    'g':'--.', 'h':'....', 'i':'..', 'j':'.---', 'k':'-.-', 'l':'.-..', 'm':'--', 
+    'n':'-.', 'o':'---', 'p':'.--.', 'q':'--.-', 'r':'.-.', 's':'...', 't':'-',
+    'u':'..-', 'v':'...-', 'w':'.--', 'x':'-..-', 'y':'-.--', 'z':'--..',
+    '0':'-----', '1':'.----', '2':'..---', '3':'...--', '4':'....-',
+    '5':'.....', '6':'-....', '7':'--...', '8':'---..', '9':'----.', ' ':'/'
+}
+
+message = "SOS We have hit an iceberg and need help quickly"
+
+morse = []
+
+for letter in message:
+    letter = letter.lower()  #  ← We have added this line of code
+    morse_letter = letter_to_morse[letter]
+    morse.append(morse_letter)
+
+morse_message = " ".join(morse)
+
+print(f"Incoming message: {message}")
+print(f"   Morse encoded: {morse_message}")
+```
+:::
+
+### Turn the encoder into a function
+
+::: {.callout-note .exercise title="Exercise"}
+Take your encoding code and edit it so that the part that does the conversion is moved into a function called `encode`. The function should take one argument and return the encoded morse string.
+
+To be more explicit, replace the following lines of code:
+
+```python
+morse = []
+
+for letter in message:
+    letter = letter.lower()
+    morse_letter = letter_to_morse[letter]
+    morse.append(morse_letter)
+
+morse_message = " ".join(morse)
+```
+
+with:
+
+```python
+def encode(message):
+    ...
+    
+    return ...
+
+morse_message = encode(message)
+```
+
+where the `...` should be replaced with the code to do the conversion and the variable to be returned.
+
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+We add a new function called `encode` which takes the exact code as before but with three changes:
+
+1. `def encode(message):` added to the beginning
+2. The code is indented by four spaces
+3. `return morse_message` added to the end
+
+We then call our function with `morse_message = encode(message)`
+
+```{python}
+letter_to_morse = {'a':'.-', 'b':'-...', 'c':'-.-.', 'd':'-..', 'e':'.', 'f':'..-.', 
+                   'g':'--.', 'h':'....', 'i':'..', 'j':'.---', 'k':'-.-', 'l':'.-..', 'm':'--', 
+                   'n':'-.', 'o':'---', 'p':'.--.', 'q':'--.-', 'r':'.-.', 's':'...', 't':'-',
+                   'u':'..-', 'v':'...-', 'w':'.--', 'x':'-..-', 'y':'-.--', 'z':'--..',
+                   '0':'-----', '1':'.----', '2':'..---', '3':'...--', '4':'....-',
+                   '5':'.....', '6':'-....', '7':'--...', '8':'---..', '9':'----.',
+                   ' ':'/'}
+
+message = "SOS We have hit an iceberg and need help quickly"
+
+def encode(message):
+    morse = []
+
+    for letter in message:
+        letter = letter.lower()
+        morse_letter = letter_to_morse[letter]
+        morse.append(morse_letter)
+
+    morse_message = " ".join(morse)
+    
+    return morse_message
+
+morse_message = encode(message)
+
+print(f"Incoming message: {message}")
+print(f"   Morse encoded: {morse_message}")
+```
+:::
+
+### Write a decoder
+
+::: {.callout-note .exercise title="Exercise"}
+- Code to decode morse to English is given below:
+  ```python
+  letter_to_morse = {
+      'a':'.-', 'b':'-...', 'c':'-.-.', 'd':'-..', 'e':'.', 'f':'..-.', 
+      'g':'--.', 'h':'....', 'i':'..', 'j':'.---', 'k':'-.-', 'l':'.-..', 'm':'--', 
+      'n':'-.', 'o':'---', 'p':'.--.', 'q':'--.-', 'r':'.-.', 's':'...', 't':'-',
+      'u':'..-', 'v':'...-', 'w':'.--', 'x':'-..-', 'y':'-.--', 'z':'--..',
+      '0':'-----', '1':'.----', '2':'..---', '3':'...--', '4':'....-',
+      '5':'.....', '6':'-....', '7':'--...', '8':'---..', '9':'----.', ' ':'/'
+  }
+
+  # We need to invert the dictionary. This will create a dictionary
+  # that can go from the morse back to the letter
+  morse_to_letter = {}
+  for letter in letter_to_morse:
+      morse = letter_to_morse[letter]
+      morse_to_letter[morse] = letter
+
+  message = "... --- ... / .-- . / .... .- ...- . / .... .. - / .- -. / .. -.-. . -... . .-. --. / .- -. -.. / -. . . -.. / .... . .-.. .--. / --.- ..- .. -.-. -.- .-.. -.--"
+
+  english = []
+
+  # Now we cannot read by letter. We know that morse letters are
+  # separated by a space, so we split the morse string by spaces
+  morse_letters = message.split(" ")
+
+  for letter in morse_letters:
+      english.append(morse_to_letter[letter])
+
+  # Rejoin, but now we don't need to add any spaces
+  english_message = "".join(english)
+  
+  print(english_message)
+  ```
+- Edit this so that the part that does the conversion (everything from `english = []` to `"".join(english)`) is moved into a function. The function should take one argument, `message` and return the decoded english message. 
+
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+Here we make the same changes as with the previous code cell:
+
+1. `def decode(message):` added to the beginning
+2. The code is indented by four spaces
+3. `return english_message` added to the end
+4. Call the function
+
+```{python}
+letter_to_morse = {
+    'a':'.-', 'b':'-...', 'c':'-.-.', 'd':'-..', 'e':'.', 'f':'..-.', 
+    'g':'--.', 'h':'....', 'i':'..', 'j':'.---', 'k':'-.-', 'l':'.-..', 'm':'--', 
+    'n':'-.', 'o':'---', 'p':'.--.', 'q':'--.-', 'r':'.-.', 's':'...', 't':'-',
+    'u':'..-', 'v':'...-', 'w':'.--', 'x':'-..-', 'y':'-.--', 'z':'--..',
+    '0':'-----', '1':'.----', '2':'..---', '3':'...--', '4':'....-',
+    '5':'.....', '6':'-....', '7':'--...', '8':'---..', '9':'----.', ' ':'/'
+}
+
+# We need to invert the dictionary. This will create a dictionary
+# that can go from the morse back to the letter
+morse_to_letter = {}
+for letter in letter_to_morse:
+    morse = letter_to_morse[letter]
+    morse_to_letter[morse] = letter
+
+message = "... --- ... / .-- . / .... .- ...- . / .... .. - / .- -. / .. -.-. . -... . .-. --. / .- -. -.. / -. . . -.. / .... . .-.. .--. / --.- ..- .. -.-. -.- .-.. -.--"
+
+def decode(message):
+    english = []
+
+    # Now we cannot read by letter. We know that morse letters are
+    # separated by a space, so we split the morse string by spaces
+    morse_letters = message.split(" ")
+
+    for letter in morse_letters:
+        english.append(morse_to_letter[letter])
+
+    # Rejoin, but now we don't need to add any spaces
+    english_message = "".join(english)
+    
+    return english_message
+
+print(decode(message))
+```
+:::
+
+### Move the encoder to a module
+
+::: {.callout-note .exercise title="Exercise"}
+Do the following:
+
+- Make a module, `morse` (so the file name must be `morse.py`), and move your `encode` function into it. Delete it from your notebook
+- Move the definition of the dictionary `letter_to_morse` into `morse.py`.
+- Restart the notebook kernel to ensure it picks up the new module.
+- Edit your notebook so that it imports the new module and calls the function from the new module.
+
+The code for encoding Morse code is:
+```{python}
+letter_to_morse = {'a':'.-', 'b':'-...', 'c':'-.-.', 'd':'-..', 'e':'.', 'f':'..-.', 
+                   'g':'--.', 'h':'....', 'i':'..', 'j':'.---', 'k':'-.-', 'l':'.-..', 'm':'--', 
+                   'n':'-.', 'o':'---', 'p':'.--.', 'q':'--.-', 'r':'.-.', 's':'...', 't':'-',
+                   'u':'..-', 'v':'...-', 'w':'.--', 'x':'-..-', 'y':'-.--', 'z':'--..',
+                   '0':'-----', '1':'.----', '2':'..---', '3':'...--', '4':'....-',
+                   '5':'.....', '6':'-....', '7':'--...', '8':'---..', '9':'----.',
+                   ' ':'/'}
+
+message = "SOS We have hit an iceberg and need help quickly"
+
+def encode(message):
+    morse = []
+
+    for letter in message:
+        letter = letter.lower()
+        morse_letter = letter_to_morse[letter]
+        morse.append(morse_letter)
+
+    morse_message = " ".join(morse)
+    
+    return morse_message
+```
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+Your `morse.py` file should look like this:
+
+```{python}
+#| filename: morse.py
+letter_to_morse = {
+    'a':'.-', 'b':'-...', 'c':'-.-.', 'd':'-..', 'e':'.', 'f':'..-.', 
+    'g':'--.', 'h':'....', 'i':'..', 'j':'.---', 'k':'-.-', 'l':'.-..', 'm':'--', 
+    'n':'-.', 'o':'---', 'p':'.--.', 'q':'--.-', 'r':'.-.', 's':'...', 't':'-',
+    'u':'..-', 'v':'...-', 'w':'.--', 'x':'-..-', 'y':'-.--', 'z':'--..',
+    '0':'-----', '1':'.----', '2':'..---', '3':'...--', '4':'....-',
+    '5':'.....', '6':'-....', '7':'--...', '8':'---..', '9':'----.', ' ':'/'
+}
+
+def encode(message):
+    morse = []
+
+    for letter in message:
+        letter = letter.lower()
+        morse_letter = letter_to_morse[letter]
+        morse.append(morse_letter)
+
+    morse_message = " ".join(morse)
+    
+    return morse_message
+```
+
+Your notebook code cell should look like this:
+
+```{python}
+#| eval: false
+import morse
+
+message = "SOS We have hit an iceberg and need help quickly"
+
+encoded_message = morse.encode(message)
+
+print(f"Incoming message: {message}")
+print(f"   Morse encoded: {encoded_message}")
+```
+
+```{python}
+#| echo: false
+
+message = "SOS We have hit an iceberg and need help quickly"
+
+encoded_message = encode(message)
+
+print(f"Incoming message: {message}")
+print(f"   Morse encoded: {encoded_message}")
+```
+:::
+
+### Add the decoder to the module
+
+::: {.callout-note .exercise title="Exercise"}
+Add into `morse.py` a function to convert Morse code to English. The code to do so is written below:
+
+```{python}
+# We need to invert the dictionary. This will create a dictionary
+# that can go from the morse back to the letter
+morse_to_letter = {}
+for letter in letter_to_morse:
+    morse = letter_to_morse[letter]
+    morse_to_letter[morse] = letter
+
+def decode(message):
+    english = []
+
+    # Now we cannot read by letter. We know that morse letters are
+    # separated by a space, so we split the morse string by spaces
+    morse_letters = message.split(" ")
+
+    for letter in morse_letters:
+        english_letter = morse_to_letter[letter]
+        english.append(english_letter)
+
+    # Rejoin, but now we don't need to add any spaces
+    english_message = "".join(english)
+    
+    return english_message
+```
+
+Then write some code in a notebook cell which imports `morse`, calls the `decode` function and decodes the message `"... . -.-. .-. . - / -- . ... ... .- --. ."`.
+
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+Your `morse.py` file should look like this:
+
+```{python}
+letter_to_morse = {
+    'a':'.-', 'b':'-...', 'c':'-.-.', 'd':'-..', 'e':'.', 'f':'..-.', 
+    'g':'--.', 'h':'....', 'i':'..', 'j':'.---', 'k':'-.-', 'l':'.-..', 'm':'--', 
+    'n':'-.', 'o':'---', 'p':'.--.', 'q':'--.-', 'r':'.-.', 's':'...', 't':'-',
+    'u':'..-', 'v':'...-', 'w':'.--', 'x':'-..-', 'y':'-.--', 'z':'--..',
+    '0':'-----', '1':'.----', '2':'..---', '3':'...--', '4':'....-',
+    '5':'.....', '6':'-....', '7':'--...', '8':'---..', '9':'----.', ' ':'/'
+}
+
+def encode(message):
+    morse = []
+
+    for letter in message:
+        letter = letter.lower()
+        morse_letter = letter_to_morse[letter]
+        morse.append(morse_letter)
+
+    morse_message = " ".join(morse)
+    
+    return morse_message
+
+# We need to invert the dictionary. This will create a dictionary
+# that can go from the morse back to the letter
+morse_to_letter = {}
+for letter in letter_to_morse:
+    morse = letter_to_morse[letter]
+    morse_to_letter[morse] = letter
+
+def decode(message):
+    english = []
+
+    # Now we cannot read by letter. We know that morse letters are
+    # separated by a space, so we split the morse string by spaces
+    morse_letters = message.split(" ")
+
+    for letter in morse_letters:
+        english_letter = morse_to_letter[letter]
+        english.append(english_letter)
+
+    # Rejoin, but now we don't need to add any spaces
+    english_message = "".join(english)
+    
+    return english_message
+```
+
+```{python}
+#| eval: false
+import morse
+
+message = "... . -.-. .-. . - / -- . ... ... .- --. ."
+
+decoded_message = morse.decode(message)
+
+print(decoded_message)
+```
+
+```{python}
+#| echo: false
+message = "... . -.-. .-. . - / -- . ... ... .- --. ."
+
+decoded_message = decode(message)
+
+print(decoded_message)
+```
+:::
+
+### Test your code
+
+So far we've been writing code and running it, but have you actually checked that the code is doing the right thing? Testing code is a very important part of the software development process because if you want other people to trust your work, you need to show that you've checked that your code does what you claim.
+
+There are more formal methods for software testing but we'll start with a common technique used with encoders/decoders and that is the *round-trip*. If we take a message, convert it to morse code and then convert it back, we should end up with the message we started with:
+
+```{python}
+#| filename: test_morse.py
+#| eval: false
+import morse
+
+message = "sos we have hit an iceberg"
+
+code = morse.encode(message)
+decode = morse.decode(code)
+
+print(message == decode)
+```
+
+When you run it, you should see `True`, which tells us that the round-trip was successful:
+
+```{python}
+#| echo: false
+import sys
+sys.path.append('scripts')
+import morse
+
+message = "sos we have hit an iceberg"
+
+code = morse.encode(message)
+decode = morse.decode(code)
+
+print(message == decode)
+```
+
+You can learn more about writing tests for your modules in the [Best Practices in Software Engineering](https://bristol-training.github.io/best-practices-software-engineering/) course but for now, this round-trip will suffice.
+
+### Raise an exception
+
+::: {.callout-note .exercise title="Exercise"}
+If we give our Morse code functions a string which can't be converted, e.g. `"hi!"` or `"m'aidez"` then we expect it to result in an error.
+
+Add a check to the start of the `encode` function to raise an exception if the passed `message` is not valid.
+
+At this point, don't worry about writing a check that's perfect, just think of *one thing* that you would check for and raise an exception if you see that. Start with some code that looks something like:
+
+```python
+if ... message ...:
+    raise ...
+```
+
+You'll also need to choose an appropriate exception type to raise. Take a look at the [Standard Library](https://docs.python.org/3/library/exceptions.html) and find the exception which makes sense if an incorrect value is passed in.
+
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+We have added some code to the beginning of `morse.encode` to check, in the case of the passed string being an English string, that it contains no `!`. If it does, we raise a [`ValueError`](https://docs.python.org/3/library/exceptions.html#ValueError):
+
+> `ValueError`: Raised when an operation or function receives an argument that has the right type but an inappropriate value, and the situation is not described by a more precise exception such as `IndexError`.
+
+```{python}
+#| filename: morse.py
+letter_to_morse = {
+    'a':'.-', 'b':'-...', 'c':'-.-.', 'd':'-..', 'e':'.', 'f':'..-.', 
+    'g':'--.', 'h':'....', 'i':'..', 'j':'.---', 'k':'-.-', 'l':'.-..', 'm':'--', 
+    'n':'-.', 'o':'---', 'p':'.--.', 'q':'--.-', 'r':'.-.', 's':'...', 't':'-',
+    'u':'..-', 'v':'...-', 'w':'.--', 'x':'-..-', 'y':'-.--', 'z':'--..',
+    '0':'-----', '1':'.----', '2':'..---', '3':'...--', '4':'....-',
+    '5':'.....', '6':'-....', '7':'--...', '8':'---..', '9':'----.', ' ':'/'
+}
+
+def encode(message):
+    if "!" in message:                                            # ← new code
+        raise ValueError(f"'!' is not valid in English strings")  # ←
+    
+    morse = []
+
+    for letter in message:
+        letter = letter.lower()
+        morse_letter = letter_to_morse[letter]
+        morse.append(morse_letter)
+
+    morse_message = " ".join(morse)
+    
+    return morse_message
+
+# We need to invert the dictionary. This will create a dictionary
+# that can go from the morse back to the letter
+morse_to_letter = {}
+for letter in letter_to_morse:
+    morse = letter_to_morse[letter]
+    morse_to_letter[morse] = letter
+
+def decode(message):
+    english = []
+
+    morse_letters = message.split(" ")
+
+    for letter in morse_letters:
+        english_letter = morse_to_letter[letter]
+        english.append(english_letter)
+
+    english_message = "".join(english)
+    
+    return english_message
+```
+
+You will need to restart your Python kernel to ensure that this new version of `morse.py` is used, try rerunning it and seeing what happens!
+:::
+
+### Use a list comprehension
+
+::: {.callout-note .exercise title="Exercise"}
+Adapt the `encode` function below to use list comprehensions for doing the conversion. 
+
+```{python}
+#| output: false
+letter_to_morse = {
+    'a':'.-', 'b':'-...', 'c':'-.-.', 'd':'-..', 'e':'.', 'f':'..-.', 
+    'g':'--.', 'h':'....', 'i':'..', 'j':'.---', 'k':'-.-', 'l':'.-..', 'm':'--', 
+    'n':'-.', 'o':'---', 'p':'.--.', 'q':'--.-', 'r':'.-.', 's':'...', 't':'-',
+    'u':'..-', 'v':'...-', 'w':'.--', 'x':'-..-', 'y':'-.--', 'z':'--..',
+    '0':'-----', '1':'.----', '2':'..---', '3':'...--', '4':'....-',
+    '5':'.....', '6':'-....', '7':'--...', '8':'---..', '9':'----.', ' ':'/'
+}
+
+def encode(message):
+    morse = []
+
+    for letter in message:
+        letter = letter.lower()
+        morse_letter = letter_to_morse[letter]
+        morse.append(morse_letter)
+
+    morse_message = " ".join(morse)
+    
+    return morse_message
+
+message = "SOS We have hit an iceberg and need help quickly"
+
+encoded_message = encode(message)
+
+print(f"Incoming message: {message}")
+print(f"   Morse encoded: {encoded_message}")
+```
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+```{python}
+letter_to_morse = {
+    'a':'.-', 'b':'-...', 'c':'-.-.', 'd':'-..', 'e':'.', 'f':'..-.', 
+    'g':'--.', 'h':'....', 'i':'..', 'j':'.---', 'k':'-.-', 'l':'.-..', 'm':'--', 
+    'n':'-.', 'o':'---', 'p':'.--.', 'q':'--.-', 'r':'.-.', 's':'...', 't':'-',
+    'u':'..-', 'v':'...-', 'w':'.--', 'x':'-..-', 'y':'-.--', 'z':'--..',
+    '0':'-----', '1':'.----', '2':'..---', '3':'...--', '4':'....-',
+    '5':'.....', '6':'-....', '7':'--...', '8':'---..', '9':'----.', ' ':'/'
+}
+
+def encode(message):
+
+    morse = [letter_to_morse[letter] for letter in message.lower()]
+
+    morse_message = " ".join(morse)
+    
+    return morse_message
+
+message = "SOS We have hit an iceberg and need help quickly"
+
+encoded_message = encode(message)
+
+print(f"Incoming message: {message}")
+print(f"   Morse encoded: {encoded_message}")
+
+```
+:::

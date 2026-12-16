@@ -1,61 +1,177 @@
 /*-- scss:defaults --*/
-$primary:   #ab1f2d;   // Bristol red: assumed, replace with the exact value
-$link-color: #ab1f2d;
-$font-family-sans-serif: "Public Sans", system-ui, sans-serif;
-$headings-font-family: "Bricolage Grotesque", system-ui, sans-serif;
-$font-family-monospace: "JetBrains Mono", ui-monospace, monospace;
+
+// Brand
+$primary: #ab1f2d;        // Bristol red: assumed, replace with the exact value
+$ink:     #221a1b;        // body text
+$muted:   #6e6162;        // secondary text
+$line:    #eadcdc;        // borders
+$hover:   #fbeeee;        // hover and current-item background
+$panel:   #f3f1f1;        // "In short" and "Going deeper" boxes
+$code:    rgba(60, 50, 50, .07);   // behind code: see-through, so always a bit darker than what is under it
+
+// Boxes: one accent (bar and icon) and one tint (title and body) per colour
+$green:   #2f7d4f;  $green-tint:  #e6f3ea;   // Information
+$blue:    #3b6fb6;  $blue-tint:   #e8f0fb;   // Exercise
+$yellow:  #a8740a;  $yellow-tint: #fdf3dc;   // Show answer
+$red:     #b3261e;  $red-tint:    #fdecea;   // Warning
+
+// Quarto and Bootstrap variables
+$body-color: $ink;
+$link-color: $primary;
 $sidebar-bg: #ffffff;
-$callout-color-tip: #2f7d4f;
-$callout-color-note: #3b6fb6;
-$callout-color-caution: #a8740a;
+$code-block-bg: $code;
+$code-bg: $code;
+$font-size-root: 16px;
+$line-height-base: 1.65;
+$callout-color-tip: $green;
+$callout-color-note: $blue;
+$callout-color-caution: $yellow;
+$callout-color-warning: $red;
+$font-family-sans-serif: "Open Sans", system-ui, sans-serif;
+$font-family-monospace: "JetBrains Mono", ui-monospace, monospace;
 
 /*-- scss:rules --*/
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
 
-/* logo and bold centred title at the top of the left rail, as in intro-python-1 */
-.sidebar-title { text-align: center; font-weight: 700; font-size: 1.5rem; color: $primary; }
-.sidebar-logo-link { display: block; margin-bottom: 1.9em; text-align: center; }
-.sidebar-tools-main { justify-content: center; margin-bottom: 1.9em; }
-.sidebar-logo { max-height: 80px; width: auto; }
+/* ---- page colour: white, or light stone with "Comfortable reading" on ---- */
+body { --page: #ffffff; --panel: #{$panel}; }
+body.dys { --page: #ece7df; --panel: #f6f3ee; }
+body.dys, body.dys #quarto-sidebar { background-color: var(--page); }
 
-/* extra space above the first menu item */
-#quarto-sidebar .sidebar-menu-container { margin-top: 1.7rem; }
-
-/* slim left rail, current section only */
-#quarto-sidebar { font-size: .9rem; }
-.sidebar-item-container .active { color: $primary; font-weight: 600; }
-.sidebar nav[role=doc-toc] ul > li > a { padding: 3px 8px; }
-
-/* one reading column */
-main.content { max-width: 760px; margin-inline: auto; }
-.content p, .content li { max-width: 65ch; }
-h2 { margin-top: 2.2rem; }
-
-/* section opener: question + key points */
-.section-question { font: 500 1.25rem/1.4 $headings-font-family; color: $primary; }
-.section-meta { color: #6b5f75; font-size: .85rem; }
-
-/* callouts: key points on top, exercise at the end, answer folded */
-.callout-tip.key-points { border-left-width: 4px; }
-.callout-note.exercise .callout-title-container { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
-
-/* "Going deeper": a folded callout, hidden in present mode */
-.callout.deeper { border-color: var(--bs-border-color); }
-.callout.deeper .callout-header { font-weight: 600; font-size: .9rem; }
-
-/* notebook name above code cells */
-div.sourceCode[data-file]::before {
-  content: attr(data-file);
-  display: block; font: 500 .72rem $font-family-monospace; color: #6b5f75; padding: 6px 14px;
-  border-bottom: 1px solid var(--bs-border-color);
+/* ---- sidebar ---- */
+#quarto-sidebar { font-size: .9rem; line-height: 1.35; }
+.sidebar-logo-link { display: block; margin-bottom: 1.5rem; }
+.sidebar-logo { max-height: 80px; }
+#quarto-sidebar .sidebar-title {
+  text-align: center; line-height: 1.2;
+  > a { font: 700 1.35rem/1.2 $font-family-sans-serif; color: $primary; }
+}
+#quarto-sidebar .sidebar-item { margin: 0; }
+#quarto-sidebar a.sidebar-link {
+  display: flex; gap: 6px; padding: 6px 8px; border-radius: 6px; color: $ink;
+  &:hover { background: $hover; }
+  &.active, &.active .chapter-number { color: $primary; font-weight: 600; }
+  .chapter-number { font: 500 .75rem $font-family-monospace; color: $muted; }
+  .menu-text:has(.chapter-number) { padding-left: 1.1em; text-indent: -1.1em; }   /* long titles wrap under the title */
+}
+/* completion dots */
+.dot {
+  margin-left: auto; width: 7px; height: 7px; border-radius: 50%; flex: none; align-self: center;
+  border: 1.5px solid #e3d3d4;
+  &.done { background: #e08a92; border-color: #e08a92; }
+}
+/* headings of the current section */
+.sub-toc {
+  list-style: none; margin: 2px 0 8px 18px; padding: 0 0 0 12px; border-left: 2px solid $line;
+  a {
+    display: block; padding: 3px 8px; border-radius: 5px; text-decoration: none; color: $muted; font-size: .85rem;
+    &:hover { color: $ink; }
+    &.level3 { margin-left: 12px; }
+    &.on { color: $primary; font-weight: 600; background: $hover; }
+  }
+}
+.dys-switch {
+  display: flex; align-items: center; gap: .6rem; font-size: .85rem;
+  margin-top: 1.5rem; padding-top: .75rem; border-top: 1px solid $line;
 }
 
-/* present mode: one subsection per screen, large type, no folds */
-body.present #quarto-sidebar, body.present #quarto-margin-sidebar { display: none; }
-body.present main.content { max-width: 1000px; }
-body.present section.level2 { display: none; min-height: 80vh; align-content: center; }
-body.present section.level2.cur { display: grid; }
-body.present section.level2 > p { font-size: clamp(1.1rem, 2vw, 1.45rem); max-width: 46ch; }
-body.present section.level2 > h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); }
-body.present .callout.deeper, body.present .nav-footer { display: none; }
-#present-toggle { position: fixed; top: 10px; right: 16px; z-index: 50; }
+/* ---- top bar ---- */
+.ib { width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border: 1px solid $line; border-radius: 8px; background: var(--page); &:hover { border-color: $primary; } }
+.topbar {
+  position: sticky; top: 0; z-index: 1020; display: flex; align-items: center; gap: 12px; height: 48px;
+  margin-bottom: 1.2rem; background: var(--page); border-bottom: 1px solid $line;
+  .crumb { font-size: .85rem; color: $muted; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .crumb b { color: $ink; font-weight: 500; }
+  .seg { margin-left: auto; display: flex; flex: none; border: 1px solid $line; border-radius: 999px; padding: 2px; }
+  .seg button { border: 0; background: none; padding: 3px 14px; border-radius: 999px; font-size: .82rem; font-weight: 500; color: $muted; }
+  .seg button[aria-pressed=true] { background: $primary; color: #fff; }
+}
+@media (max-width: 991.98px) { #sb-toggle { display: none; } }   /* small screens have Quarto's own menu button */
+body.sb-closed {
+  #quarto-sidebar { display: none; }
+  #quarto-content.page-columns { display: block; }
+}
+
+/* ---- text column ---- */
+main.content, nav.page-navigation { width: 90%; margin-inline: auto; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -.015em; }
+h1.title { text-wrap: balance; }
+body:not(.present) main.content > section {
+  &.level2 h2:first-child { margin-top: 2.6rem; }
+  &.level3 h3:first-child { margin-top: 1.8rem; }
+}
+.section-question { font: 500 1.25rem/1.4 $font-family-sans-serif; color: $primary; margin-bottom: .6rem; }
+.section-meta { color: $muted; font-size: .85rem; margin-bottom: 1.2rem; }
+
+/* ---- boxes: title and body always share one tint ---- */
+@mixin box($accent, $tint) { background: $tint; border-left-color: $accent; }
+
+div.callout.callout-style-default {
+  border: 0; border-left: 4px solid; border-radius: 4px 10px 10px 4px;
+  > .callout-header { background: none; opacity: 1; }
+  .callout-body { font-size: 1rem; }
+  &.callout-tip     { @include box($green, $green-tint); }
+  &.callout-note,
+  &.key-points      { @include box($muted, var(--panel)); }   /* Going deeper, In short */
+  &.exercise        { @include box($blue, $blue-tint); }
+  &.callout-caution { @include box($yellow, $yellow-tint); }
+  &.callout-warning { @include box($red, $red-tint); }
+}
+.deeper, .key-points { .callout-icon::before { filter: grayscale(1); } }
+.exercise, .callout-caution { > .callout-header .callout-icon-container { display: none; } }
+/* the three boxes every section has get a small-caps label */
+.key-points, .exercise, .callout-caution {
+  > .callout-header .callout-title-container { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; font-weight: 700; }
+}
+
+/* ---- code boxes: file name and code share one tint ---- */
+.code-with-filename {
+  border: 1px solid $line; border-radius: 8px; overflow: hidden; margin-bottom: 1em; background: $code;
+  .code-with-filename-file { background: none; border: 0; border-bottom: 1px solid $line; margin: 0; padding: 0; }
+  .code-with-filename-file pre { margin: 0; padding: 6px .6em; }
+  div.sourceCode { margin: 0; background: none; }
+  .code-with-filename-file strong { font: 500 .72rem $font-family-monospace; color: $muted; }
+}
+div.sourceCode { border: 0; }
+/* darker than Quarto's own teal and green, to stay readable on every background */
+div.sourceCode code span { &.im { color: #005f80; } &.st, &.ss, &.vs { color: #17603c; } }
+pre, code { font-variant-ligatures: none; }   /* show >= and != as they are typed */
+
+/* ---- output of code that has been run ---- */
+.cell-output { border-left: 3px solid #cfc4c4; padding-left: .8em; margin-bottom: 1em; overflow-x: auto; }
+
+/* ---- previous / next cards ---- */
+nav.page-navigation {
+  border-top: 0; margin-top: 2.5rem; padding-inline: 0; gap: 12px;
+  .nav-page a { border: 1px solid $line; border-radius: 10px; padding: 12px 16px; color: $ink; font-weight: 600; &:hover { border-color: $primary; } }
+}
+
+/* ---- present mode: one slide per ## or ### section, or .slide-break ---- */
+.pbar, .slide-only { display: none; }
+body.present {
+  padding-top: 0 !important;   /* Quarto leaves room for its small-screen header, which is hidden here */
+  #quarto-sidebar, #quarto-header, #sb-toggle, .callout.deeper, .callout-caution, .no-slide, nav.page-navigation { display: none; }
+  .slide-only { display: revert; }
+  /* use the full width, with or without the menu */
+  #quarto-content.page-columns { display: flow-root; }
+  main.content { width: auto; padding-inline: 4vw; }
+  .slide {
+    display: none; padding: 32px 0; align-content: center;
+    zoom: var(--scale, 1);   /* set in course.html, so that the slide fits the window */
+    min-height: calc((100vh - 178px) / var(--scale, 1));   /* window minus the top and bottom bars */
+  }
+  .slide.cur { display: grid; }
+  .slide p, .slide li { font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.55; overflow-wrap: anywhere;
+    max-width: calc(75ch / min(var(--scale, 1), 1)); }   /* smaller text gets longer lines, to use the space */
+  .slide pre.sourceCode, .slide pre.sourceCode code { white-space: pre-wrap; }   /* wrap long lines of code */
+  .slide h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); }
+  main .slide :is(h2, h3) { margin-top: 0; }
+  .slide h3 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); }
+  h1.title { font-size: clamp(2.6rem, 6vw, 4.4rem); }
+  .pbar {
+    display: flex; position: fixed; inset: auto 0 0; height: 56px; align-items: center; gap: 14px; z-index: 1030;
+    background: var(--page); border-top: 1px solid $line; padding-inline: 16px;
+  }
+}
+.pbar .trk { flex: 1; height: 4px; border-radius: 2px; background: $line; overflow: hidden; }
+.pbar .trk i { display: block; height: 100%; width: 0; background: $primary; transition: width .2s; }
+.pbar span { font: 500 .8rem $font-family-monospace; color: $muted; min-width: 3.5em; text-align: center; }

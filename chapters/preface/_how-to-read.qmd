@@ -1,0 +1,29 @@
+## How to read this book
+
+Python code is shown on a grey background. When the code has been run, its output appears below, next to a vertical grey line:
+
+```{python}
+print("Hello, Python!")
+```
+
+In some cases we introduce general programming concepts using *pseudocode*, a high-level, easy-to-read syntax close to natural language. It isn't Python code and you can't run it, but it is useful to describe how your code should behave. For example:
+
+```
+FOR EACH sample IN my_study
+    IF (sample.value > 100)
+        DO SOMETHING
+    OTHERWISE
+        DO SOMETHING ELSE
+```
+
+There are exercises throughout the book. Try each one yourself before you look at the answer.
+
+::: {.callout-note .exercise title="Exercise"}
+Exercises are in blue boxes.
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+Answers are in yellow boxes. Click on one to open it.
+:::
+
+Grey boxes at the start of a chapter or section sum up what is in it. Green boxes give useful information, red boxes are warnings, and grey boxes that you can open have extra detail, including some notes for trainers.

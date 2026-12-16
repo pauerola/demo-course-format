@@ -1,0 +1,198 @@
+<script>
+/* Adds to every page: top bar, present mode, the current section's headings in
+   the sidebar, completion dots and the "Comfortable reading" switch.
+   Nothing here is specific to one course. */
+(function () {
+  var body = document.body;
+  var main = document.getElementById("quarto-document-content");
+  var sidebar = document.getElementById("quarto-sidebar");
+  if (!main || !sidebar) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var text = function (el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var active = sidebar.querySelector(".sidebar-link.active");
+
+  /* unwrap the level 1 section that only the book's home page has, and the sections of minor
+     headings (####), so that slide breaks work under them */
+  main.querySelectorAll(":scope > section.level1, section.level4, section.level5").forEach(function (s) {
+    s.firstElementChild.id = s.id;
+    s.replaceWith.apply(s, [].slice.call(s.childNodes));
+  });
+
+  /* put ### sections next to their ## section instead of inside it, so each can be its own slide */
+  main.querySelectorAll(":scope > section.level2").forEach(function (s) {
+    [].slice.call(s.querySelectorAll(":scope > section.level3")).reverse().forEach(function (sub) {
+      if (s.classList.contains("no-slide")) sub.classList.add("no-slide");
+      s.after(sub);
+    });
+  });
+
+  /* --- slides: the opener, then one per ## or ### section, split at each .slide-break.
+         Sections marked .no-slide are left out. --- */
+  var sections = [].slice.call(main.querySelectorAll(":scope > section.level2, :scope > section.level3"));
+  var opener = document.createElement("div");
+  while (main.firstChild && main.firstChild !== sections[0]) opener.appendChild(main.firstChild);
+  main.insertBefore(opener, main.firstChild);
+  var slides = [], idx = 0;
+  function addSlide(el) { el.classList.add("slide"); slides.push(el); }
+  [opener].concat(sections).forEach(function (s) {
+    if (s.classList.contains("no-slide")) return;
+    if (!s.querySelector(":scope > .slide-break")) { addSlide(s); return; }
+    var heading = s.querySelector(":scope > h2, :scope > h3"), part = null;
+    [].slice.call(s.childNodes).forEach(function (node) {
+      var isBreak = node.nodeType === 1 && node.classList.contains("slide-break");
+      if (isBreak || !part) {
+        part = document.createElement("div");
+        s.insertBefore(part, node);
+        addSlide(part);
+        if (isBreak && heading) {   /* repeat the heading, on the slide only */
+          var copy = part.appendChild(document.createElement(heading.tagName));
+          copy.className = "slide-only";
+          copy.innerHTML = heading.innerHTML;
+        }
+      }
+      if (isBreak) node.remove(); else part.appendChild(node);
+    });
+  });
+
+  /* --- top bar and present-mode bar --- */
+  opener.insertAdjacentHTML("beforebegin",
+    '<div class="topbar"><button class="ib" id="sb-toggle" aria-label="Show or hide the menu" type="button">' +
+    '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="14" height="12" rx="2"/><path d="M7 3v12"/></svg></button>' +
+    '<div class="crumb"><span></span> · <b></b></div>' +
+    '<div class="seg" role="group" aria-label="Reading mode"><button id="m-read" aria-pressed="true" type="button">Read</button><button id="m-pres" aria-pressed="false" type="button">Present</button></div></div>');
+  main.querySelector(".crumb span").textContent = text(sidebar.querySelector(".sidebar-title a"));
+  main.querySelector(".crumb b").textContent = text(active && (active.querySelector(".chapter-title") || active));
+  body.insertAdjacentHTML("beforeend",
+    '<div class="pbar"><button class="ib" id="p-prev" aria-label="Previous slide" type="button">←</button><div class="trk"><i id="p-fill"></i></div><span id="p-count"></span><button class="ib" id="p-next" aria-label="Next slide" type="button">→</button><button class="ib" id="p-full" aria-label="Full screen" title="Full screen" type="button">⛶</button></div>');
+
+  /* --- headings of the current section, in the sidebar --- */
+  var links = [];
+  if (active && sections.length) {
+    var ul = document.createElement("ul");
+    ul.className = "sub-toc";
+    sections.forEach(function (s) {
+      var a = document.createElement("a");
+      a.href = "#" + s.id;
+      a.textContent = text(s.querySelector("h2, h3"));
+      if (s.matches(".level3")) a.className = "level3";
+      ul.appendChild(document.createElement("li")).appendChild(a);
+      links.push(a);
+    });
+    active.closest(".sidebar-item-container").after(ul);
+  }
+  /* highlight the current heading, and show only its own subsections */
+  function mark(i) {
+    var start = i - 1;
+    while (start > 0 && sections[start].matches(".level3")) start--;
+    var inside = false;
+    links.forEach(function (a, k) {
+      if (k === start) inside = true;
+      else if (!sections[k].matches(".level3")) inside = false;
+      a.classList.toggle("on", k === i - 1);
+      a.hidden = sections[k].matches(".level3") && !inside;
+    });
+    if (links[i - 1]) links[i - 1].scrollIntoView({ block: "nearest" });
+  }
+  mark(0);
+
+  /* --- present mode --- */
+  /* scale the current slide, up or down, to fill the window without overflowing it:
+     its height, its width and its widest line of code */
+  function fit() {
+    if (!body.classList.contains("present")) return;
+    var page = document.documentElement, slide = slides[idx], code = [].slice.call(slide.querySelectorAll("pre:not(.sk-top-container pre), div.sourceCode"));
+    function fits(scale) {
+      slide.style.setProperty("--scale", scale);
+      return page.scrollHeight <= window.innerHeight && page.scrollWidth <= window.innerWidth &&
+        code.every(function (c) { return c.scrollWidth <= c.clientWidth + 1; });
+    }
+    var low = 0.1, high = 1.8;
+    for (var i = 0; i < 8; i++) {
+      var mid = (low + high) / 2;
+      if (fits(mid)) low = mid; else high = mid;
+    }
+    fits(low);
+  }
+  /* anything that can change a slide's size: the window, fonts, images, opening "Show the code" */
+  window.addEventListener("resize", fit);
+  main.addEventListener("toggle", fit, true);
+  main.addEventListener("load", fit, true);
+  if (document.fonts) document.fonts.addEventListener("loadingdone", fit);
+
+  function show(n) {
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle("cur", k === idx); });
+    $("p-fill").style.width = ((idx + 1) / slides.length * 100) + "%";
+    $("p-count").textContent = (idx + 1) + " / " + slides.length;
+    fit();
+    window.scrollTo(0, 0);
+  }
+  function present(on) {
+    body.classList.toggle("present", on);
+    $("m-read").setAttribute("aria-pressed", String(!on));
+    $("m-pres").setAttribute("aria-pressed", String(on));
+    if (on) show(idx);
+    if (!on && document.fullscreenElement) document.exitFullscreen();
+  }
+  $("m-read").onclick = function () { present(false); };
+  $("m-pres").onclick = function () { present(true); };
+  $("sb-toggle").onclick = function () { body.classList.toggle("sb-closed"); };
+  $("p-prev").onclick = function () { show(idx - 1); };
+  $("p-next").onclick = function () { show(idx + 1); };
+  if (document.fullscreenEnabled) {
+    $("p-full").onclick = function () {
+      if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+    };
+  } else $("p-full").remove();
+  document.addEventListener("keydown", function (e) {
+    if (!body.classList.contains("present")) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); show(idx + 1); }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(idx - 1); }
+    if (e.key === "Escape") present(false);
+  });
+
+  /* --- highlight the heading being read --- */
+  var reading = new IntersectionObserver(function (entries) {
+    if (body.classList.contains("present")) return;
+    entries.forEach(function (en) { if (en.isIntersecting) mark(sections.indexOf(en.target) + 1); });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  sections.forEach(function (s) { reading.observe(s); });
+
+  /* --- completion dots: a section is done once its end has been on screen.
+         Saved in this browser only, by page address. --- */
+  var chapters = [].slice.call(sidebar.querySelectorAll('a.sidebar-link[href$=".html"]')).slice(1);   /* all but the home page */
+  var done = JSON.parse(store.get("done") || "{}");
+  function paint(a) {
+    var dot = a.querySelector(".dot") || a.appendChild(document.createElement("i"));
+    dot.className = "dot" + (done[a.pathname] ? " done" : "");
+    dot.title = done[a.pathname] ? "Completed" : "Not completed yet";
+  }
+  chapters.forEach(paint);
+  document.addEventListener("DOMContentLoaded", function () {   /* the previous/next links come after this script */
+    var end = document.querySelector("nav.page-navigation");
+    if (end && chapters.indexOf(active) >= 0) {
+      new IntersectionObserver(function (entries, o) {
+        if (!entries.some(function (en) { return en.isIntersecting; })) return;
+        done[active.pathname] = 1;
+        store.set("done", JSON.stringify(done));
+        paint(active);
+        o.disconnect();
+      }).observe(end);
+    }
+  });
+
+  /* --- "Comfortable reading" switch --- */
+  sidebar.querySelector(".sidebar-menu-container").insertAdjacentHTML("beforeend",
+    '<div class="form-check form-switch dys-switch" title="Softer, light stone page, which some readers find easier on the eyes">' +
+    '<input class="form-check-input" type="checkbox" role="switch" id="dys-toggle">' +
+    '<label class="form-check-label" for="dys-toggle">Comfortable reading</label></div>');
+  var dys = $("dys-toggle");
+  function comfortable(on) { body.classList.toggle("dys", on); dys.checked = on; store.set("dys", on ? "1" : "0"); }
+  dys.addEventListener("change", function () { comfortable(dys.checked); });
+  if (store.get("dys") === "1") comfortable(true);
+})();
+</script>

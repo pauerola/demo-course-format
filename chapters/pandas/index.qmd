@@ -1,0 +1,26 @@
+# Working with data in pandas {#sec-pandas}
+
+::: section-question
+How do I get answers out of a table of data?
+:::
+
+::: {.callout-tip .key-points title="In short"}
+- `read_csv()` reads a file into a `DataFrame`, and its arguments deal with messy files.
+- Square brackets select columns, and `.loc` selects rows.
+- You can do maths on whole columns at once, and save the result as a new column.
+- Filters keep only the rows that match a condition.
+:::
+
+By the end of this chapter you will be able to read a data file, deal with format issues, and ask questions of your data.
+
+{{< include _what-is-pandas.qmd >}}
+
+{{< include _reading-data.qmd >}}
+
+{{< include _messy-data.qmd >}}
+
+{{< include _plotting-your-data.qmd >}}
+
+{{< include _querying-data.qmd >}}
+
+{{< include _filtering-data.qmd >}}

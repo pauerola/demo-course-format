@@ -1,0 +1,152 @@
+## Practice: the Titanic
+
+![](/assets/titanic.jpg){width=300}
+
+For the final exercise you should try to combine together all the skills you've learned in this chapter and the last. This is expected to take you longer than any of the exercises so far.
+
+Read the file [`./data/titanic.csv`](/data/titanic.csv). This file contains information about all the passengers and crew aboard the RMS Titanic. Its columns are:
+
+- `name`: strings with the name of the passenger.
+- `gender`: "male" or "female".
+- `age`: a float with the person's age on the day of the sinking. The age of babies (under 12 months) is given as a fraction of one year.
+- `class`: a string specifying the class (1<sup>st</sup>, 2<sup>nd</sup> or 3<sup>rd</sup>) for passengers or the type of service aboard for crew members.
+- `embarked`: the person's place of embarkation.
+- `country`: the person's home country.
+- `ticketno`: the person's ticket number (NA for crew members).
+- `fare`: the ticket price (NA for crew members, musicians and employees of the shipyard company).
+- `sibsp`: a number specifying the number of siblings/spouses aboard.
+- `parch`: a number specifying the number of parents/children aboard.
+- `survived`: a string ("no" or "yes") specifying whether the person has survived the sinking.
+
+Work through the following suggested questions. Feel free to go off-course and explore whatever you think is interesting in the data.
+
+### Summarising
+
+- Find the average age of all people on board
+- Use a filter to select only the males
+- Find the average age of the males on board
+
+### Filtering
+
+- Use a filter to select only the people in 3<sup>rd</sup> class.
+- Create a DataFrame which only contains the passengers on the ship (those in first, second or third class).
+
+### Plotting
+
+- Plot and compare the distribution of ages for males and females.
+- How does this differ by class?
+
+### Combining
+
+Calculate the percentage that survived within each class.
+
+### Explore
+
+Explore the data and see what you can find. For example, try exploring what the main factors predicting survival were.
+
+### Answers {.unnumbered .no-slide}
+
+::: {.callout-caution collapse="true" title="Show answer"}
+There's some help with the answers to some parts of this exercise here.
+
+```{python}
+import pandas as pd
+import seaborn as sns
+titanic = pd.read_csv("./data/titanic.csv")
+titanic
+```
+
+**Summarising**
+
+**Find the average age of all people on board**
+
+```{python}
+titanic["age"].mean()
+```
+
+**Use a filter to select only the males**
+
+```{python}
+all_males = titanic[titanic["gender"] == "male"]
+```
+
+**Find the average age of the males on board**
+
+```{python}
+all_males["age"].mean()
+```
+
+**Filtering**
+
+**Select on the people in 3<sup>rd</sup> class**
+
+```{python}
+titanic[titanic["class"] == "3rd"]
+```
+
+**Select just the passengers**
+
+One way is to combine together multiple selectors with `|`:
+
+```{python}
+passengers = titanic[
+    (titanic["class"] == "1st") | 
+    (titanic["class"] == "2nd") | 
+    (titanic["class"] == "3rd")
+]
+```
+
+However, it is also possible to use the `isin` method to select from a list of matching options:
+
+```{python}
+passengers = titanic[titanic["class"].isin(["1st", "2nd", "3rd"])]
+```
+
+**Plotting**
+
+**Plot the distribution of ages for males and females**
+
+Using `displot` with `age` as the main variable shows the distribution. You can overlay the two genders using `hue="gender"`. To simplify the view, you can set `kind="kde"`. Since KDE mode smooths the data, you can also set a cutoff of 0 to avoid it showing negative ages:
+
+```{python}
+sns.displot(
+    data=passengers,
+    x="age",
+    hue="gender",
+    kind="kde",
+    cut=0
+)
+```
+
+**How does this differ by class?**
+
+All that has changed from the last plot is adding in the split by `class` over multiple columns:
+
+```{python}
+sns.displot(
+    data=passengers,
+    x="age",
+    hue="gender",
+    kind="kde",
+    cut=0,
+    col="class",
+    col_order=["1st", "2nd", "3rd"]
+)
+```
+
+**Combining**
+
+To reduce the duplication of effort here, I create a function which, given a set of data, calculated the survived fraction within. This is then called three times, once for each class:
+
+```{python}
+def survived_ratio(df):
+    yes = df[df["survived"] == "yes"]
+    return len(yes) / len(df)
+
+ratio_1st = survived_ratio(passengers[passengers["class"] == "1st"])
+ratio_2nd = survived_ratio(passengers[passengers["class"] == "2nd"])
+ratio_3rd = survived_ratio(passengers[passengers["class"] == "3rd"])
+
+print(ratio_1st, ratio_2nd, ratio_3rd)
+```
+:::

@@ -1,0 +1,12 @@
+## About this book
+
+Python is known for its simple syntax, which makes it an excellent choice for beginners, and it has become a very popular tool for analysing data. This book introduces Python programming first, then uses it to work with data:
+
+- @sec-foundations: write and run simple programs in a notebook.
+- @sec-reusable-code: organise your code into functions and modules, and handle errors.
+- @sec-pandas: read, query and filter tables of data.
+- @sec-visualisation: explore your data and communicate your results with plots.
+- @sec-machine-learning: train and evaluate models with scikit-learn.
+- @sec-case-studies: worked examples from research.
+
+If you already know some Python, set up your workspace and go straight to the chapter you need.

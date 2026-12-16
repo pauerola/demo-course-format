@@ -1,0 +1,24 @@
+# Case studies {#sec-case-studies}
+
+::: section-question
+How is this used in research?
+:::
+
+::: {.callout-tip .key-points title="In short"}
+- Six worked examples that apply machine learning to real questions.
+- They don't depend on each other, so choose the ones that interest you.
+:::
+
+These examples were written by our research advocates and build on @sec-machine-learning.
+
+{{< include _breast-cancer.qmd >}}
+
+{{< include _house-prices.qmd >}}
+
+{{< include _medical-images.qmd >}}
+
+{{< include _feature-importance.qmd >}}
+
+{{< include _morphological-traits.qmd >}}
+
+{{< include _alzheimers-disease.qmd >}}

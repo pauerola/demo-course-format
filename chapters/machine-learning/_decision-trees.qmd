@@ -1,0 +1,278 @@
+## Practice: decision trees and random forests {#sec-decision-trees}
+
+::: {.callout-tip .key-points title="In this exercise"}
+- Understand how a decision tree chooses its questions using Gini impurity
+- Train, evaluate and visualise a decision tree classifier
+- Recognise overfitting and control it with `max_depth`
+- Combine many trees into a random forest and compare feature importances
+
+:::
+
+::: {.callout-note .deeper collapse="true" title="Trainer notes"}
+Completion time: 25 minutes
+
+| Part | Time |
+|---|---|
+| Key concepts (read) | 5 min |
+| Tasks 1–2: the data and a first tree | 7 min |
+| Task 3: overfitting | 5 min |
+| Tasks 4–5: random forest and feature importance | 8 min |
+| Going further (optional) | extra |
+
+Based on [Decision Trees](https://bristol-training.github.io/getting-started-ai-1/pages/301-decision-trees.html) (Getting Started with AI, part 1) and [Random Forest](https://bristol-training.github.io/getting-started-ai-2/pages/201-random-forest.html) (part 2).
+
+`sns.load_dataset("penguins")` downloads the data from the internet the first time it is called.
+
+Common issues:
+
+- `RandomForestClassifier` does not accept text columns: `sex` must be one-hot encoded first (`pd.get_dummies`).
+- Test accuracies on 67 penguins move in steps of 1.5%, so small differences between models are not meaningful.
+:::
+
+### Key concepts
+
+#### Decision trees
+
+A **decision tree** is a supervised model that makes a prediction by asking a sequence of yes/no questions about the features, such as *"Is the flipper length ≤ 207.5 mm?"*. Each question splits the data into two branches; at the end of each path, a **leaf** gives the prediction (a class for classification, a number for regression). Trees are popular because they are easy to read and explain, and because they do not need the features to be scaled.
+
+```{python}
+#| echo: false
+
+# Load libraries
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import classification_report
+
+# Load the dataset
+penguins = sns.load_dataset("penguins")
+
+# Remove rows with missing values for simplicity
+penguins = penguins.dropna()
+
+# Select numeric features and target
+features = ["bill_length_mm", "bill_depth_mm", "flipper_length_mm", "body_mass_g"]
+X = penguins[features]
+y = penguins["species"]
+
+# Split into training and test sets (80 / 20)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+# Choose the model
+clf = DecisionTreeClassifier(max_depth=3, random_state=42)
+
+# Fit the model
+clf.fit(X_train, y_train)
+
+fig, ax = plt.subplots(figsize=(16, 6))
+
+plot_tree(
+    clf,
+    feature_names=features,
+    class_names=clf.classes_,
+    filled=True,       # colour nodes by majority class
+    rounded=True,
+    ax=ax
+)
+
+plt.title("Decision Tree — Palmer Penguins (max_depth=3)")
+plt.tight_layout()
+plt.show()
+```
+**Visualising the Tree**. One strength of decision trees is that you can draw them and read off the exact logic the model uses. Each node in the diagram shows the splitting rule, number of samples that reach it, and the majority class.
+
+#### How a tree chooses its questions: Gini impurity
+
+At each node, the tree looks for the feature and threshold that best separate the classes. It measures how mixed a group is with the **Gini impurity**:
+
+$$
+G = 1 - \sum_k p_k^2
+$$
+
+where $p_k$ is the fraction of samples in the group that belong to class $k$. A **pure** group (only one class) has $G = 0$; a 50/50 mix of two classes has $G = 0.5$. The algorithm tries every feature and every threshold, calculates the weighted average impurity of the two resulting groups, and keeps the split that reduces the impurity the most (the largest **Gini gain**). It then repeats the process in each branch.
+
+::: slide-break
+:::
+
+#### Overfitting
+
+If we let a tree keep splitting, it ends up with tiny leaves that each contain a single training sample: it **memorises** the training data, including its noise, and generalises poorly to new data. Limiting the depth of the tree (`max_depth`) or the minimum size of a leaf (`min_samples_leaf`) keeps it simpler.
+
+#### Random forests
+
+A **random forest** trains many decision trees, each on a random sample of the training data (drawn with replacement, a *bootstrap* sample) and considering a random subset of the features at each split. The forest predicts by **majority vote** of its trees. This is called **bagging** (bootstrap aggregation). Each individual tree may overfit in a different way, but their errors tend to cancel out, so the forest is usually more accurate and more stable than a single tree, at the cost of being harder to interpret.
+
+### The data
+
+We use the [Palmer penguins dataset](https://allisonhorst.github.io/palmerpenguins/): measurements of 344 penguins of three species (Adelie, Chinstrap and Gentoo) from islands in Antarctica. Our goal is to predict the species.
+
+```{python}
+import seaborn as sns
+from sklearn.model_selection import train_test_split
+
+penguins = sns.load_dataset("penguins").dropna()
+
+features = ["bill_length_mm", "bill_depth_mm", "flipper_length_mm", "body_mass_g"]
+X = penguins[features]
+y = penguins["species"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+penguins.head()
+```
+
+### Tasks
+
+::: {.callout-note .exercise title="Task 1 · Explore the data (3 min)"}
+Make a seaborn pair plot of the four features coloured by species. Which single feature looks most useful to separate Gentoo penguins from the other two species? Which one separates Adelie from Chinstrap?
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+```{python}
+sns.pairplot(penguins, vars=features, hue="species", height=2);
+```
+
+Gentoo penguins have much longer flippers (and lower bill depth) than the other two species. Adelie and Chinstrap have similar flippers but different bill lengths.
+:::
+
+::: slide-break
+:::
+
+::: {.callout-note .exercise title="Task 2 · Train and visualise a tree (4 min)"}
+1. Train a `DecisionTreeClassifier(max_depth=3, random_state=42)` and calculate its accuracy on the test set.
+2. Draw the tree with `sklearn.tree.plot_tree` (use `feature_names`, `class_names=tree.classes_` and `filled=True`).
+3. Follow the path for a penguin with flippers of 195 mm, a bill length of 50 mm, a bill depth of 18 mm and a body mass of 3700 g. Which species does the tree predict?
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+```{python}
+import matplotlib.pyplot as plt
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+
+tree = DecisionTreeClassifier(max_depth=3, random_state=42)
+tree.fit(X_train, y_train)
+print(f"Decision tree test accuracy: {tree.score(X_test, y_test):.1%}")
+
+fig, ax = plt.subplots(figsize=(14, 7))
+plot_tree(tree, feature_names=features, class_names=tree.classes_, filled=True, rounded=True, ax=ax);
+```
+
+Each box shows the question, the Gini impurity, the number of training samples, how they are distributed between the classes and the majority class. Our penguin has short flippers (≤ 207.5 mm), so it goes left at the root. Its bill is long (> 43.35 mm), so it goes right, and its body mass is ≤ 4125 g, so it ends in a leaf where 41 of 41 training penguins are Chinstrap: the tree predicts a **Chinstrap**. We can check it:
+
+```{python}
+import pandas as pd
+
+new_penguin = pd.DataFrame([[50, 18, 195, 3700]], columns=features)
+tree.predict(new_penguin)
+```
+:::
+
+::: slide-break
+:::
+
+::: {.callout-note .exercise title="Task 3 · Overfitting (5 min)"}
+Train trees with `max_depth` from 1 to 10 (use `random_state=42`). For each one, record the accuracy on the **training** set and on the **test** set. Plot both curves with `sns.lineplot`. What happens to each accuracy as the tree gets deeper? Which depth would you choose?
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+```{python}
+rows = []
+for depth in range(1, 11):
+    model = DecisionTreeClassifier(max_depth=depth, random_state=42).fit(X_train, y_train)
+    rows.append({"max_depth": depth, "set": "training", "accuracy": model.score(X_train, y_train)})
+    rows.append({"max_depth": depth, "set": "test", "accuracy": model.score(X_test, y_test)})
+depth_results = pd.DataFrame(rows)
+
+sns.lineplot(data=depth_results, x="max_depth", y="accuracy", hue="set", marker="o");
+```
+
+The training accuracy keeps rising until it reaches 100% at depth 5: from there on, the tree classifies every training penguin perfectly, because it has memorised them. The test accuracy rises quickly to 94% at depth 2, improves slightly at depth 5 (95.5%), and then stays flat: the extra questions of deeper trees only fit details of the training set. Penguins are easy to separate, so the gap between training and test accuracy is small here; on noisier data, test accuracy often *decreases* for deep trees. A depth of 2–5 is a good choice; the shallower the tree, the easier it is to read.
+:::
+
+::: slide-break
+:::
+
+::: {.callout-note .exercise title="Task 4 · A random forest (5 min)"}
+1. Train a `RandomForestClassifier(n_estimators=300, random_state=42)` on the same four features and compare its test accuracy with the single tree.
+2. The forest can also use the categorical column `sex`. Create a new feature table with `pd.get_dummies(penguins[features + ["sex"]], dtype=int)`, split it in the same way, retrain the forest and compare.
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+```{python}
+from sklearn.ensemble import RandomForestClassifier
+
+forest = RandomForestClassifier(n_estimators=300, random_state=42)
+forest.fit(X_train, y_train)
+print(f"Random forest test accuracy (4 features): {forest.score(X_test, y_test):.1%}")
+
+X_sex = pd.get_dummies(penguins[features + ["sex"]], dtype=int)
+Xs_train, Xs_test, ys_train, ys_test = train_test_split(
+    X_sex, y, test_size=0.2, random_state=42, stratify=y
+)
+forest_sex = RandomForestClassifier(n_estimators=300, random_state=42).fit(Xs_train, ys_train)
+print(f"Random forest test accuracy (+ sex):      {forest_sex.score(Xs_test, ys_test):.1%}")
+X_sex.head()
+```
+
+The forest (97.0%) is more accurate than the single tree of depth 3 (94.0%). One-hot encoding turns `sex` into two columns of 0s and 1s (`sex_Female`, `sex_Male`). With it, the forest classifies all 67 test penguins correctly, although that is only two more penguins than before: with such a small test set, the difference should not be over-interpreted.
+:::
+
+::: slide-break
+:::
+
+::: {.callout-note .exercise title="Task 5 · Feature importance (3 min)"}
+Both models have a `feature_importances_` attribute, which measures how much each feature reduced the impurity across all the splits. Make a seaborn bar plot comparing the importances of the four features in the tree of Task 2 and the forest of Task 4. What differences do you notice?
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+```{python}
+importances = pd.concat([
+    pd.DataFrame({"feature": features, "importance": tree.feature_importances_, "model": "decision tree"}),
+    pd.DataFrame({"feature": features, "importance": forest.feature_importances_, "model": "random forest"}),
+])
+sns.barplot(data=importances, y="feature", x="importance", hue="model");
+```
+
+The single tree relies almost entirely on two features, flipper length and bill length (the ones used in its first questions), and gives bill depth and body mass very little importance. The forest spreads the importance across all four features, because its trees see different random subsets of features and data. This is one reason why forests are more robust: they do not depend on a single feature.
+:::
+
+### Going further (optional)
+
+::: {.callout-note .exercise title="Extension"}
+- Put a `StandardScaler` in front of the decision tree with `make_pipeline` (see @sec-scaling-pca). Does the accuracy change? Why?
+- Use `GridSearchCV` to tune `max_depth` (1–10) and `min_samples_leaf` (1, 5, 10) of the forest.
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+```{python}
+from sklearn.model_selection import GridSearchCV
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+scaled_tree = make_pipeline(StandardScaler(), DecisionTreeClassifier(max_depth=3, random_state=42))
+scaled_tree.fit(X_train, y_train)
+print(f"Tree without scaling: {tree.score(X_test, y_test):.1%}")
+print(f"Tree with scaling:    {scaled_tree.score(X_test, y_test):.1%}")
+
+search = GridSearchCV(
+    RandomForestClassifier(n_estimators=100, random_state=42),
+    {"max_depth": range(1, 11), "min_samples_leaf": [1, 5, 10]},
+)
+search.fit(X_train, y_train)
+print(f"Best parameters: {search.best_params_}, test accuracy: {search.score(X_test, y_test):.1%}")
+```
+
+Scaling does not change the tree: each question compares one feature with a threshold, and scaling just moves the threshold. Trees and forests are insensitive to the units of the features.
+:::
+
+::: {.callout-tip title="Key points"}
+- A **decision tree** predicts by asking a sequence of yes/no questions, chosen to reduce the **Gini impurity** as much as possible.
+- Deep trees **overfit**: training accuracy keeps rising while test accuracy does not. Limit `max_depth`.
+- A **random forest** averages many trees trained on random samples of data and features, which makes it more accurate and stable.
+- Trees and forests do **not** need feature scaling, but categorical features must be encoded as numbers.
+:::

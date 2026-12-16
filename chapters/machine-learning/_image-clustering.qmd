@@ -1,0 +1,285 @@
+## Practice: clustering images {#sec-image-clustering}
+
+::: {.callout-tip .key-points title="In this exercise"}
+- Represent an image as a table of pixels with red, green and blue features
+- Group the colours of an image with k-means clustering
+- Choose the number of clusters with the elbow method
+- Use clustering to segment and measure features in several images
+
+:::
+
+::: {.callout-note .deeper collapse="true" title="Trainer notes"}
+Completion time: 30 minutes
+
+| Part | Time |
+|---|---|
+| Key concepts (read) | 5 min |
+| Tasks 1–3: images as data | 8 min |
+| Tasks 4–5: k-means and choosing k | 10 min |
+| Task 6: measuring moles in several images | 7 min |
+| Going further (optional) | extra |
+
+Based on the medical image clustering example in @sec-case-studies. Learners need to download the three images and change the paths in the code to where they saved them.
+
+Only Pillow (installed with matplotlib), NumPy, pandas, seaborn and scikit-learn are needed; `scikit-image` is not required.
+
+Common issues:
+
+- Cluster numbers are arbitrary and change between runs: identify the "mole" cluster by its colour (the darkest centroid), not by its number.
+- Running k-means on all 270,000 pixels of an image is slow; fit on a sample and then `predict` all the pixels.
+:::
+
+### Key concepts
+
+#### Images are data
+
+A digital colour image is a grid of **pixels**. Each pixel has three values, the intensity of **red**, **green** and **blue** (RGB), usually between 0 and 255. In Python an image is a 3D array of shape *(height, width, 3)*. If we **reshape** it into a 2D table with one row per pixel and three columns (R, G, B), each pixel becomes an *instance* with three *features*, and we can apply the same machine learning tools as for any other table.
+
+#### Clustering colours with k-means
+
+**Clustering** is an unsupervised task: grouping instances that are similar to each other, without any labels. **k-means** is the most common algorithm. Given a number of clusters $k$, it:
+
+1. places $k$ cluster centres (*centroids*) in the data,
+2. assigns each point to its nearest centroid,
+3. moves each centroid to the mean of the points assigned to it,
+4. repeats steps 2 and 3 until the assignments stop changing.
+
+Applied to pixels, the data space is the **colour space**, and each centroid is a representative colour. Replacing every pixel by the colour of its centroid gives an image with only $k$ colours (**colour quantisation**). If the colours correspond to different objects, for example dark mole and lighter skin, the clusters **segment** the image into regions that we can measure.
+
+#### Choosing the number of clusters
+
+$k$ is a hyperparameter. A common heuristic is the **elbow method**: plot the *inertia* (the sum of squared distances of each point to its centroid) against $k$. Inertia always decreases as $k$ grows, but beyond a certain point (the "elbow") adding clusters gives little improvement. In practice, the right $k$ also depends on the question: two clusters may be enough to separate a mole from skin, while more are needed to reproduce the image faithfully.
+
+### The data
+
+We use three photographs of skin moles. Download them and save them in your working directory:
+
+- [mole.jpg](/data/mole.jpg)
+- [mole2.jpg](/data/mole2.jpg)
+- [mole3.jpg](/data/mole3.jpg)
+
+```{python}
+import numpy as np
+from PIL import Image
+
+# Change this to the folder where you saved the images
+image_dir = "data"
+
+img = np.array(Image.open(f"{image_dir}/mole.jpg")) / 255  # scale values to 0–1
+img.shape
+```
+
+### Tasks
+
+::: {.callout-note .exercise title="Task 1 · Look at the image (2 min)"}
+Display the image with `plt.imshow`. What do the three numbers in `img.shape` represent? How many pixels does the image have?
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+```{python}
+import matplotlib.pyplot as plt
+
+plt.imshow(img)
+plt.axis("off");
+print(f"{img.shape[0]} rows × {img.shape[1]} columns = {img.shape[0] * img.shape[1]:,} pixels, 3 colour channels")
+```
+
+The shape is (height, width, colour channels): 450 × 600 pixels, each with a red, a green and a blue value.
+:::
+
+::: slide-break
+:::
+
+::: {.callout-note .exercise title="Task 2 · From image to table (3 min)"}
+1. Reshape the image into a 2D array with one row per pixel and three columns (hint: `img.reshape(-1, 3)`).
+2. Store it in a pandas DataFrame with columns `Red`, `Green` and `Blue`.
+3. Take a random sample of 5% of the pixels (`sample(frac=0.05, random_state=42)`), which we will use to explore and fit the models faster.
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+```{python}
+import pandas as pd
+
+pixels = pd.DataFrame(img.reshape(-1, 3), columns=["Red", "Green", "Blue"])
+pixels_sample = pixels.sample(frac=0.05, random_state=42)
+
+print(f"{len(pixels):,} pixels, {len(pixels_sample):,} in the sample")
+pixels.head()
+```
+:::
+
+::: slide-break
+:::
+
+::: {.callout-note .exercise title="Task 3 · Explore the colour space (3 min)"}
+Make a seaborn scatter plot of `Red` against `Green` for the sample, colouring each point with the pixel's own colour (pass `c=pixels_sample.to_numpy()` to `sns.scatterplot`). Can you see groups of colours? How strongly are the channels related?
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+```{python}
+import seaborn as sns
+
+fig, axs = plt.subplots(1, 3, figsize=(15, 4.5))
+for ax, (a, b) in zip(axs, [("Red", "Green"), ("Red", "Blue"), ("Green", "Blue")]):
+    sns.scatterplot(data=pixels_sample, x=a, y=b, c=pixels_sample.to_numpy(), s=5, linewidth=0, ax=ax)
+```
+
+The channels are strongly correlated: darker pixels are low in all three, and lighter skin pixels are high in all three. Most pixels form a dense band of skin tones, with a tail of darker mole pixels towards the origin.
+:::
+
+::: slide-break
+:::
+
+::: {.callout-note .exercise title="Task 4 · Cluster the colours (5 min)"}
+1. Fit `KMeans(n_clusters=5, n_init=10, random_state=42)` on the pixel sample.
+2. Display the 5 cluster centres as a colour palette (hint: `plt.imshow([kmeans.cluster_centers_])`).
+3. Use `kmeans.predict` to assign **every** pixel of the image to a cluster, replace each pixel by its cluster centre, reshape back to the original image shape and plot it next to the original.
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+```{python}
+from sklearn.cluster import KMeans
+
+kmeans = KMeans(n_clusters=5, n_init=10, random_state=42).fit(pixels_sample)
+
+plt.imshow([kmeans.cluster_centers_])
+plt.axis("off");
+```
+
+```{python}
+labels = kmeans.predict(pixels)
+clustered = kmeans.cluster_centers_[labels].reshape(img.shape)
+
+fig, axs = plt.subplots(1, 2, figsize=(12, 4.5))
+for ax, image, title in zip(axs, [img, clustered], ["Original", "5 colours (k-means)"]):
+    ax.imshow(image)
+    ax.set_title(title)
+    ax.axis("off")
+```
+
+With only 5 colours the image is still easy to recognise: the main dark regions of the mole are preserved, although fine details such as hairs and subtle shading are lost.
+:::
+
+::: slide-break
+:::
+
+::: {.callout-note .exercise title="Task 5 · How many clusters? (5 min)"}
+1. Fit k-means on the sample for $k$ from 1 to 10 and record `kmeans.inertia_` each time. Plot the inertia against $k$ with `sns.lineplot`. Where is the elbow?
+2. Show the clustered image for $k$ = 2, 4 and 8. What is each value of $k$ good for?
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+```{python}
+inertia = pd.DataFrame({
+    "k": range(1, 11),
+    "inertia": [KMeans(n_clusters=k, n_init=10, random_state=42).fit(pixels_sample).inertia_
+                for k in range(1, 11)],
+})
+sns.lineplot(data=inertia, x="k", y="inertia", marker="o");
+```
+
+The inertia drops sharply from $k$ = 1 to $k$ = 2 and decreases slowly after that: the elbow is at $k$ = 2, matching the two main types of pixel in the image (mole and skin).
+
+```{python}
+fig, axs = plt.subplots(1, 3, figsize=(15, 4))
+for ax, k in zip(axs, [2, 4, 8]):
+    km = KMeans(n_clusters=k, n_init=10, random_state=42).fit(pixels_sample)
+    ax.imshow(km.cluster_centers_[km.predict(pixels)].reshape(img.shape))
+    ax.set_title(f"k = {k}")
+    ax.axis("off")
+```
+
+With $k$ = 2 the image is split into "dark" (mole) and "light" (skin), which is ideal for segmentation. More clusters reproduce the image more faithfully (shading, hairs), which is useful for compression or a detailed description, but no longer gives a single "mole" region.
+:::
+
+::: slide-break
+:::
+
+::: {.callout-note .exercise title="Task 6 · Measure the moles in several images (7 min)"}
+We want to compare the size of the mole in the three images.
+
+1. Load the three images in a loop and build a single pixel table with an extra column `image` that records which file each pixel came from.
+2. Fit k-means with **2 clusters** on a 5% sample of all the pixels together, so that "dark" means the same in every image.
+3. Find which cluster is the mole: the one whose centroid is darkest (smallest sum of R, G and B).
+4. Calculate the percentage of each image covered by the mole, plot it with `sns.barplot`, and show the mole mask of each image.
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+```{python}
+files = ["mole.jpg", "mole2.jpg", "mole3.jpg"]
+images = {}
+tables = []
+for file in files:
+    image = np.array(Image.open(f"{image_dir}/{file}")) / 255
+    images[file] = image
+    table = pd.DataFrame(image.reshape(-1, 3), columns=["Red", "Green", "Blue"])
+    table["image"] = file
+    tables.append(table)
+all_pixels = pd.concat(tables, ignore_index=True)
+
+colours = ["Red", "Green", "Blue"]
+kmeans2 = KMeans(n_clusters=2, n_init=10, random_state=42)
+kmeans2.fit(all_pixels[colours].sample(frac=0.05, random_state=42))
+
+mole_cluster = kmeans2.cluster_centers_.sum(axis=1).argmin()  # darkest centroid
+all_pixels["mole"] = kmeans2.predict(all_pixels[colours]) == mole_cluster
+
+mole_area = (all_pixels.groupby("image")["mole"].mean() * 100).reset_index(name="% of image")
+sns.barplot(data=mole_area, x="image", y="% of image")
+mole_area
+```
+
+```{python}
+fig, axs = plt.subplots(2, 3, figsize=(15, 7))
+for i, file in enumerate(files):
+    mask = all_pixels.loc[all_pixels["image"] == file, "mole"].to_numpy().reshape(images[file].shape[:2])
+    axs[0, i].imshow(images[file])
+    axs[0, i].set_title(file)
+    axs[1, i].imshow(mask, cmap="gray_r")
+    axs[1, i].set_title("mole mask")
+for ax in axs.flat:
+    ax.axis("off")
+```
+
+The mole covers about 30% of `mole.jpg`, 17% of `mole2.jpg` and 13% of `mole3.jpg`. The three images have the same size, so the percentages can be compared directly (to compare real sizes, the photos would also need the same magnification). The masks follow the outline of each mole closely, but clustering only looks at colour: pale hairs crossing the mole are left out, and anything dark outside it (a shadow, a dark hair, a pen mark) would be counted as mole. In a real study we would check the masks by eye before trusting the measurement.
+:::
+
+### Going further (optional)
+
+::: {.callout-note .exercise title="Extension: data augmentation"}
+Medical image datasets are often small. **Data augmentation** creates modified copies of existing images (rotated, flipped, blurred, with different brightness...) to give a model more varied training data.
+
+1. Create a flipped (`np.fliplr(img)`), a rotated (`np.rot90(img)`) and a darker (`img * 0.7`) version of `mole.jpg`.
+2. Use the 2-cluster model of Task 6 to measure the mole area in each version. Which transformations change the measurement? What does this tell you about which augmentations are "safe" for this task?
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+```{python}
+original = images["mole.jpg"]
+versions = {
+    "original": original,
+    "flipped": np.fliplr(original),
+    "rotated": np.rot90(original),
+    "darker": original * 0.7,
+}
+
+def mole_percentage(image):
+    labels = kmeans2.predict(pd.DataFrame(image.reshape(-1, 3), columns=colours))
+    return 100 * (labels == mole_cluster).mean()
+
+fig, axs = plt.subplots(1, 4, figsize=(16, 4))
+for ax, (name, image) in zip(axs, versions.items()):
+    ax.imshow(image)
+    ax.set_title(f"{name}: {mole_percentage(image):.1f}% mole")
+    ax.axis("off")
+```
+
+Flipping and rotating move the pixels around but do not change their colours, so the measured area is identical. Changing the brightness changes the colours, and many skin pixels are now classified as mole. Geometric transformations are safe augmentations for this task, but colour changes would require re-thinking how the clusters are defined, for example by fitting k-means on each image separately.
+:::
+
+::: {.callout-tip title="Key points"}
+- An image is a 3D array; **reshaped** to one row per pixel, it becomes a table with R, G and B features.
+- **k-means** groups pixels with similar colours; replacing each pixel by its centroid reduces the image to $k$ colours.
+- The **elbow method** helps choose $k$, but the best value depends on the question (segmentation vs. faithful reproduction).
+- Clustering can **segment** and **measure** features across many images, but the results must be checked: cluster numbers are arbitrary, and anything with a similar colour ends up in the same cluster.
+:::

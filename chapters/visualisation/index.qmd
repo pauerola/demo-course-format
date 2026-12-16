@@ -1,0 +1,29 @@
+# Data visualisation {#sec-visualisation}
+
+::: section-question
+Which plot tells the story in my data?
+:::
+
+::: section-meta
+1 final exercise
+:::
+
+::: {.callout-tip .key-points title="In short"}
+- seaborn draws plots directly from a pandas `DataFrame`.
+- Use `relplot` for relationships, `displot` for distributions and `catplot` for categories.
+- Keep the number of variables in a plot small, and label your axes.
+:::
+
+By the end of this chapter you will be able to choose and create plots to explore your data and communicate your results.
+
+{{< include _plotting-with-seaborn.qmd >}}
+
+{{< include _relationships.qmd >}}
+
+{{< include _distributions.qmd >}}
+
+{{< include _categories.qmd >}}
+
+{{< include _improving-plots.qmd >}}
+
+{{< include _titanic.qmd >}}

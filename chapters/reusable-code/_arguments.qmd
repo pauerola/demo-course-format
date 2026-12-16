@@ -1,0 +1,61 @@
+## Arguments
+
+Note that you must pass in the right number of arguments to a function. `ounces_to_grams` expects one argument, so if you pass more or less you will get an error. Try this now:
+
+```{python}
+#| error: true
+def ounces_to_grams(weight):
+    new_weight = weight * 28.3495
+    return new_weight
+
+weight_in_grams = ounces_to_grams()  # We've removed the arguments to this function
+
+print(weight_in_grams, "g")
+```
+
+As you can see, Python tells you that you've given the function a wrong number of arguments. It expects 1 (`weight`). Likewise, if you give too many arguments you get a similar error:
+
+```{python}
+#| error: true
+
+def ounces_to_grams(weight):
+    new_weight = weight * 28.3495
+    return new_weight
+
+weight_in_grams = ounces_to_grams(12, 10)  # We've passed too many arguments now
+
+print(weight_in_grams, "g")
+```
+
+::: slide-break
+:::
+
+It is possible to define functions that take no arguments:
+
+```{python}
+def pi():
+    return 3.14159
+
+answer = pi()
+print(answer)
+```
+
+single arguments:
+
+```{python}
+def double(x):
+    return x * 2
+
+answer = double(4)
+print(answer)
+```
+
+or lots of arguments:
+
+```{python}
+def lots_of_args(a, b, c, d, e):
+    return {"a": a, "b": b, "c": c, "d": d, "e": e}
+
+answer = lots_of_args(1, 2, 3, 4, 5)
+print(answer)
+```

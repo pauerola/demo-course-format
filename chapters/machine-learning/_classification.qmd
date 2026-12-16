@@ -1,0 +1,187 @@
+## Fitting data: classification
+
+::: {.callout-tip .key-points title="In this section"}
+   - Use scikit-learn to train a classification model
+   - Understand how hyperparameters may influence the model output
+   - Visualize model results using seaborn
+
+:::
+
+::: {.callout-note .deeper collapse="true" title="Trainer notes"}
+Recommended time: 30 minutes
+
+This section introduces another machine learning model, but for classification in this case.
+
+Common issues: 
+- Understanding the method of K-nearest neighbors
+
+:::
+
+So far we have been using linear regression, which is a supervised regression technique. We're going to carry on with supervised techniques but look instead at how we can classify or categorise data using an algorithm called *K-nearest neighbours*.
+
+When you ask for a prediction from k-NN for a data point $x$, the algorithm looks at all the training data that was passed in and finds the $k$ nearest (e.g. the 5 nearest) data points. The label of $x$ will then be based on whichever label was found most frequently within the $k$ neighbours.
+
+![](/assets/knn.gif)
+
+We'll start by grabbing some data which represents an interesting case for some classification methods. Start by loading the data file:
+
+```python
+import pandas as pd
+
+data = pd.read_csv("https://bristol-training.github.io/data-analysis-python-2/data/moons.csv")
+```
+
+::: slide-break
+:::
+
+```{python}
+#| echo: false
+import pandas as pd
+
+data = pd.read_csv("./data/moons.csv")
+```
+
+If we look at the first few rows of this data, we can see it has two features (`x1` and `x2`) and one target column (`y`). The target column is an integer, which suggests it will work well with a classification algorithm:
+
+```{python}
+data.head()
+```
+
+Let's also have a look at the data visually to see what we're working with:
+
+```{python}
+import seaborn as sns
+
+sns.scatterplot(data=data, x="x1", y="x2", hue="y", palette="Dark2")
+```
+
+::: slide-break
+:::
+
+We can grab out the features and target parts now to use in scikit-learn shortly:
+
+```{python}
+X = data[["x1", "x2"]]
+y = data["y"]
+```
+
+As ever, we need to split our data into a training data set and a test data set:
+
+```{python}
+from sklearn.model_selection import train_test_split
+
+train_X, test_X, train_y, test_y = train_test_split(X, y)
+```
+
+Now we have our data and it's all in the correct format ($X$ is a 2D table of data and $y$ is a single column of labels), we can go ahead and use our model.
+
+As usual it works by importing the model, [`KNeighborsClassifier`](https://scikit-learn.org/stable/modules/generated/sklearn.neighbors.KNeighborsClassifier.html), making an instance of it (setting the hyperparameters) and then fitting it by passing it $X$ and $y$ for the training data set.
+
+The most important hyperparameter for k-NN is $k$, or the number of neighbours. The model defaults to 5 but you can set it to any integer you wish.
+
+```{python}
+from sklearn.neighbors import KNeighborsClassifier
+
+model = KNeighborsClassifier(n_neighbors=5)
+model.fit(train_X, train_y)
+```
+
+::: slide-break
+:::
+
+At this point, our `model` is ready to use. I'll point out one important difference between k-NN and other algorithms and that is how it stores the information you have given it.
+
+Thinking back to the example of the linear regression from earlier, in that case we gave the model some data (50 $x$,$y$ values) and based on those it calculated two parameters of interest, the gradient and the y-intercept. No matter how many training examples we give it, it will always generalise those data down to two parameters.
+
+K-nearest neighbours is different in that it is a *non-generalising learning algorithm* (also referred to as *instance-based learning*). It doesn't simplify down the training data we pass in, it actually stores *all* of it internally. Thinking about it, this makes sense as when we ask it to make a prediction it needs to actually go and find the data points that are near the prediction site. This means that if we train a model on more data, the model becomes more heavyweight (i.e. may use more memory) and will likely become slower (as it needs to check more points to find the neighbours).
+
+In general, this will not cause a problem but it's something that you should be aware of.
+
+We can use our model in the same way as in the past to, for example, check the performance against the test data set:
+
+```{python}
+model.score(test_X, test_y)
+```
+
+That looks like a very good score indeed. Is that believable or do you think we've done something wrong?
+
+Let's take a look at the distribution of predictions compared to the input data.
+
+::: slide-break
+:::
+
+We'll use a built-in function from sklearn called `DecisionBoundaryDisplay.from_estimator` to plot the predictions of the model, compared to the input data.:
+
+```{python}
+from sklearn.inspection import DecisionBoundaryDisplay
+
+DecisionBoundaryDisplay.from_estimator(model, X, cmap="PRGn")
+sns.scatterplot(data=X, x="x1", y="x2", hue=y, palette="Dark2")
+```
+
+Here we can see that all of the green points are sitting in the one background area and the orange points are all in their area. In this case, it makes sense that it's got a very good score since the data are not overlapping much.
+
+::: {.callout-note .exercise title="Exercise"}
+Run the code above and make sure you see the same output.
+
+Experiment with different values of `n_neighbors` when creating the model (between 1 and 200).
+
+How does varying this value affect the prediction map or the model score?
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+This answer page shows the results of trying different values of `noise` and `n_neighbors` when fitting k-NN to a dummy data set. For you to complete the exercise I would just expect you to manually change the values and rerun the cells to look at the differences. On this page I have done something a little more complicated in order to visualise all the combinations in one plot.
+
+```{python}
+import matplotlib.pyplot as plt
+import seaborn as sns
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.inspection import DecisionBoundaryDisplay
+```
+
+We'll loop over a range of neighbour counts:
+
+```{python}
+neighbours = [1, 5, 10, 100, 150]
+```
+
+Start by grabbing the data:
+
+```{python}
+data = pd.read_csv("./data/moons.csv")
+X = data[["x1", "x2"]]
+y = data["y"]
+
+train_X, test_X, train_y, test_y = train_test_split(X, y, random_state=42)
+```
+
+We then loop over the range of values we want, fit the model and plot the result for each.
+
+```{python}
+# We'll plot the results in a grid of subplots
+fig, axs = plt.subplots(
+    nrows=len(neighbours),
+    ncols=1,
+    figsize=(8, 30),
+    constrained_layout=True,
+    sharex=True,
+    sharey=True
+)
+
+for row, n_neighbors in enumerate(neighbours):
+    # Fit and score the model (uses the `n_neighbors` variable)
+    model = KNeighborsClassifier(n_neighbors=n_neighbors).fit(train_X, train_y)
+    score = model.score(test_X, test_y)
+
+    # Plot the results in the grid of subplots
+    ax = axs[row]
+    ax.set_xlim(-2, 3)
+    ax.set_ylim(-1.5, 2)
+    ax.set_title(f"k: {n_neighbors}, score={score:.2}")
+    DecisionBoundaryDisplay.from_estimator(model, X, cmap="PRGn", ax=ax)
+    sns.scatterplot(data=X, x="x1", y="x2", hue=y, ax=ax, palette="Dark2")
+    ax.get_legend().set_visible(False)
+```
+:::

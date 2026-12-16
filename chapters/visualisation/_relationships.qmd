@@ -1,0 +1,118 @@
+## Plotting relationships
+
+We'll start with looking at how we can visualise how data are related to each other. seaborn offers a generic interface for doing this called `relplot()`. You can find more information in the seaborn [documentation for the `relplot()` function](https://seaborn.pydata.org/generated/seaborn.relplot.html) and the more general page on [visualising statistical relationships](https://seaborn.pydata.org/tutorial/relational.html).
+
+You use `relplot()` by passing it the DataFrame you want to explore and the two dimensions of the table that you want to compare. This only makes sense for dimensions that are numerical (e.g. height, weight, price, etc.) and not for "categorical" data like "day of the week" or "species". The numerical variables in our data are `total_bill`, `tip` and `size`.
+
+The `data` argument should be the entire DataFrame and the `x` and `y` arguments should be the names of the columns to plot. So, to plot the values of tips against the total bill, we do:
+
+```{python}
+sns.relplot(
+    data=tips,
+    x="total_bill",
+    y="tip",
+)
+```
+
+::: slide-break
+:::
+
+By default it creates a scatter plot and uses the column names as axis labels. To set the axis labels to something more useful, you can call `set()` on the object returned by `relplot()`:
+
+```{python}
+sns.relplot(
+    data=tips,
+    x="total_bill",
+    y="tip",
+).set(
+    xlabel="Total bill (£)",
+    ylabel="Tip (£)",
+)
+```
+
+In the example above we chose two variables from our table of data and used them as a visual dimension in our plot. We wanted the total bill to be represented as the distance from left-to-right and the tip amount to be represented as the distance from bottom-to-top.
+
+::: slide-break
+:::
+
+seaborn provides a bunch of different dimensions onto which you can map your data:
+
+- `x=`: see above
+- `y=`: see above
+- `hue=`: assign a different colour depending on the value. If the variable is numerical then it will vary the colour smoothly, if it is categorical then it will assign discrete colours to each category.
+- `size=`: vary the size of the marker depending on the value
+- `style=`: use a different marker type (e.g. ▲, ◆, ●, ◼) for the variable. Only makes sense for discrete variables.
+- `row=` and `col=`: for discrete variables, draw a separate subplot along a row or column for each category
+
+::: slide-break
+:::
+
+If you have multiple dimensions to visualise, you can therefore plot up to 7 dimensional data. Here's an example using 5 dimensions for different variables:
+
+```{python}
+sns.relplot(
+    data=tips,
+    x="total_bill",
+    y="tip",
+    hue="day",
+    size="size",
+    style="time",
+).set(
+    xlabel="Total bill (£)",
+    ylabel="Tip (£)",
+)
+```
+
+::: slide-break
+:::
+
+But this very quickly gets very hard to interpret and understand. It is instead recommended to keep the number of variables plotted at once small and instead use the plotting dimensions redundantly, i.e. using both the marker style and the hue for the same data variable. This can make the plot more accessible when printed in black-and-white or when viewed by someone with colour-blindness:
+
+```{python}
+sns.relplot(
+    data=tips,
+    x="total_bill",
+    y="tip",
+    hue="day",
+    style="day",
+).set(
+    xlabel="Total bill (£)",
+    ylabel="Tip (£)",
+)
+```
+
+::: slide-break
+:::
+
+::: {.callout-note .exercise title="Exercise"}
+- Using the `bill_per_person` and `percent_tip` columns from the previous chapter, plot the relationship between the percentage tip, and the bill per-person.
+- Set the colour of the data points to be based on the day of the week.
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+```{.python}
+import pandas as pd
+
+tips = pd.read_csv("./data/tips.csv")
+```
+
+```{python}
+tips["bill_per_person"] = tips["total_bill"] / tips["size"]
+tips["percent_tip"] = (tips["tip"] / tips["total_bill"])*100
+```
+
+```{python}
+import seaborn as sns
+
+sns.relplot(
+    data=tips,
+    x="bill_per_person",
+    y="percent_tip",
+    hue="day",
+    style="day",
+).set(
+    xlabel="Bill per person (£)",
+    ylabel="Tip percent",
+)
+```
+:::

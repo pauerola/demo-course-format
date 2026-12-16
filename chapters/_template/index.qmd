@@ -1,0 +1,18 @@
+# Chapter title
+
+::: section-question
+The question this chapter answers?
+:::
+
+::: section-meta
+1 exercise
+:::
+
+::: {.callout-tip .key-points title="In short"}
+- First main point.
+- Second main point.
+:::
+
+{{< include _first-section.qmd >}}
+
+{{< include _exercise.qmd >}}
