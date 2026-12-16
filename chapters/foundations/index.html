@@ -1,0 +1,2932 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Python foundations – Data Science and Software Engineering in Python</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<link href="../../chapters/reusable-code/index.html" rel="next">
+<link href="../../index.html" rel="prev">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+
+
+</head>
+
+<body class="nav-sidebar docked fullcontent">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title"><span id="sec-foundations" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Python foundations</span></span></h1>
+        </a>     
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../../index.html" class="sidebar-logo-link">
+      <img src="../../assets/logo.png" alt="" class="sidebar-logo py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Data Science and Software Engineering in Python</a> 
+    </div>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Python foundations</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Writing reusable code</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pandas/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Working with data in pandas</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/visualisation/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Data visualisation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Machine learning</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/credits/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Credits</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/case-studies/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Case studies</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block"><span id="sec-foundations" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Python foundations</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="section-question">
+<p>How do I tell a computer what to do?</p>
+</div>
+<div class="section-meta">
+<p>1 worksheet</p>
+</div>
+<div class="key-points callout callout-style-default callout-tip callout-titled" title="In short">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+In short
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>A program is a list of precise instructions, which the computer follows one by one.</li>
+<li>Variables store data: numbers, strings, booleans, lists and dictionaries.</li>
+<li><code>if</code> statements choose which code to run, and <code>for</code> and <code>while</code> loops repeat it.</li>
+<li>Error messages are there to help. Start reading them from the last line.</li>
+</ul>
+</div>
+</div>
+<p>By the end of this chapter you will be able to write and run simple programs in a notebook.</p>
+<section id="what-is-programming" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="what-is-programming"><span class="header-section-number">1.1</span> What is programming?</h2>
+<section id="how-a-computer-works" class="level3" data-number="1.1.1">
+<h3 data-number="1.1.1" class="anchored" data-anchor-id="how-a-computer-works"><span class="header-section-number">1.1.1</span> How a computer works</h3>
+<p>Imagine a computer as a highly efficient, precise worker designed to process information and execute tasks exactly as instructed.</p>
+<p>At the heart of this system are two essential components:</p>
+<ul>
+<li><p><strong>Central Processing Unit (CPU)</strong> - Its primary role is to interpret and carry out instructions. It operates at remarkable speed, handling millions of instructions per second.</p></li>
+<li><p><strong>Memory (RAM)</strong> - It is the workspace where the computer temporarily stores the information and instructions the CPU needs to access. Unlike long-term storage (like a hard drive), memory is volatile and its contents are lost when the computer is turned off.</p></li>
+</ul>
+<p>Fundamentally, the CPU retrieves the next instruction from memory, interprets what it means and carries out the instruction — whether that’s performing a calculation or moving data. This cycle is repeated continuously, allowing the computer to perform complex tasks by breaking them down into simple, <strong>sequential</strong> steps.</p>
+</section>
+<section id="programming" class="level3" data-number="1.1.2">
+<h3 data-number="1.1.2" class="anchored" data-anchor-id="programming"><span class="header-section-number">1.1.2</span> Programming</h3>
+<p>A program is, in essence, an algorithm: a step-by-step procedure for solving a problem or performing a task. The computer follows these instructions exactly as written, with no room for interpretation or assumption.</p>
+<p>A programming language is a formal system of instructions used to create computer applications. In other words, it allows humans to communicate with computers by providing a way for writing instructions that can be executed by a machine.</p>
+<p>Programming is the process of writing a precise sequence of instructions that tell the computer what to do.</p>
+</section>
+</section>
+<section id="hello-python" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="hello-python"><span class="header-section-number">1.2</span> Hello, Python!</h2>
+<p>We will use <em>notebooks</em> to run Python code. In Google Colab, open a new one with <code>File</code> &gt; <code>New notebook in Drive</code>. In JupyterLab, click the “Notebook” icon in the launcher.</p>
+<p>Once the notebook is launched, you will see a wide box with a <code>[ ]:</code> to the left. The box is an input cell where you type any Python code you want to run. For instance, type:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Hello, Python!"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Then, to run the cell click the button (▶) on the left or press Ctrl-Enter or Shift-Enter with the cursor inside. The output will appear below when the cell is run:</p>
+<div id="bee410bb" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Hello, Python!"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Hello, Python!</code></pre>
+</div>
+</div>
+<p>Congratulations, you’ve just written and executed your very first Python code!</p>
+<p>Python has special integration with Jupyter Notebooks and so can display output directly into the page. For example <code>pandas</code> will format tables of data nicely and <code>matplotlib</code> will embed graphs directly. Try copying the below code into a new cell and run it (<strong>we don’t expect you to understand it</strong>):</p>
+<div class="slide-break">
+
+</div>
+<div id="65834030" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>temp <span class="op">=</span> pd.DataFrame(</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">3.1</span>, <span class="fl">2.4</span>, <span class="fl">4.8</span>, <span class="fl">4.1</span>, <span class="fl">3.4</span>, <span class="fl">4.2</span>],</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    columns<span class="op">=</span>[<span class="st">"temp (°C)"</span>],</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span>pd.RangeIndex(<span class="dv">2000</span>, <span class="dv">2006</span>, name<span class="op">=</span><span class="st">"year"</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>temp</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">temp (°C)</th>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">year</th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2000</td>
+<td>3.1</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">2001</td>
+<td>2.4</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2002</td>
+<td>4.8</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">2003</td>
+<td>4.1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2004</td>
+<td>3.4</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">2005</td>
+<td>4.2</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="71b51294" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>temp.plot()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-4-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<section id="commenting-your-code" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="commenting-your-code"><span class="header-section-number">1.2.1</span> Commenting your code</h3>
+<p>It is <strong>good practice</strong> to add comments to your code so it is easy to understand by other programmers or even yourself after a few months. This is particularly important if there’s anything non-obvious in your code. To add a comment you can use a <code>#</code> symbol at any position in your script, and whatever comes after the <code>#</code> will be ignored by Python when running that line of code.</p>
+<div id="99799067" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># This script prints my favourite colour</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># print("Don't print me!") </span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"My favourite colour is red"</span>) <span class="co"># print my favourite colour</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>My favourite colour is red</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="variables" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="variables"><span class="header-section-number">1.3</span> Variables</h2>
+<p>Variables are names that refer to values or other objects. They act as memory containers for storing data values and are created when you assign a value to them using the assignment operator <code>=</code>. For example, <code>x = 5</code> assigns the integer value 5 to the variable <code>x</code>.</p>
+<p>The value stored in a variable can change or vary throughout your program and can be any data type such as integers, strings, or lists. You will see different data types in the next section.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="st">"Jean Golding"</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>age <span class="op">=</span> <span class="dv">27</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>weight <span class="op">=</span> <span class="fl">76.4</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Choosing the correct name for a particular variable is an important task as a non-descriptive name (or worse, an incorrect name) will be very confusing for you and anyone reading your code. For instance, for a variable which contains a number representing a distance in miles, avoid shortened names like <code>dm</code>, <code>distm</code> or <code>d</code> and instead use a name like <code>distance_miles</code>. Remember, code will be written once but read many times so make it easy to read.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Key points">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Key points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>When naming variables in Python, there are specific rules to follow:</p>
+<ul>
+<li>Variable names can include letters (both uppercase and lowercase), digits, and underscores (<code>_</code>), but they cannot start with a digit. Examples of valid variable names include <code>my_var</code> and <code>var_2</code>; <strong>invalid</strong> examples would be <code>2var</code> (starts with a digit) or <code>my-var</code> (contains a hyphen).</li>
+<li>Variable names are case-sensitive, meaning <code>myVariable</code>, <code>MyVariable</code>, and <code>MYVARIABLE</code> would be considered different variables.</li>
+</ul>
+</div>
+</div>
+<section id="getting-data-in" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="getting-data-in"><span class="header-section-number">1.3.1</span> Getting data in</h3>
+<p>So far, all the code we’ve run is somewhat static. Variables get assigned a value in our code and every time we run it, the output will always be the same. We will see a lot more of this throughout this book, but for now we will introduce one more function that Python provides, <a href="https://docs.python.org/3/library/functions.html#input"><code>input</code></a>.</p>
+<p>The <code>print</code> function is how we get information <em>out</em> of our program, and the <code>input</code> function is a way of getting data <em>into</em> it. The function will pause the program and wait for you to type something in followed by <em>Enter</em>, and assign your input to a variable on the left hand side of the <code>=</code>.</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>colour.py</strong></pre>
+</div>
+<div class="sourceCode" id="cb9" data-filename="colour.py"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fav <span class="op">=</span> <span class="bu">input</span>(<span class="st">"What is your favourite colour?"</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"My favourite colour is"</span>, fav)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Now, if we run these lines of code, it will print the message specified and wait for you to type something. If you type “red” and then press enter, it will assign “red” to the variable <code>fav</code> and then use that variable in the final <code>print</code> function:</p>
+<div id="9469c514" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-stdout">
+<pre><code>What is your favourite colour? red
+My favourite colour is red</code></pre>
+</div>
+</div>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Create a code so the value of the variable <code>name</code> is set using the <code>input</code> function.</p>
+<p>The code should print out:</p>
+<pre><code>What is your name?</code></pre>
+<p>wait for you to type your name and press <em>Enter</em>, then print out:</p>
+<pre><code>What is your name? Jean
+Hello Jean</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>greeting <span class="op">=</span> <span class="st">"Hello"</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="bu">input</span>(<span class="st">"What is your name? "</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(greeting, name)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div id="f43fd9bb" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-stdout">
+<pre><code>What is your name? Jean
+Hello Jean</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="data-types" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="data-types"><span class="header-section-number">1.4</span> Data types</h2>
+<p>In Python we have several built-in data types. The most common types of data that you will find are numbers, strings and booleans.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Key points">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Key points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Python is dynamically typed, meaning you don’t need to declare the type of a variable explicitly.</li>
+<li>You can use the <code>type()</code> function to check the data type of a variable.</li>
+<li>Data types determine what operations can be performed on the data.</li>
+<li>You can convert between different data types using built-in functions like <code>int()</code>, <code>float()</code> and <code>str()</code></li>
+</ul>
+</div>
+</div>
+<section id="numeric-types" class="level3" data-number="1.4.1">
+<h3 data-number="1.4.1" class="anchored" data-anchor-id="numeric-types"><span class="header-section-number">1.4.1</span> Numeric Types</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Description</th>
+<th>Type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>integers or whole numbers</td>
+<td>int</td>
+<td>a = int(12)</td>
+</tr>
+<tr class="even">
+<td>floating-point numbers</td>
+<td>float</td>
+<td>b = float(7.3)</td>
+</tr>
+</tbody>
+</table>
+<div id="f539b27b" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">12</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="fl">7.3</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"A:"</span>, a, <span class="bu">type</span>(a))</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"B:"</span>, b, <span class="bu">type</span>(b))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>A: 12 &lt;class 'int'&gt;
+B: 7.3 &lt;class 'float'&gt;</code></pre>
+</div>
+</div>
+</section>
+<section id="text-types" class="level3" data-number="1.4.2">
+<h3 data-number="1.4.2" class="anchored" data-anchor-id="text-types"><span class="header-section-number">1.4.2</span> Text Types</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Description</th>
+<th>Type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>textual data (strings)</td>
+<td>str</td>
+<td>a = “Jean Golding”</td>
+</tr>
+</tbody>
+</table>
+<div id="2529cbe6" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>name <span class="op">=</span> <span class="st">"Jean Golding"</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Name:"</span>, name, <span class="bu">type</span>(name))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Name: Jean Golding &lt;class 'str'&gt;</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="Note that">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note that
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>It’s important that when writing numbers in your scripts, you do not put quotation marks around them, otherwise they will be recognized by the Python interpreter as strings. There is a difference between 3.14159 and “3.14159”, the first is a number and the second is just a pair of characters.</p>
+<div id="a6b645b5" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>pi <span class="op">=</span> <span class="fl">3.14159</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"pi:"</span>, pi, <span class="bu">type</span>(pi))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>pi: 3.14159 &lt;class 'float'&gt;</code></pre>
+</div>
+</div>
+<div id="1b975b5c" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>pi <span class="op">=</span> <span class="st">"3.14159"</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"pi:"</span>, pi, <span class="bu">type</span>(pi))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>pi: 3.14159 &lt;class 'str'&gt;</code></pre>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="boolean-types" class="level3" data-number="1.4.3">
+<h3 data-number="1.4.3" class="anchored" data-anchor-id="boolean-types"><span class="header-section-number">1.4.3</span> Boolean Types</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Description</th>
+<th>Type</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>boolean values (True or False)</td>
+<td>bool</td>
+<td>a = True</td>
+</tr>
+</tbody>
+</table>
+<div id="55101ba9" class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">23</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a <span class="op">!=</span> b)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>True</code></pre>
+</div>
+</div>
+<p>We can assign this boolean value to a variable:</p>
+<div id="976015d7" class="cell" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> (a <span class="op">!=</span> b)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"c:"</span>, c, <span class="bu">type</span>(c))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>c: True &lt;class 'bool'&gt;</code></pre>
+</div>
+</div>
+<p>Note the use of the brackets around <code>a != b</code>. This isn’t necessary here, but it can help to make the code clearer!</p>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Without using Python, can you tell what data type these variables are?</p>
+<div class="sourceCode" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">32</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>number_of_participants <span class="op">=</span> <span class="st">"1017"</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>Friday <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="bu">float</span>(<span class="dv">1</span>)</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">10</span><span class="op">&lt;</span><span class="dv">8</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><code>x</code> is an integer</p>
+<p><code>number_of_participants</code> is a string</p>
+<p><code>Friday</code> is a boolean</p>
+<p><code>y</code> is a float</p>
+<p><code>a</code> is a boolean</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="operators" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="operators"><span class="header-section-number">1.5</span> Operators</h2>
+<p>Operators are essential for performing various operations on variables and values. You may want to multiply two numbers or compare them to know which one is greater, and operators allow us to do this.</p>
+<section id="arithmetic-operators" class="level3" data-number="1.5.1">
+<h3 data-number="1.5.1" class="anchored" data-anchor-id="arithmetic-operators"><span class="header-section-number">1.5.1</span> Arithmetic Operators</h3>
+<p>Arithmetic operators can be used with numerical variables such as <code>int</code> and <code>float</code>. Some of them are:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Description</th>
+<th>Operator</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Addition</td>
+<td>+</td>
+<td>a + b</td>
+</tr>
+<tr class="even">
+<td>Subtraction</td>
+<td>-</td>
+<td>a - b</td>
+</tr>
+<tr class="odd">
+<td>Multiplication</td>
+<td>*</td>
+<td>a * b</td>
+</tr>
+<tr class="even">
+<td>Division</td>
+<td>/</td>
+<td>a / b</td>
+</tr>
+<tr class="odd">
+<td>Exponentiation</td>
+<td>**</td>
+<td>a ** b</td>
+</tr>
+</tbody>
+</table>
+<div id="3b8f736f" class="cell" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">9</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Subtraction:'</span>, a <span class="op">-</span> b)</span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Division:'</span>, a <span class="op">/</span> b)</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Power:'</span>, a <span class="op">**</span> b)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Subtraction: 7
+Division: 4.5
+Power: 81</code></pre>
+</div>
+</div>
+</section>
+<section id="comparison-operators" class="level3" data-number="1.5.2">
+<h3 data-number="1.5.2" class="anchored" data-anchor-id="comparison-operators"><span class="header-section-number">1.5.2</span> Comparison Operators</h3>
+<p>We can compare two variables (or a variable and a value) using comparison operators. They are applicable to numerical variables, strings and booleans.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Description</th>
+<th>Operator</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Equal To</td>
+<td>==</td>
+<td>a == b</td>
+</tr>
+<tr class="even">
+<td>Not Equal To</td>
+<td>!=</td>
+<td>a != b</td>
+</tr>
+<tr class="odd">
+<td>Greater Than</td>
+<td>&gt;</td>
+<td>a &gt; b</td>
+</tr>
+<tr class="even">
+<td>Less Than</td>
+<td>&lt;</td>
+<td>a &lt; b</td>
+</tr>
+<tr class="odd">
+<td>Greater Than or Equal To</td>
+<td>&gt;=</td>
+<td>a &gt;= b</td>
+</tr>
+<tr class="even">
+<td>Less Than or Equal To</td>
+<td>&lt;=</td>
+<td>a &lt;= b</td>
+</tr>
+</tbody>
+</table>
+<div id="5e8714c1" class="cell" data-execution_count="15">
+<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Equal To:"</span>, a <span class="op">==</span> b)</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Less Than:"</span>, a <span class="op">&lt;</span> b)</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Not Equal To:"</span>, a <span class="op">!=</span> b)</span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Greater Than:"</span>, a <span class="op">&gt;</span> b)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Equal To: False
+Less Than: False
+Not Equal To: True
+Greater Than: True</code></pre>
+</div>
+</div>
+</section>
+<section id="logical-operators" class="level3" data-number="1.5.3">
+<h3 data-number="1.5.3" class="anchored" data-anchor-id="logical-operators"><span class="header-section-number">1.5.3</span> Logical Operators</h3>
+<p>Logical operators are used to combine conditional statements or negate them, and can only be applied to booleans.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Description</th>
+<th>Operator</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Logical AND</td>
+<td>and</td>
+<td>(a == b) and (a &gt; c)</td>
+</tr>
+<tr class="even">
+<td>Logical OR</td>
+<td>or</td>
+<td>(a &gt; b) or (a &lt; c)</td>
+</tr>
+<tr class="odd">
+<td>Logical NOT</td>
+<td>not</td>
+<td>not (a &gt; b)</td>
+</tr>
+</tbody>
+</table>
+<div id="c6d9e4a6" class="cell" data-execution_count="16">
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"(a == b) and (a &gt; c)"</span>, (a <span class="op">==</span> b) <span class="kw">and</span> (a <span class="op">&gt;</span> c))</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"(a &gt; b) or (a &lt; c)"</span>, (a <span class="op">&gt;</span> b) <span class="kw">or</span> (a <span class="op">&lt;</span> c))</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"not (a &gt; b):"</span>, <span class="kw">not</span> (a <span class="op">&gt;</span> b))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(a == b) and (a &gt; c) False
+(a &gt; b) or (a &lt; c) True
+not (a &gt; b): False</code></pre>
+</div>
+</div>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Define two strings <code>str1="Tuesday"</code> and <code>str2="Wednesday"</code>, and compare them (e.g.&nbsp;equal, greater and less than).</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="d194ac4d" class="cell" data-execution_count="17">
+<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>str1<span class="op">=</span><span class="st">"Tuesday"</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>str2<span class="op">=</span><span class="st">"Wednesday"</span></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(str1,<span class="st">"equal to"</span>,str2,<span class="st">":"</span>,str1<span class="op">==</span>str2)</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(str1,<span class="st">"greater than"</span>,str2,<span class="st">":"</span>,str1<span class="op">&gt;</span>str2)</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(str1,<span class="st">"less than"</span>,str2,<span class="st">":"</span>,str1<span class="op">&lt;</span>str2)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Tuesday equal to Wednesday : False
+Tuesday greater than Wednesday : False
+Tuesday less than Wednesday : True</code></pre>
+</div>
+</div>
+<p>It is easy to understand that the operator <code>==</code> returns <code>True</code> if two strings are the same. But what about <code>&gt;</code> and <code>&lt;</code>?</p>
+<p>Python doesn’t understand the meaning of words “Tuesday” and “Wednesday”, they are just two chains of characters. The operator <code>&gt;</code> will return <code>True</code> if the string <code>str1</code> comes after alphabetically than <code>str2</code>, and <code>&lt;</code> will return <code>True</code> if the string <code>str1</code> comes before alphabetically than <code>str2</code>.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="lists" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="lists"><span class="header-section-number">1.6</span> Lists</h2>
+<p>Until now all the variables we have used have contained a single piece of information, for example, <code>a = 4</code> makes a variable a containing a single number, 4. It’s very common to want to refer to collections of data. You can think, for example, of a bank statement that contains the list of expenses you had last month.</p>
+<p>Python has several built-in data structures that facilitate working with this common kind of data. In this chapter we will see <code>list</code> and <code>dictionary</code>.</p>
+<section id="creating-a-list" class="level3" data-number="1.6.1">
+<h3 data-number="1.6.1" class="anchored" data-anchor-id="creating-a-list"><span class="header-section-number">1.6.1</span> Creating a list</h3>
+<p>A <code>list</code> is a data type that stores an ordered sequence of elements and can be created using square brackets <code>[]</code>, with elements separated by commas <code>,</code>. Create a new notebook with the following code:</p>
+<div id="2325ffb7" class="cell" data-execution_count="18">
+<div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>my_list <span class="op">=</span> [<span class="st">"cat"</span>, <span class="st">"dog"</span>, <span class="st">"horse"</span>]</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_list)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>This will create a Python <code>list</code> with three elements and assign it to the variable <code>my_list</code>. The square brackets <code>[</code> and <code>]</code> in this case mean “create a list” and the elements of the list are separated by commas. As with previous variable types, you can print lists by passing their name to the <code>print()</code> function. Run this code and look at the output.</p>
+<div id="46a00030" class="cell" data-execution_count="19">
+<div class="cell-output cell-output-stdout">
+<pre><code>['cat', 'dog', 'horse']</code></pre>
+</div>
+</div>
+<p>You can have as many items in a list as you like, even zero items as in:</p>
+<div id="c1162bca" class="cell" data-execution_count="20">
+<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>my_list <span class="op">=</span> []</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>You can even have a mixture of different type of data types:</p>
+<div id="669035bf" class="cell" data-execution_count="21">
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>my_list <span class="op">=</span> [<span class="dv">5</span>, <span class="fl">34.6</span>, <span class="st">"Hello"</span>, <span class="op">-</span><span class="dv">6</span>, <span class="va">False</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="slide-break">
+
+</div>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Edit <code>my_list</code> so it has some more items in it. Try adding some different data types or rearranging items. Check that the output matches what you expect.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>We have changed our list by adding two more items to the end of it. We add an integer, <code>7</code> and a new string, <code>"quail"</code>. Each is still separated by a comma:</p>
+<div id="b6349007" class="cell" data-execution_count="22">
+<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>my_list <span class="op">=</span> [<span class="st">"cat"</span>, <span class="st">"dog"</span>, <span class="st">"horse"</span>, <span class="dv">7</span>, <span class="st">"quail"</span>]</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_list)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>['cat', 'dog', 'horse', 7, 'quail']</code></pre>
+</div>
+</div>
+<p>Here we edit our list so that the items are all in a different order:</p>
+<div id="b18e00b2" class="cell" data-execution_count="23">
+<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>my_list <span class="op">=</span> [<span class="st">"quail"</span>, <span class="st">"cat"</span>, <span class="dv">7</span>, <span class="st">"dog"</span>, <span class="st">"horse"</span>]</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_list)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>['quail', 'cat', 7, 'dog', 'horse']</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="indexing" class="level3" data-number="1.6.2">
+<h3 data-number="1.6.2" class="anchored" data-anchor-id="indexing"><span class="header-section-number">1.6.2</span> Indexing</h3>
+<p>The power of Python’s lists comes not simply from being able to hold many pieces of data but from being able to get specific pieces of data out. The primary method of this is called <em>indexing</em>. Indexing a list in Python is done using the square brackets <code>[]</code>. This is a different use of the square brackets to that which we saw above for <em>making</em> a list.</p>
+<p>To get a single element out of a list you write the name of the variable followed by a pair of square brackets with a single number between them:</p>
+<div id="5cb72e4d" class="cell" data-execution_count="24">
+<div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>my_list <span class="op">=</span> [<span class="st">"cat"</span>, <span class="st">"dog"</span>, <span class="st">"horse"</span>]</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_list[<span class="dv">1</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>dog</code></pre>
+</div>
+</div>
+<p>The code <code>my_list[1]</code> means “give me the number 1 element of the list <code>my_list</code>”. Is the above output what you expected?</p>
+<p>You have probably noticed that it prints <code>dog</code> whereas you may have expected it to print <code>cat</code>. This is because in Python you count from zero when indexing lists and so index <code>1</code> refers to the second item in the list. To get the first item you must use the index <code>0</code>. This <a href="https://en.wikipedia.org/wiki/Zero-based_numbering">“zero-indexing”</a> is very common and is used in many programming languages.</p>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Try accessing some different elements from the list by putting in different numbers between the square brackets.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>As well as setting <code>my_element</code> to the “0th” element of the list, we also print the value of the element at index 2:</p>
+<div id="a85f50d9" class="cell" data-execution_count="25">
+<div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>my_list <span class="op">=</span> [<span class="st">"cat"</span>, <span class="st">"dog"</span>, <span class="st">"horse"</span>]</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>my_element <span class="op">=</span> my_list[<span class="dv">0</span>]</span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_element)</span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_list[<span class="dv">2</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>cat
+horse</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="reverse-indexing" class="level3" data-number="1.6.3">
+<h3 data-number="1.6.3" class="anchored" data-anchor-id="reverse-indexing"><span class="header-section-number">1.6.3</span> Reverse indexing</h3>
+<p>Putting a single positive number in the square brackets gives us back the element which is at that distance from the start of the list, but what if we want the <em>last</em> element? If we know the length of the list (in our case here, 3 elements) then we can use that to know the index of the last element (in this case, <code>2</code>), but perhaps we don’t know how long the list is (or we don’t want to check it).</p>
+<p>In this case we can use Python’s reverse indexing by placing a negative integer in the square brackets:</p>
+<div id="00b5ed87" class="cell" data-execution_count="26">
+<div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>my_list <span class="op">=</span> [<span class="st">"cat"</span>, <span class="st">"dog"</span>, <span class="st">"horse"</span>]</span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_list[<span class="op">-</span><span class="dv">1</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>horse</code></pre>
+</div>
+</div>
+<p>If you run this code then you will see that it prints <code>horse</code> which is the last item in the list. Using negative numbers allows you to count backwards from the end of the list so that <code>-1</code> is the last item, <code>-2</code> is the second-last item etc.</p>
+</section>
+<section id="slicing" class="level3" data-number="1.6.4">
+<h3 data-number="1.6.4" class="anchored" data-anchor-id="slicing"><span class="header-section-number">1.6.4</span> Slicing</h3>
+<p>As well as being able to select individual elements from a list, you can also grab sections of it at once. This process of asking for subsections of a list is called <em>slicing</em>. Slicing starts out the same way as standard indexing (i.e.&nbsp;with square brackets) but instead of putting a single number between them, you put multiple numbers separated by a colon.</p>
+<p>Between the square brackets you put two numbers, the starting index and the ending index. So, to get the elements from index <code>2</code> to index <code>4</code>, you do:</p>
+<div id="7ee53b4e" class="cell" data-execution_count="27">
+<div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>my_list <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">5</span>, <span class="st">"green"</span>, <span class="fl">5.3</span>, <span class="st">"house"</span>, <span class="dv">100</span>, <span class="dv">1</span>]</span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>my_slice <span class="op">=</span> my_list[<span class="dv">2</span>:<span class="dv">5</span>]</span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_slice)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>['green', 5.3, 'house']</code></pre>
+</div>
+</div>
+<p>You see what is printed is <code>['green', 5.3, 'house']</code> which is index <code>2</code> (<code>'green'</code>), index <code>3</code> (<code>5.3</code>) and index <code>4</code> (<code>'house'</code>). Notice that it did not give us the element at index <code>5</code> and that is because with slicing, Python will give you the elements from the starting index up to, <strong>but not including</strong>, the end index.</p>
+</section>
+<section id="errors-while-working-with-lists" class="level3" data-number="1.6.5">
+<h3 data-number="1.6.5" class="anchored" data-anchor-id="errors-while-working-with-lists"><span class="header-section-number">1.6.5</span> Errors while working with lists</h3>
+<p>It is very likely that indexing lists is the first time you will see a Python error. Seeing Python errors (also sometimes called <em>exceptions</em>) is not a sign that you’re a bad programmer or that you’re doing something terrible. Even experienced programmers see Python errors on their screen.</p>
+<p>Error messages are in fact a very useful feedback mechanism for the programmer but that can be a bit daunting when you first see them. Let’s recreate a typical error message: a list with three elements will not have an element at index <code>6</code> (the highest index in that case would be <code>2</code>) and produce an error if we ask for it.</p>
+<div id="835a12d3" class="cell" data-execution_count="28">
+<div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>my_list <span class="op">=</span> [<span class="st">"cat"</span>, <span class="st">"dog"</span>, <span class="st">"horse"</span>]</span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>my_element <span class="op">=</span> my_list[<span class="dv">6</span>]</span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_element)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-error">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
+<span class="ansi-red-fg">IndexError</span>                                Traceback (most recent call last)
+<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[27]</span><span class="ansi-green-fg">, line 3</span>
+<span class="ansi-green-fg">      1</span> my_list = [<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">cat</span><span class="ansi-yellow-fg">"</span>, <span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">dog</span><span class="ansi-yellow-fg">"</span>, <span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">horse</span><span class="ansi-yellow-fg">"</span>]
+<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">3</span> my_element = my_list[<span class="ansi-green-fg">6</span>]
+<span class="ansi-green-fg">      5</span> <span style="color:rgb(0,135,0)">print</span>(my_element)
+
+<span class="ansi-red-fg">IndexError</span>: list index out of range</pre>
+</div>
+</div>
+</div>
+<p>This is a very dense collection of information. Usually the <em>last</em> line of an error is where the most useful information is. In this case, the last line reads <code>IndexError: list index out of range</code> which has two parts to it. The first is the word before the colon which tells you that the type of the exception is an <code>IndexError</code>, i.e.&nbsp;an error when <em>indexing</em>. The second part of that line is usually a slightly more descriptive message, in this case telling us that the specific problem was that the index was “out of range”, i.e.&nbsp;too high or too low.</p>
+<p>Moving to the lines above that, we can see printed the line of code at which the exception occurred along with the line number within the code (line 3). These are essential in larger work to track down where the problem came from.</p>
+<p>Take your time to read the error messages when they are printed to the screen, they will most likely help you solve the issue.</p>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Edit your code to print various slices of a list. If you get an error printed, make sure you understand what it is telling you.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>We make a list and then select a few slices of it:</p>
+<div id="e74c2ed8" class="cell" data-execution_count="29">
+<div class="sourceCode cell-code" id="cb53"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>my_list <span class="op">=</span> [<span class="dv">3</span>, <span class="dv">5</span>, <span class="st">"green"</span>, <span class="fl">5.3</span>, <span class="st">"house"</span>, <span class="dv">100</span>, <span class="dv">1</span>]</span>
+<span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb53-3"><a href="#cb53-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_list[<span class="dv">2</span>:<span class="dv">4</span>])</span>
+<span id="cb53-4"><a href="#cb53-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_list[<span class="dv">3</span>:<span class="op">-</span><span class="dv">2</span>])</span>
+<span id="cb53-5"><a href="#cb53-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_list[<span class="op">-</span><span class="dv">4</span>:<span class="op">-</span><span class="dv">1</span>])</span>
+<span id="cb53-6"><a href="#cb53-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_list[<span class="dv">33</span>:<span class="dv">37</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>['green', 5.3]
+[5.3, 'house']
+[5.3, 'house', 100]
+[]</code></pre>
+</div>
+</div>
+<p>The first <code>print</code> selects every element from index-2 up to, but not including, the index-4, i.e.&nbsp;the 2nd and 3rd elements.</p>
+<p>The second <code>print</code> starts at index 3 and goes as far as index -2 (which is the same as index 5 in this list).</p>
+<p>The next <code>print</code> starts at index -4 (i.e.&nbsp;index 3) and goes until index -1 (i.e.&nbsp;index 6).</p>
+<p>Last, <code>print(my_list[33:37])</code> tries to access elements of a range that do not exist, but the behavior of Python is different when accessing a single element as we saw before. In this case, it returns an empty list instead of showing an error message. This wrapping of <em>slicing</em> calls give us some flexibility when accessing a <code>list</code>, but will require us to check, in most cases, that the output is not an empty list.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="adding-elements-to-lists" class="level3" data-number="1.6.6">
+<h3 data-number="1.6.6" class="anchored" data-anchor-id="adding-elements-to-lists"><span class="header-section-number">1.6.6</span> Adding elements to lists</h3>
+<p>Lists in Python are <em>dynamic</em>, meaning that they can change in size during execution. You can add items to the end of your list by using the <code>append</code> function. The <code>append</code> function is a little different to other functions that we have used so far (like <code>print</code>) in that it is a part of the <code>list</code> data type so we use it in a slightly different way.</p>
+<div id="4dee60cc" class="cell" data-execution_count="30">
+<div class="sourceCode cell-code" id="cb55"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a>my_list <span class="op">=</span> [<span class="st">"cat"</span>, <span class="st">"dog"</span>, <span class="st">"horse"</span>]</span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-3"><a href="#cb55-3" aria-hidden="true" tabindex="-1"></a>my_list.append(<span class="st">"quokka"</span>)</span>
+<span id="cb55-4"><a href="#cb55-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb55-5"><a href="#cb55-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_list)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>['cat', 'dog', 'horse', 'quokka']</code></pre>
+</div>
+</div>
+<p>Here you see we gave the name of our list (<code>my_list</code>) followed it by a dot (<code>.</code>) and then the name of the function that we wanted to call (<code>append</code>). Functions which are part of data types like this are sometimes called <em>methods</em>. We might describe the middle line here as “calling the <code>append</code> method on the object <code>my_list</code>”.</p>
+</section>
+</section>
+<section id="dictionaries" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="dictionaries"><span class="header-section-number">1.7</span> Dictionaries</h2>
+<p>Lists let you store lots of variables, and to access them by their location in the list. However, there are times when you want to store lots of variables, but access them using more complex relationships. One example is a <code>dictionary</code>, which lets you store variables and access them using a <em>key</em>.</p>
+<p>Dictionaries in Python are created using curly brackets. Put this in a new notebook cell:</p>
+<div id="1c5a4381" class="cell" data-execution_count="31">
+<div class="sourceCode cell-code" id="cb57"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>sounds <span class="op">=</span> {<span class="st">"cat"</span>: <span class="st">"meow"</span>, <span class="st">"dog"</span>: <span class="st">"woof"</span>, <span class="st">"horse"</span>: <span class="st">"neigh"</span>}</span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>cat_sound <span class="op">=</span> sounds[<span class="st">"cat"</span>]</span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cat_sound)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>meow</code></pre>
+</div>
+</div>
+<p>What we did here was create a dictionary on the first line. A dictionary is created using curly brackets (<code>{}</code>), in much the same way as square brackets are used for creating lists. The dictionary we created here has three items in it where each item comprises a <em>key</em> and a <em>value</em>. The <em>value</em> is the real data that we want to keep hold of and the <em>key</em> is how we can get at the data we want. The key and value are separated by a colon and each key-value pair is separated by a comma.</p>
+<p>On the next line we access the data in the dictionary <code>sounds</code>. Again, like lists we use the square brackets to ask questions of our data. In this case we’re asking the dictionary to give us the value associated with the key <code>"cat"</code> and so it will return to us <code>"meow"</code>.</p>
+<div class="slide-break">
+
+</div>
+<p>Since dictionaries can be quite large and it can sometimes be hard to see which parts are keys and which are values, it is possible to write dictionaries over multiple lines, one line per key-value item:</p>
+<div id="1ed74639" class="cell" data-execution_count="32">
+<div class="sourceCode cell-code" id="cb59"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>sounds <span class="op">=</span> {</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cat"</span>: <span class="st">"meow"</span>,</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dog"</span>: <span class="st">"woof"</span>,</span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"horse"</span>: <span class="st">"neigh"</span></span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a>cat_sound <span class="op">=</span> sounds[<span class="st">"cat"</span>]</span>
+<span id="cb59-8"><a href="#cb59-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-9"><a href="#cb59-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cat_sound)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise 1">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise 1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Edit your code to ask for the sound of a dog and a horse. What happens if you ask for an animal that isn’t in the dictionary?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="369580e5" class="cell" data-execution_count="33">
+<div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>sounds <span class="op">=</span> {</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cat"</span>: <span class="st">"meow"</span>,</span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dog"</span>: <span class="st">"woof"</span>,</span>
+<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"horse"</span>: <span class="st">"neigh"</span></span>
+<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-7"><a href="#cb60-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sounds[<span class="st">"cat"</span>])</span>
+<span id="cb60-8"><a href="#cb60-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sounds[<span class="st">"horse"</span>])</span>
+<span id="cb60-9"><a href="#cb60-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sounds[<span class="st">"duck"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>meow
+neigh</code></pre>
+</div>
+<div class="cell-output cell-output-error">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
+<span class="ansi-red-fg">KeyError</span>                                  Traceback (most recent call last)
+<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[32]</span><span class="ansi-green-fg">, line 9</span>
+<span class="ansi-green-fg">      7</span> <span style="color:rgb(0,135,0)">print</span>(sounds[<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">cat</span><span class="ansi-yellow-fg">"</span>])
+<span class="ansi-green-fg">      8</span> <span style="color:rgb(0,135,0)">print</span>(sounds[<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">horse</span><span class="ansi-yellow-fg">"</span>])
+<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">9</span> <span style="color:rgb(0,135,0)">print</span>(sounds[<span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">duck</span><span class="ansi-yellow-fg">"</span>])
+
+<span class="ansi-red-fg">KeyError</span>: 'duck'</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section id="adding-new-data-into-dictionaries" class="level3" data-number="1.7.1">
+<h3 data-number="1.7.1" class="anchored" data-anchor-id="adding-new-data-into-dictionaries"><span class="header-section-number">1.7.1</span> Adding new data into dictionaries</h3>
+<p>As with lists, dictionaries are dynamic so we can add entries into a dictionary.</p>
+<p>Let’s say that we want to add in a new sound for a cow into our <code>sounds</code> dictionary. The key that the data will have will be <code>"cow"</code> and the value will be <code>"moo"</code>. To do so we put <code>sounds["cow"]</code> on the left-hand side of a variable assignment expression, as if we’re making a new variable. On the right goes the data that we want to put into the dictionary:</p>
+<div id="4815f520" class="cell" data-execution_count="34">
+<div class="sourceCode cell-code" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>sounds <span class="op">=</span> {</span>
+<span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cat"</span>: <span class="st">"meow"</span>,</span>
+<span id="cb62-3"><a href="#cb62-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dog"</span>: <span class="st">"woof"</span>,</span>
+<span id="cb62-4"><a href="#cb62-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"horse"</span>: <span class="st">"neigh"</span></span>
+<span id="cb62-5"><a href="#cb62-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb62-6"><a href="#cb62-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-7"><a href="#cb62-7" aria-hidden="true" tabindex="-1"></a>sounds[<span class="st">"cow"</span>] <span class="op">=</span> <span class="st">"moo"</span></span>
+<span id="cb62-8"><a href="#cb62-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb62-9"><a href="#cb62-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sounds)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>This is saying that we want the value <code>"moo"</code> associated with the key <code>"cow"</code> in the dictionary <code>sounds</code>.</p>
+<p>Running it, we see:</p>
+<div id="c2c79f97" class="cell" data-execution_count="35">
+<div class="cell-output cell-output-stdout">
+<pre><code>{'cat': 'meow', 'dog': 'woof', 'horse': 'neigh', 'cow': 'moo'}</code></pre>
+</div>
+</div>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise 2">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise 2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Edit your code so that the dictionary is initially defined with only the cat and dog entries. Add the entry for the horse and then the cow dynamically.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-20" class="callout-20-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="1b6f9974" class="cell" data-execution_count="36">
+<div class="sourceCode cell-code" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>sounds <span class="op">=</span> {</span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cat"</span>: <span class="st">"meow"</span>,</span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dog"</span>: <span class="st">"woof"</span></span>
+<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-6"><a href="#cb64-6" aria-hidden="true" tabindex="-1"></a>sounds[<span class="st">"horse"</span>] <span class="op">=</span> <span class="st">"neigh"</span></span>
+<span id="cb64-7"><a href="#cb64-7" aria-hidden="true" tabindex="-1"></a>sounds[<span class="st">"cow"</span>] <span class="op">=</span> <span class="st">"moo"</span></span>
+<span id="cb64-8"><a href="#cb64-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-9"><a href="#cb64-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sounds)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>{'cat': 'meow', 'dog': 'woof', 'horse': 'neigh', 'cow': 'moo'}</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="uses-for-dictionaries" class="level3" data-number="1.7.2">
+<h3 data-number="1.7.2" class="anchored" data-anchor-id="uses-for-dictionaries"><span class="header-section-number">1.7.2</span> Uses for dictionaries</h3>
+<p>Dictionaries can be used for any key-value mapping. The example above was a mapping of an animal species (as a string) to an animal sound (as a string). You can use any data type you wish as the value in a dictionary. For example you might make a dictionary containing the population of some cities in millions (as a float):</p>
+<div id="b2a5d5c7" class="cell" data-execution_count="37">
+<div class="sourceCode cell-code" id="cb66"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a>census <span class="op">=</span> {</span>
+<span id="cb66-2"><a href="#cb66-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"London"</span>: <span class="fl">8.615</span>,</span>
+<span id="cb66-3"><a href="#cb66-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Paris"</span>: <span class="fl">2.244</span>,</span>
+<span id="cb66-4"><a href="#cb66-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Rome"</span>: <span class="fl">2.627</span>,</span>
+<span id="cb66-5"><a href="#cb66-5" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>or one which contains a list of authors as the key (as a string) and their books (as a list of strings):</p>
+<div id="319f2d5f" class="cell" data-execution_count="38">
+<div class="sourceCode cell-code" id="cb67"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a>bookshelf <span class="op">=</span> {</span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Terry Pratchett"</span>: [<span class="st">"Mort"</span>, <span class="st">"Jingo"</span>, <span class="st">"Truckers"</span>],</span>
+<span id="cb67-3"><a href="#cb67-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Jane Austen"</span>: [<span class="st">"Sense and Sensibility"</span>, <span class="st">"Pride and Prejudice"</span>],</span>
+<span id="cb67-4"><a href="#cb67-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Charles Dickens"</span>: [<span class="st">"Oliver Twist"</span>],</span>
+<span id="cb67-5"><a href="#cb67-5" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise 3">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise 3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Make a dictionary with the keys being the name of countries and the value being the country’s capital city. Print something like <code>"The capital of France is Paris"</code> for any item.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="e1fbcf60" class="cell" data-execution_count="39">
+<div class="sourceCode cell-code" id="cb68"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>capital <span class="op">=</span> {</span>
+<span id="cb68-2"><a href="#cb68-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"England"</span>: <span class="st">"London"</span>,</span>
+<span id="cb68-3"><a href="#cb68-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"France"</span> : <span class="st">"Paris"</span>,</span>
+<span id="cb68-4"><a href="#cb68-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Italy"</span>: <span class="st">"Rome"</span></span>
+<span id="cb68-5"><a href="#cb68-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb68-6"><a href="#cb68-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb68-7"><a href="#cb68-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"The capital of France is"</span>, capital[<span class="st">"France"</span>])</span>
+<span id="cb68-8"><a href="#cb68-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"The capital of Italy is"</span>, capital[<span class="st">"Italy"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>The capital of France is Paris
+The capital of Italy is Rome</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="control-structures" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="control-structures"><span class="header-section-number">1.8</span> Control structures</h2>
+<p>Earlier you were told that Python will read each one of your cells of code starting at the top and running each line of code until it reaches the bottom. The way we wrote code previously meant that we were manipulating each piece of data manually, this is not usually what we want in real applications. Real code will use control structures to create dynamic and structured programs capable of handling complex tasks while keeping the code more readable and understandable, which is crucial for collaboration, maintenance, and debugging.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../assets/path.jpg" title="Non-linear path" class="img-fluid figure-img"></p>
+<figcaption>Adapted from: <em>This Is A Book</em>, by Demetri Martin</figcaption>
+</figure>
+</div>
+<p>Imagine that you want to process your data in different ways depending on whether or not your samples are above a certain value, for example:</p>
+<pre><code>LOOP FOR EACH sample IN my_study
+    IF  sample value &gt; 100
+        DO SOMETHING
+    OTHERWISE
+        DO SOMETHING ELSE</code></pre>
+<p>Control structures are fundamental building blocks that enable programmers to create logically structured programs. Flow control structures, such as <code>if</code>, allow programmers to dictate the order and conditions under which specific instructions are executed within a program. Looping structures, such as <code>for</code> and <code>while</code>, enable the repetition of code blocks, which is crucial for tasks that require iterating through data performing calculations on multiple items.</p>
+</section>
+<section id="if-statements" class="level2" data-number="1.9">
+<h2 data-number="1.9" class="anchored" data-anchor-id="if-statements"><span class="header-section-number">1.9</span> If statements</h2>
+<p>Conditional <code>if</code> statements allow programs to make decisions and execute different code based on whether certain conditions are <code>True</code> or <code>False</code>. For instance, we may want to perform a different action when a study participant is an adult or not:</p>
+<pre><code>IF (participant_age &gt;= 18)
+    DO SOMETHING
+OTHERWISE
+    DO SOMETHING ELSE</code></pre>
+<p>The basic syntax for conditional statements is <code>if condition:</code>, where <code>condition</code> is an expression that evaluates to either <code>True</code> or <code>False</code>, i.e.&nbsp;a boolean. If it’s <code>True</code>, the indented code block under the if statement will run. If <code>False</code>, it will be skipped. For example, the below code will print “You are an adult” if age is 18 or higher.</p>
+<div id="3663ae39" class="cell" data-execution_count="40">
+<div class="sourceCode cell-code" id="cb72"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>age <span class="op">=</span> <span class="dv">18</span></span>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> age <span class="op">&gt;=</span> <span class="dv">18</span>:</span>
+<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"You are an adult"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>You are an adult</code></pre>
+</div>
+</div>
+<p>You can also add an <code>else</code> clause to specify code to run if the condition is <code>False</code>:</p>
+<div id="2991b9d3" class="cell" data-execution_count="41">
+<div class="sourceCode cell-code" id="cb74"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a>age <span class="op">=</span> <span class="dv">17</span></span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> age <span class="op">&gt;=</span> <span class="dv">18</span>:</span>
+<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"You are an adult"</span>)</span>
+<span id="cb74-4"><a href="#cb74-4" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb74-5"><a href="#cb74-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"You are not an adult"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>You are not an adult</code></pre>
+</div>
+</div>
+<div class="slide-break">
+
+</div>
+<p>For multiple conditions, you can use <code>elif</code> (else if) clauses to execute the first matching block.</p>
+<div id="ce216901" class="cell" data-execution_count="42">
+<div class="sourceCode cell-code" id="cb76"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a>age <span class="op">=</span> <span class="dv">14</span></span>
+<span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> age <span class="op">&lt;</span> <span class="dv">13</span>:</span>
+<span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"You are a child"</span>) </span>
+<span id="cb76-4"><a href="#cb76-4" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> age <span class="op">&lt;</span> <span class="dv">18</span>:</span>
+<span id="cb76-5"><a href="#cb76-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"You are a teenager"</span>)</span>
+<span id="cb76-6"><a href="#cb76-6" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb76-7"><a href="#cb76-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"You are an adult"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>You are a teenager</code></pre>
+</div>
+</div>
+<div class="slide-break">
+
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="`if` statement syntax">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<code>if</code> statement syntax
+</div>
+</div>
+<div class="callout-body-container callout-body">
+An <code>if</code> statement has scaffolding as well as user-supplied parts. The scaffolding is the word <code>if</code> and the colon <code>:</code> as shown below.
+<pre> ↓                ↓
+<b style="color:darkred">if</b> my_number &gt; 100<b style="color:darkred">:</b>
+    print(my_number, "is large")
+</pre>
+The user-supplied part is the conditional:
+<pre>          ↓
+if <b style="color:darkred">my_number &gt; 100</b>:
+    print(my_number, "is large")
+</pre>
+As before, the body must be indented by four spaces:
+<pre>if my_number &gt; 100<b style="color:darkred">:</b>
+    print(my_number, "is large")
+  ↑
+<i style="color:gray">indentation</i>
+</pre>
+<p>You can chain multiple conditions with <code>elif</code> using the same syntax. On the contrary, <code>else</code> provides a default case if no conditions are <code>True</code> and do not require a condition.</p>
+</div>
+</div>
+<div class="slide-break">
+
+</div>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>To explore the behaviour of the <code>if</code> statement, we could edit the below code to change the value of <code>my_number</code> via an <code>input</code> function call. <strong>The <code>input</code> function will always return a string, even if you enter digits so we need to explicitly convert the input into an integer with the <a href="https://docs.python.org/3/library/functions.html#int"><code>int</code></a> function</strong>.</p>
+<div class="sourceCode" id="cb78"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a>my_number <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Enter a number: "</span>))  <span class="co"># We can nest function calls directly</span></span>
+<span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb78-3"><a href="#cb78-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> my_number <span class="op">&gt;</span> <span class="dv">100</span>:</span>
+<span id="cb78-4"><a href="#cb78-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(my_number, <span class="st">"is large"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Run the program with different inputs. Does it give you what you expect? What happens if the input is smaller than 100?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-25" class="callout-25-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="sourceCode" id="cb79"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a><span class="co"># We can nest function calls directly</span></span>
+<span id="cb79-2"><a href="#cb79-2" aria-hidden="true" tabindex="-1"></a>my_number <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Enter a number: "</span>))  </span>
+<span id="cb79-3"><a href="#cb79-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb79-4"><a href="#cb79-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> my_number <span class="op">&gt;</span> <span class="dv">100</span>:</span>
+<span id="cb79-5"><a href="#cb79-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(my_number, <span class="st">"is large"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>If <code>my_number</code> is smaller than 100 then the expression is false and so <code>if</code> does not trigger and nothing is printed:</p>
+<div id="8dcd4ce4" class="cell" data-execution_count="43">
+<div class="cell-output cell-output-stdout">
+<pre><code>Enter a number:  42</code></pre>
+</div>
+</div>
+<div id="ac9ba543" class="cell" data-execution_count="44">
+<div class="cell-output cell-output-stdout">
+<pre><code>Enter a number:  128
+128 is large</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise 2">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise 2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Experiment with editing your code to use some different boolean statements.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-27" class="callout-27-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Less than:</strong></p>
+<div id="84aa1f4c" class="cell" data-execution_count="45">
+<div class="sourceCode cell-code" id="cb82"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a>my_number <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Enter a number: "</span>)) </span>
+<span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> my_number <span class="op">&lt;</span> <span class="dv">100</span>:</span>
+<span id="cb82-4"><a href="#cb82-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(my_number, <span class="st">"is less than 100"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="6ee8b652" class="cell" data-execution_count="46">
+<div class="cell-output cell-output-stdout">
+<pre><code>Enter a number:  74
+74 is less than 100</code></pre>
+</div>
+</div>
+<p><strong>Equal to:</strong></p>
+<div id="0ca35234" class="cell" data-execution_count="47">
+<div class="sourceCode cell-code" id="cb84"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb84-1"><a href="#cb84-1" aria-hidden="true" tabindex="-1"></a>my_number <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Enter a number: "</span>))  </span>
+<span id="cb84-2"><a href="#cb84-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb84-3"><a href="#cb84-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> my_number <span class="op">==</span> <span class="dv">100</span>:</span>
+<span id="cb84-4"><a href="#cb84-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(my_number, <span class="st">"== 100"</span>)</span>
+<span id="cb84-5"><a href="#cb84-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> my_number <span class="op">==</span> <span class="dv">74</span>:</span>
+<span id="cb84-6"><a href="#cb84-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(my_number, <span class="st">"== 74"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="4392854c" class="cell" data-execution_count="48">
+<div class="cell-output cell-output-stdout">
+<pre><code>Enter a number:  74
+74 == 74</code></pre>
+</div>
+</div>
+<p><strong>Not equal to:</strong></p>
+<div id="69c57973" class="cell" data-execution_count="49">
+<div class="sourceCode cell-code" id="cb86"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a>my_number <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Enter a number: "</span>)) </span>
+<span id="cb86-2"><a href="#cb86-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb86-3"><a href="#cb86-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> my_number <span class="op">!=</span> <span class="dv">100</span>:</span>
+<span id="cb86-4"><a href="#cb86-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(my_number, <span class="st">"!= 100"</span>)</span>
+<span id="cb86-5"><a href="#cb86-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> my_number <span class="op">!=</span> <span class="dv">74</span>:</span>
+<span id="cb86-6"><a href="#cb86-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(my_number, <span class="st">"!= 74"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="c38b76ee" class="cell" data-execution_count="50">
+<div class="cell-output cell-output-stdout">
+<pre><code>Enter a number:  74
+74 != 100</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section id="ordering-your-options" class="level3" data-number="1.9.1">
+<h3 data-number="1.9.1" class="anchored" data-anchor-id="ordering-your-options"><span class="header-section-number">1.9.1</span> Ordering your options</h3>
+<p>When working out which lines of code will be run, Python will work down the list of <code>if</code>, <code>elif</code>s and <code>else</code> and will run the <em>first one</em> that matches. Once it’s matched one, it will not bother checking to see if any of those later on would have matched. This means that you should order your questions from most-specific to least-specific.</p>
+<p>For example, if you want to do one thing for positive numbers, but something special instead for numbers greater than 100, then you should put the more specific check first:</p>
+<div id="c0ba25d0" class="cell" data-execution_count="51">
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>if.py</strong></pre>
+</div>
+<div class="sourceCode cell-code" id="cb88"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb88-1"><a href="#cb88-1" aria-hidden="true" tabindex="-1"></a>my_number <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Enter a number: "</span>))</span>
+<span id="cb88-2"><a href="#cb88-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb88-3"><a href="#cb88-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> my_number <span class="op">&gt;</span> <span class="dv">100</span>:</span>
+<span id="cb88-4"><a href="#cb88-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(my_number, <span class="st">"is large"</span>)</span>
+<span id="cb88-5"><a href="#cb88-5" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> my_number <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb88-6"><a href="#cb88-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(my_number, <span class="st">"is positive"</span>)</span>
+<span id="cb88-7"><a href="#cb88-7" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
+<span id="cb88-8"><a href="#cb88-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(my_number, <span class="st">"is zero or negative"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+</section>
+<section id="combining-questions" class="level3" data-number="1.9.2">
+<h3 data-number="1.9.2" class="anchored" data-anchor-id="combining-questions"><span class="header-section-number">1.9.2</span> Combining questions</h3>
+<p>It is possible to ask two or more questions in one go by combining them with <code>and</code> and <code>or</code>. So, if you want to check if a number is smaller than ten (<code>my_number &lt; 10</code>) and is not equal to zero (<code>my_number != 0</code>), you can use:</p>
+<div class="sourceCode" id="cb89"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> my_number <span class="op">&lt;</span> <span class="dv">10</span> <span class="kw">and</span> my_number <span class="op">!=</span> <span class="dv">0</span>:</span>
+<span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a>    ...</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>These combined checks can be used in both <code>if</code> and <code>elif</code> statements.</p>
+</section>
+</section>
+<section id="for-loops" class="level2" data-number="1.10">
+<h2 data-number="1.10" class="anchored" data-anchor-id="for-loops"><span class="header-section-number">1.10</span> For loops</h2>
+<p>It is possible to make Python repeat certain lines of code using <em>loops</em>. The ability to run a line of code multiple times is the first large step on your road to making your code more <em>structured</em> and <em>reusable</em>.</p>
+<p>Imagine we have three strings in a <code>list</code> that we want to print. We could start by calling <code>print</code> three times to create a program like:</p>
+<div id="6912fae4" class="cell" data-execution_count="52">
+<div class="sourceCode cell-code" id="cb90"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb90-1"><a href="#cb90-1" aria-hidden="true" tabindex="-1"></a>my_words <span class="op">=</span> [<span class="st">"Jean"</span>, <span class="st">"Golding"</span>, <span class="st">"Institute"</span>]</span>
+<span id="cb90-2"><a href="#cb90-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_words[<span class="dv">0</span>])</span>
+<span id="cb90-3"><a href="#cb90-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_words[<span class="dv">1</span>])</span>
+<span id="cb90-4"><a href="#cb90-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_words[<span class="dv">2</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Jean
+Golding
+Institute</code></pre>
+</div>
+</div>
+<p>This printed the output we wanted. But you may feel that repeating the same call to <code>print</code> is <em>wasteful</em> code, particularly if we want to repeat the same operation for many elements. If we can manage to write that line only once then we could save ourselves some typing and potentially make the code easier to read!</p>
+<pre><code>FOR EACH word IN my_words
+    DO SOMETHING WITH word    </code></pre>
+<p>We can write a <code>for</code> loop in Python which will perform a task once for each word in our list:</p>
+<div id="b7b2edea" class="cell" data-execution_count="53">
+<div class="sourceCode cell-code" id="cb93"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a>my_words <span class="op">=</span> [<span class="st">"Jean"</span>, <span class="st">"Golding"</span>, <span class="st">"Institute"</span>]</span>
+<span id="cb93-2"><a href="#cb93-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb93-3"><a href="#cb93-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> word <span class="kw">in</span> my_words:</span>
+<span id="cb93-4"><a href="#cb93-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(word)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Jean
+Golding
+Institute</code></pre>
+</div>
+</div>
+<p>Even in this tiny example, we have taken a script that was four lines of code and have reduced it to three lines, and more interestingly the same loop will work no matter how many items there are in the list <code>my_words</code>.</p>
+<div class="slide-break">
+
+</div>
+<p>This maps to real life where you may want, for example, to pay for each item on your shopping list. Another way of saying that could be “for each item on my shopping list, add its price to my total”, or as you would write that in Python:</p>
+<div class="sourceCode" id="cb95"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb95-2"><a href="#cb95-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> item <span class="kw">in</span> shopping_list:</span>
+<span id="cb95-3"><a href="#cb95-3" aria-hidden="true" tabindex="-1"></a>    total <span class="op">=</span> total <span class="op">+</span> item.price</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise 1">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise 1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Edit your code to have a different number of words in the list.</p>
+<ul>
+<li>Does it work if you put numbers (i.e.&nbsp;integers or floats) in there as well?</li>
+<li>What happens if the list <code>my_words</code> is empty? (<strong>hint</strong>: empty lists look like <code>[]</code>)</li>
+</ul>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-29-contents" aria-controls="callout-29" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-29" class="callout-29-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Adding more items to the list makes the loop go around more times</p>
+<div id="99271cd2" class="cell" data-execution_count="54">
+<div class="sourceCode cell-code" id="cb96"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb96-1"><a href="#cb96-1" aria-hidden="true" tabindex="-1"></a>my_words <span class="op">=</span> [<span class="st">"Hello"</span>, <span class="st">"Python"</span>, <span class="st">"Goodbye"</span>, <span class="st">"Python"</span>]</span>
+<span id="cb96-2"><a href="#cb96-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb96-3"><a href="#cb96-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> word <span class="kw">in</span> my_words:</span>
+<span id="cb96-4"><a href="#cb96-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(word)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Hello
+Python
+Goodbye
+Python</code></pre>
+</div>
+</div>
+<p>A list with a mixture of data types can be printed without issue</p>
+<div id="ce020e05" class="cell" data-execution_count="55">
+<div class="sourceCode cell-code" id="cb98"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a>my_words <span class="op">=</span> [<span class="st">"Hello"</span>, <span class="st">"Python"</span>, <span class="dv">404</span>, <span class="st">"Goodbye"</span>, <span class="st">"Python"</span>, <span class="dv">42</span>]</span>
+<span id="cb98-2"><a href="#cb98-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb98-3"><a href="#cb98-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> word <span class="kw">in</span> my_words:</span>
+<span id="cb98-4"><a href="#cb98-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(word)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Hello
+Python
+404
+Goodbye
+Python
+42</code></pre>
+</div>
+</div>
+<p>Looping over an empty list does not print anything</p>
+<div id="f7de3a6f" class="cell" data-execution_count="56">
+<div class="sourceCode cell-code" id="cb100"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a>my_words <span class="op">=</span> []</span>
+<span id="cb100-2"><a href="#cb100-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb100-3"><a href="#cb100-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> word <span class="kw">in</span> my_words:</span>
+<span id="cb100-4"><a href="#cb100-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(word)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="slide-break">
+
+</div>
+<div class="callout callout-style-default callout-tip callout-titled" title="`for` statement syntax">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<code>for</code> statement syntax
+</div>
+</div>
+<div class="callout-body-container callout-body">
+A <code>for</code> statement has scaffolding, the parts of the line which must always be the same and tell Python that you’re trying to make a loop, composed by the word <code>for</code>, the word <code>in</code> and the colon (<code>:</code>) at the end of the line. These must always be there and in that order:
+<pre> ↓        ↓         ↓
+<b style="color:darkred">for</b> word <b style="color:darkred">in</b> my_words<b style="color:darkred">:</b>
+    print(word)
+</pre>
+Once the scaffolding is in place, you can place things between it that <em>you</em> care about. The first thing to think about is the variable that you want to loop over. In our case we want to loop over the list <code>my_words</code> because we want to print every item in that list:
+<pre>                ↓
+for word in <b style="color:darkred">my_words</b>:
+    print(word)
+</pre>
+Now we need to decide what name we want to temporarily give each item as we get to it. As with any variable naming, it is important that we choose a good name which describes a single object from the list. For example, if we’re looping over all students in a class then we could call the variable <code>student</code>, or if we’re looping over a list of ages then we could call the variable <code>age</code>. Here, since we’re looping over a list of generic <em>words</em>, we name our variable <code>word</code>:
+<pre>      ↓
+for <b style="color:darkred">word</b> in my_words:
+    print(word)
+</pre>
+Finally, if we want the loop to actually <em>do</em> something then we need to give the loop a <em>body</em>. The body is the lines of code that are going to be repeated. They can be any Python code but it is only within the body of the loop that we can refer to the loop variable <code>word</code>. As with <code>if</code>, Python uses indentation to decide what is in the body of the loop and what is not. Remember that it will only repeat the code in the body. All code in the body must be indented relative to the word <code>for</code> by four spaces.
+<pre>for word in my_words<b style="color:darkred">:</b>
+    print(word)
+  ↑
+<i style="color:gray">indentation</i>
+</pre>
+</div>
+</div>
+<div class="slide-break">
+
+</div>
+<p>If we want to write more code after the end of a loop, we have to make sure that it is <em>not</em> indented. So the below code will print:</p>
+<div id="a36f3c2f" class="cell" data-execution_count="57">
+<div class="sourceCode cell-code" id="cb101"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a>my_words <span class="op">=</span> [<span class="st">"Hello"</span>, <span class="st">"Python"</span>]</span>
+<span id="cb101-2"><a href="#cb101-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb101-3"><a href="#cb101-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> word <span class="kw">in</span> my_words:</span>
+<span id="cb101-4"><a href="#cb101-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(word)</span>
+<span id="cb101-5"><a href="#cb101-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb101-6"><a href="#cb101-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"...Goodbye"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Hello
+Python
+...Goodbye</code></pre>
+</div>
+</div>
+<p>In contrast, the below code will print <code>...Goodbye</code> in each iteration. This is because it was inside the body of the loop since it was indented.</p>
+<div id="346d2ac2" class="cell" data-execution_count="58">
+<div class="sourceCode cell-code" id="cb103"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a>my_words <span class="op">=</span> [<span class="st">"Hello"</span>, <span class="st">"Python"</span>]</span>
+<span id="cb103-2"><a href="#cb103-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb103-3"><a href="#cb103-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> word <span class="kw">in</span> my_words:</span>
+<span id="cb103-4"><a href="#cb103-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(word)</span>
+<span id="cb103-5"><a href="#cb103-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb103-6"><a href="#cb103-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"...Goodbye"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Hello
+...Goodbye
+Python
+...Goodbye</code></pre>
+</div>
+</div>
+<section id="what-can-we-loop-over" class="level3" data-number="1.10.1">
+<h3 data-number="1.10.1" class="anchored" data-anchor-id="what-can-we-loop-over"><span class="header-section-number">1.10.1</span> What can we loop over?</h3>
+<p>A lot of the power of loops comes from being able to put a lot of different types of data.</p>
+<p>Most simply, instead of putting a variable name there, you can put a list directly:</p>
+<div id="45685ca1" class="cell" data-execution_count="59">
+<div class="sourceCode cell-code" id="cb105"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb105-1"><a href="#cb105-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> word <span class="kw">in</span> [<span class="st">"Hello"</span>, <span class="st">"Python"</span>]:</span>
+<span id="cb105-2"><a href="#cb105-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(word)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Hello
+Python</code></pre>
+</div>
+</div>
+<p>As well as lists we can put anything which Python considers <em>iterable</em>. For now we haven’t come across many of those but as we keep learning we’ll discover many more. One that we have already come across is strings: looping over a string will always give you one letter at a time.</p>
+<div id="a89de4e3" class="cell" data-execution_count="60">
+<div class="sourceCode cell-code" id="cb107"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a>phrase <span class="op">=</span> <span class="st">"Hello Python"</span></span>
+<span id="cb107-2"><a href="#cb107-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb107-3"><a href="#cb107-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> letter <span class="kw">in</span> phrase:</span>
+<span id="cb107-4"><a href="#cb107-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(letter)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>H
+e
+l
+l
+o
+ 
+P
+y
+t
+h
+o
+n</code></pre>
+</div>
+</div>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise 2">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise 2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Experiment with your code and make it loop over both lists and strings.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-32-contents" aria-controls="callout-32" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-32" class="callout-32-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Starting with the same list we used before, each item in the list gets printed on its own line.</p>
+<div id="5ba31bb3" class="cell" data-execution_count="61">
+<div class="sourceCode cell-code" id="cb109"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb109-1"><a href="#cb109-1" aria-hidden="true" tabindex="-1"></a>words <span class="op">=</span> [<span class="st">"Hello"</span>, <span class="st">"Python"</span>]</span>
+<span id="cb109-2"><a href="#cb109-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb109-3"><a href="#cb109-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> word <span class="kw">in</span> words:</span>
+<span id="cb109-4"><a href="#cb109-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(word)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Hello
+Python</code></pre>
+</div>
+</div>
+<p>On the contrary, if we loop over a string we see that each character gets printed on its own line.</p>
+<div id="c2380220" class="cell" data-execution_count="62">
+<div class="sourceCode cell-code" id="cb111"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb111-1"><a href="#cb111-1" aria-hidden="true" tabindex="-1"></a>phrase <span class="op">=</span> <span class="st">"Hello Python"</span></span>
+<span id="cb111-2"><a href="#cb111-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb111-3"><a href="#cb111-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> letter <span class="kw">in</span> phrase:</span>
+<span id="cb111-4"><a href="#cb111-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(letter)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>H
+e
+l
+l
+o
+ 
+P
+y
+t
+h
+o
+n</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="looping-over-a-range-of-numbers" class="level3" data-number="1.10.2">
+<h3 data-number="1.10.2" class="anchored" data-anchor-id="looping-over-a-range-of-numbers"><span class="header-section-number">1.10.2</span> Looping over a range of numbers</h3>
+<p>There’s a built in function in Python called <code>range</code> which provides you with numbers (integers) in a range. If you put in a number as an argument, it will give you integers, starting from zero and going up to, <em>but not including</em>, the number you gave as an argument. We can put this call to the <code>range</code> function directly into our loop as the object to loop over and it will print:</p>
+<div id="b6ddf82f" class="cell" data-execution_count="63">
+<div class="sourceCode cell-code" id="cb113"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb113-1"><a href="#cb113-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> number <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
+<span id="cb113-2"><a href="#cb113-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(number)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0
+1
+2
+3
+4</code></pre>
+</div>
+</div>
+<p>The <code>range</code> function can also be given two arguments, in which case, the first argument is the number to start counting from and the second argument is used as above:</p>
+<div id="ea53e75f" class="cell" data-execution_count="64">
+<div class="sourceCode cell-code" id="cb115"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb115-1"><a href="#cb115-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> number <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>, <span class="dv">13</span>):</span>
+<span id="cb115-2"><a href="#cb115-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(number)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>10
+11
+12</code></pre>
+</div>
+</div>
+</section>
+<section id="looping-over-dictionaries" class="level3" data-number="1.10.3">
+<h3 data-number="1.10.3" class="anchored" data-anchor-id="looping-over-dictionaries"><span class="header-section-number">1.10.3</span> Looping over dictionaries</h3>
+<p>Python also allows you to loop over dictionaries. To discover how it works, let’s do the naïve thing first and just see what happens when we loop over a dictionary:</p>
+<div id="1b5457f5" class="cell" data-execution_count="65">
+<div class="sourceCode cell-code" id="cb117"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb117-1"><a href="#cb117-1" aria-hidden="true" tabindex="-1"></a>sounds <span class="op">=</span> {</span>
+<span id="cb117-2"><a href="#cb117-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cat"</span>: <span class="st">"meow"</span>,</span>
+<span id="cb117-3"><a href="#cb117-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dog"</span>: <span class="st">"woof"</span>,</span>
+<span id="cb117-4"><a href="#cb117-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"horse"</span>: <span class="st">"neigh"</span></span>
+<span id="cb117-5"><a href="#cb117-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb117-6"><a href="#cb117-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb117-7"><a href="#cb117-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> animal <span class="kw">in</span> sounds:</span>
+<span id="cb117-8"><a href="#cb117-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(animal)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>cat
+dog
+horse</code></pre>
+</div>
+</div>
+<p>You will recognise those as the keys from the dictionary. So, it seems that when looping over a dictionary we will be given the <em>keys</em>.</p>
+<p>What if, for example, you wanted to loop over the <em>values</em> instead. Well, there is a method on dictionaries called <code>values</code> which gives you just those so that you can loop over them:</p>
+<div id="5ebd0149" class="cell" data-execution_count="66">
+<div class="sourceCode cell-code" id="cb119"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb119-1"><a href="#cb119-1" aria-hidden="true" tabindex="-1"></a>sounds <span class="op">=</span> {</span>
+<span id="cb119-2"><a href="#cb119-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cat"</span>: <span class="st">"meow"</span>,</span>
+<span id="cb119-3"><a href="#cb119-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dog"</span>: <span class="st">"woof"</span>,</span>
+<span id="cb119-4"><a href="#cb119-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"horse"</span>: <span class="st">"neigh"</span></span>
+<span id="cb119-5"><a href="#cb119-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb119-6"><a href="#cb119-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb119-7"><a href="#cb119-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> sound <span class="kw">in</span> sounds.values():</span>
+<span id="cb119-8"><a href="#cb119-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(sound)    </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>meow
+woof
+neigh</code></pre>
+</div>
+</div>
+<div class="slide-break">
+
+</div>
+<p>If we want to loop over the dictionary and get both the keys <em>and</em> the values, there is a method called <code>items</code>. Since it will be giving us two things in each loop iteration, we give two variable names in the <code>for</code> loop declaration:</p>
+<div id="b368dfb9" class="cell" data-execution_count="67">
+<div class="sourceCode cell-code" id="cb121"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb121-1"><a href="#cb121-1" aria-hidden="true" tabindex="-1"></a>sounds <span class="op">=</span> {</span>
+<span id="cb121-2"><a href="#cb121-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cat"</span>: <span class="st">"meow"</span>,</span>
+<span id="cb121-3"><a href="#cb121-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dog"</span>: <span class="st">"woof"</span>,</span>
+<span id="cb121-4"><a href="#cb121-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"horse"</span>: <span class="st">"neigh"</span></span>
+<span id="cb121-5"><a href="#cb121-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb121-6"><a href="#cb121-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb121-7"><a href="#cb121-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> animal, sound <span class="kw">in</span> sounds.items():</span>
+<span id="cb121-8"><a href="#cb121-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(animal, <span class="st">"goes"</span>, sound)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>cat goes meow
+dog goes woof
+horse goes neigh</code></pre>
+</div>
+</div>
+<p>The <code>items</code> method gives us two pieces of data where the first is always the key and the second is always the value. We give the keys the name <code>animal</code> and the values the name <code>sound</code>. We can then use both those variables in the loop body.</p>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise 4">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise 4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Can you modify your code where you created a dictionary with country-capital pairs to loop over it and print something like <code>"The capital of France is Paris"</code> for all items?</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-34-contents" aria-controls="callout-34" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-34" class="callout-34-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="a94c52c0" class="cell" data-execution_count="68">
+<div class="sourceCode cell-code" id="cb123"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb123-1"><a href="#cb123-1" aria-hidden="true" tabindex="-1"></a>capital <span class="op">=</span> {</span>
+<span id="cb123-2"><a href="#cb123-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"England"</span>: <span class="st">"London"</span>,</span>
+<span id="cb123-3"><a href="#cb123-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"France"</span> : <span class="st">"Paris"</span>,</span>
+<span id="cb123-4"><a href="#cb123-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Italy"</span>: <span class="st">"Rome"</span></span>
+<span id="cb123-5"><a href="#cb123-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb123-6"><a href="#cb123-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb123-7"><a href="#cb123-7" aria-hidden="true" tabindex="-1"></a><span class="co"># note we use 'cap' and not 'capital', as it is used for the dictionary</span></span>
+<span id="cb123-8"><a href="#cb123-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> country, cap <span class="kw">in</span> capital.items():</span>
+<span id="cb123-9"><a href="#cb123-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"The capital of"</span>, country, <span class="st">"is"</span>, cap)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>The capital of England is London
+The capital of France is Paris
+The capital of Italy is Rome</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="while-loops" class="level2" data-number="1.11">
+<h2 data-number="1.11" class="anchored" data-anchor-id="while-loops"><span class="header-section-number">1.11</span> While loops</h2>
+<p>We have seen that <code>for</code> loops can repeatedly execute a block of code for each element specified. We can think of another scenario where we only want to continue executing a block of code as long as a given condition is <code>True</code>. The basic idea is:</p>
+<pre><code>    WHILE there is money in my account
+        have lunch out
+        update my bank statement</code></pre>
+<p>In <code>while</code> loops the condition is checked at the beginning of each iteration and the loop continues executing as long as the condition is <code>True</code>. This basic syntax in Python has a similar scaffolding to an <code>if</code> clause:</p>
+<div class="sourceCode" id="cb126"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb126-1"><a href="#cb126-1" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> condition:</span>
+<span id="cb126-2"><a href="#cb126-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># code to execute while condition is True</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>To ensure that the condition will eventually become <code>False</code>, it is common usage to increment/decrement a counter variable in the loop body:</p>
+<div id="9b811e65" class="cell" data-execution_count="69">
+<div class="sourceCode cell-code" id="cb127"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb127-1"><a href="#cb127-1" aria-hidden="true" tabindex="-1"></a>count <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb127-2"><a href="#cb127-2" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> count <span class="op">&lt;</span> <span class="dv">5</span>:</span>
+<span id="cb127-3"><a href="#cb127-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(count)</span>
+<span id="cb127-4"><a href="#cb127-4" aria-hidden="true" tabindex="-1"></a>    count <span class="op">=</span> count <span class="op">+</span> <span class="dv">1</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0
+1
+2
+3
+4</code></pre>
+</div>
+</div>
+<p>There are some extra flow control instructions in <code>while</code> loops that we are not going to see here in detail but it is important to mention them. They are:</p>
+<ul>
+<li><code>break</code>: exits the loop immediately</li>
+<li><code>continue</code>: skips the rest of the current iteration and moves to the next</li>
+<li><code>else</code>: executes when the loop condition becomes <code>False</code></li>
+</ul>
+<div class="slide-break">
+
+</div>
+<div class="sourceCode" id="cb129"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb129-1"><a href="#cb129-1" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="va">True</span>:</span>
+<span id="cb129-2"><a href="#cb129-2" aria-hidden="true" tabindex="-1"></a>    user_input <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Enter 'q' to quit: "</span>)</span>
+<span id="cb129-3"><a href="#cb129-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> user_input <span class="op">==</span> <span class="st">'q'</span>:</span>
+<span id="cb129-4"><a href="#cb129-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">break</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Given a list of students <strong>sorted</strong> by name</p>
+<div class="sourceCode" id="cb130"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb130-1"><a href="#cb130-1" aria-hidden="true" tabindex="-1"></a>students <span class="op">=</span> [<span class="st">"Alice"</span>, <span class="st">"Bob"</span>, <span class="st">"Charlie"</span>, <span class="st">"Frank"</span>, <span class="st">"George"</span>, <span class="st">"Hannah"</span>, <span class="st">"Julia"</span>, <span class="st">"Mia"</span>, <span class="st">"Noah"</span>, <span class="st">"Olivia"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>write a Python code that prints the names of students starting with letters before ‘M’ in the alphabet.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-36-contents" aria-controls="callout-36" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-36" class="callout-36-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Note in the code below that the <code>while</code> loop needs to take into account two different conditions:</p>
+<ul>
+<li>That the student’s name starts with a letter before ‘M’</li>
+<li>That we don’t try to index an element out of range in <code>students</code></li>
+</ul>
+<div id="b1cb6037" class="cell" data-execution_count="70">
+<div class="sourceCode cell-code" id="cb131"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb131-1"><a href="#cb131-1" aria-hidden="true" tabindex="-1"></a>students <span class="op">=</span> [<span class="st">"Alice"</span>, <span class="st">"Bob"</span>, <span class="st">"Charlie"</span>, <span class="st">"Frank"</span>, <span class="st">"George"</span>, <span class="st">"Hannah"</span>, <span class="st">"Julia"</span>, <span class="st">"Mia"</span>, <span class="st">"Noah"</span>, <span class="st">"Olivia"</span>]</span>
+<span id="cb131-2"><a href="#cb131-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb131-3"><a href="#cb131-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Initialize the index</span></span>
+<span id="cb131-4"><a href="#cb131-4" aria-hidden="true" tabindex="-1"></a>i <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb131-5"><a href="#cb131-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb131-6"><a href="#cb131-6" aria-hidden="true" tabindex="-1"></a><span class="co"># While loop to print names before 'M'</span></span>
+<span id="cb131-7"><a href="#cb131-7" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> i <span class="op">&lt;</span> <span class="bu">len</span>(students) <span class="kw">and</span> students[i][<span class="dv">0</span>] <span class="op">&lt;</span> <span class="st">'M'</span>:</span>
+<span id="cb131-8"><a href="#cb131-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(students[i])</span>
+<span id="cb131-9"><a href="#cb131-9" aria-hidden="true" tabindex="-1"></a>    i <span class="op">=</span> i <span class="op">+</span> <span class="dv">1</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Alice
+Bob
+Charlie
+Frank
+George
+Hannah
+Julia</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="practice-worksheet" class="level2" data-number="1.12">
+<h2 data-number="1.12" class="anchored" data-anchor-id="practice-worksheet"><span class="header-section-number">1.12</span> Practice: worksheet</h2>
+<p>This page contains a number of exercises to give you a chance to practice what you have learned in this chapter. You should create a new notebook for each of them.</p>
+<div class="slide-break">
+
+</div>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise 1">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise 1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Create a list containing 5 different animal types, for example:</p>
+<ul>
+<li>cat</li>
+<li>dog</li>
+<li>elephant</li>
+<li>minnow</li>
+<li>beaver</li>
+</ul>
+<p>Print out the list to the screen.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-38-contents" aria-controls="callout-38" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-38" class="callout-38-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="32a6ee05" class="cell" data-execution_count="71">
+<div class="sourceCode cell-code" id="cb133"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb133-1"><a href="#cb133-1" aria-hidden="true" tabindex="-1"></a>animal_list <span class="op">=</span> [<span class="st">"cat"</span>, <span class="st">"dog"</span>, <span class="st">"elephant"</span>, <span class="st">"minnow"</span>, <span class="st">"beaver"</span>]</span>
+<span id="cb133-2"><a href="#cb133-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb133-3"><a href="#cb133-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(animal_list)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>['cat', 'dog', 'elephant', 'minnow', 'beaver']</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="slide-break">
+
+</div>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise 2">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise 2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Start by copying the code that you used to create the list of animals in the last exercise. Write a loop which will print out each of the animals, prefixed with <code>Species:</code>. For example the output could look like:</p>
+<pre><code>Species: cat
+Species: dog
+Species: elephant
+Species: minnow
+Species: beaver</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-40-contents" aria-controls="callout-40" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-40" class="callout-40-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="b7f744de" class="cell" data-execution_count="72">
+<div class="sourceCode cell-code" id="cb136"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb136-1"><a href="#cb136-1" aria-hidden="true" tabindex="-1"></a>animal_list <span class="op">=</span> [<span class="st">"cat"</span>, <span class="st">"dog"</span>, <span class="st">"elephant"</span>, <span class="st">"minnow"</span>, <span class="st">"beaver"</span>]</span>
+<span id="cb136-2"><a href="#cb136-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb136-3"><a href="#cb136-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> animal <span class="kw">in</span> animal_list:</span>
+<span id="cb136-4"><a href="#cb136-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Species:"</span>, animal)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Species: cat
+Species: dog
+Species: elephant
+Species: minnow
+Species: beaver</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="slide-break">
+
+</div>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise 3">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise 3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Create a list containing 10 different numbers, ranging from 0 to 100. For example: 65, 54, 17, 78, 66, 24, 32, 80, 79, 95.</p>
+<p>Write a loop which will print out only those numbers which are larger than 50.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-42-contents" aria-controls="callout-42" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-42" class="callout-42-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div id="4739b12b" class="cell" data-execution_count="73">
+<div class="sourceCode cell-code" id="cb138"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb138-1"><a href="#cb138-1" aria-hidden="true" tabindex="-1"></a>my_numbers <span class="op">=</span> [<span class="dv">65</span>, <span class="dv">54</span>, <span class="dv">17</span>, <span class="dv">78</span>, <span class="dv">66</span>, <span class="dv">24</span>, <span class="dv">32</span>, <span class="dv">80</span>, <span class="dv">79</span>, <span class="dv">95</span>]</span>
+<span id="cb138-2"><a href="#cb138-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb138-3"><a href="#cb138-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> num <span class="kw">in</span> my_numbers:</span>
+<span id="cb138-4"><a href="#cb138-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> num <span class="op">&gt;</span> <span class="dv">50</span>:</span>
+<span id="cb138-5"><a href="#cb138-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(num)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>65
+54
+78
+66
+80
+79
+95</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="slide-break">
+
+</div>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise 4">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise 4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Create a loop which iterates over the numbers from 1 to 20 (inclusive). Inside the loop: - if the number is divisible by three then print “ook”, - if the number is divisible by both three and five then print “foo”, - and if the number is not divisible by either then just print the number.</p>
+<p><em>Hint: You can use the <code>%</code> operator to find the remainder from a division. Also, take care in the order that you do your <code>if</code>-<code>else</code>.</em></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-44-contents" aria-controls="callout-44" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-44" class="callout-44-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>When creating a chain of <code>if</code>-<code>elif</code>-<code>else</code>, you should put the most specific checks first. Otherwise they will be swamped by the more general checks.</p>
+<div id="7489e49f" class="cell" data-execution_count="74">
+<div class="sourceCode cell-code" id="cb140"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb140-1"><a href="#cb140-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">21</span>):</span>
+<span id="cb140-2"><a href="#cb140-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> i <span class="op">%</span> <span class="dv">3</span> <span class="op">==</span> <span class="dv">0</span> <span class="kw">and</span> i <span class="op">%</span> <span class="dv">5</span> <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb140-3"><a href="#cb140-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"foo"</span>)</span>
+<span id="cb140-4"><a href="#cb140-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">elif</span> i <span class="op">%</span> <span class="dv">3</span> <span class="op">==</span> <span class="dv">0</span>:</span>
+<span id="cb140-5"><a href="#cb140-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"ook"</span>)</span>
+<span id="cb140-6"><a href="#cb140-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb140-7"><a href="#cb140-7" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(i)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>1
+2
+ook
+4
+5
+ook
+7
+8
+ook
+10
+11
+ook
+13
+14
+foo
+16
+17
+ook
+19
+20</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="slide-break">
+
+</div>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise 5">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise 5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Let’s end this chapter with a more difficult challenge. We’re going to make an integer calculator which can read numerical operations from the input and print the answers to the screen.</p>
+<p>For example, it should print out an input prompt like</p>
+<pre><code>&gt;</code></pre>
+<p>into which you can type a calculation as</p>
+<pre><code>&gt; 4 * 6</code></pre>
+<p>and it should then print out the answer like</p>
+<pre><code>&gt; 4 * 6
+4 * 6 is 24</code></pre>
+<p>Examples of inputs it should be able to accept are:</p>
+<pre><code>4 * 6
+5 + 6
+457 - 75
+54 / 3
+4 + 6</code></pre>
+<p>Notice that all the input strings have spaces around the operator, it will make your life much easier if you assume this.</p>
+<p>One extra function you will need to do this is <a href="https://docs.python.org/3/library/stdtypes.html#str.split">the <code>split</code> function</a> which takes a string and returns a list containing the string, split by spaces. Also, remember the <code>int</code> function which can convert a string into an integer.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-46-contents" aria-controls="callout-46" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-46" class="callout-46-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="sourceCode" id="cb146"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb146-1"><a href="#cb146-1" aria-hidden="true" tabindex="-1"></a>calculation <span class="op">=</span> <span class="bu">input</span>(<span class="st">"&gt; "</span>)</span>
+<span id="cb146-2"><a href="#cb146-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb146-3"><a href="#cb146-3" aria-hidden="true" tabindex="-1"></a>parts <span class="op">=</span> calculation.split()  <span class="co"># Split e.g. "4 * 6" into ["4", "*", "6"]</span></span>
+<span id="cb146-4"><a href="#cb146-4" aria-hidden="true" tabindex="-1"></a>lhs <span class="op">=</span> <span class="bu">int</span>(parts[<span class="dv">0</span>])  <span class="co"># e.g. "4" and turn it into 4</span></span>
+<span id="cb146-5"><a href="#cb146-5" aria-hidden="true" tabindex="-1"></a>operation <span class="op">=</span> parts[<span class="dv">1</span>]  <span class="co"># e.g. "*"</span></span>
+<span id="cb146-6"><a href="#cb146-6" aria-hidden="true" tabindex="-1"></a>rhs <span class="op">=</span> <span class="bu">int</span>(parts[<span class="dv">2</span>])  <span class="co"># e.g. "6" and turn it into 6</span></span>
+<span id="cb146-7"><a href="#cb146-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb146-8"><a href="#cb146-8" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> operation <span class="op">==</span> <span class="st">"+"</span>:</span>
+<span id="cb146-9"><a href="#cb146-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(calculation, <span class="st">"is"</span>, lhs <span class="op">+</span> rhs)</span>
+<span id="cb146-10"><a href="#cb146-10" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> operation <span class="op">==</span> <span class="st">"-"</span>:</span>
+<span id="cb146-11"><a href="#cb146-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(calculation, <span class="st">"is"</span>, lhs <span class="op">-</span> rhs)</span>
+<span id="cb146-12"><a href="#cb146-12" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> operation <span class="op">==</span> <span class="st">"*"</span>:</span>
+<span id="cb146-13"><a href="#cb146-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(calculation, <span class="st">"is"</span>, lhs <span class="op">*</span> rhs)</span>
+<span id="cb146-14"><a href="#cb146-14" aria-hidden="true" tabindex="-1"></a><span class="cf">elif</span> operation <span class="op">==</span> <span class="st">"/"</span>:</span>
+<span id="cb146-15"><a href="#cb146-15" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(calculation, <span class="st">"is"</span>, lhs <span class="op">/</span> rhs)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+/* Adds to every page: top bar, present mode, the current section's headings in
+   the sidebar, completion dots and the "Comfortable reading" switch.
+   Nothing here is specific to one course. */
+(function () {
+  var body = document.body;
+  var main = document.getElementById("quarto-document-content");
+  var sidebar = document.getElementById("quarto-sidebar");
+  if (!main || !sidebar) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var text = function (el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var active = sidebar.querySelector(".sidebar-link.active");
+
+  /* unwrap the level 1 section that only the book's home page has, and the sections of minor
+     headings (####), so that slide breaks work under them */
+  main.querySelectorAll(":scope > section.level1, section.level4, section.level5").forEach(function (s) {
+    s.firstElementChild.id = s.id;
+    s.replaceWith.apply(s, [].slice.call(s.childNodes));
+  });
+
+  /* put ### sections next to their ## section instead of inside it, so each can be its own slide */
+  main.querySelectorAll(":scope > section.level2").forEach(function (s) {
+    [].slice.call(s.querySelectorAll(":scope > section.level3")).reverse().forEach(function (sub) {
+      if (s.classList.contains("no-slide")) sub.classList.add("no-slide");
+      s.after(sub);
+    });
+  });
+
+  /* --- slides: the opener, then one per ## or ### section, split at each .slide-break.
+         Sections marked .no-slide are left out. --- */
+  var sections = [].slice.call(main.querySelectorAll(":scope > section.level2, :scope > section.level3"));
+  var opener = document.createElement("div");
+  while (main.firstChild && main.firstChild !== sections[0]) opener.appendChild(main.firstChild);
+  main.insertBefore(opener, main.firstChild);
+  var slides = [], idx = 0;
+  function addSlide(el) { el.classList.add("slide"); slides.push(el); }
+  [opener].concat(sections).forEach(function (s) {
+    if (s.classList.contains("no-slide")) return;
+    if (!s.querySelector(":scope > .slide-break")) { addSlide(s); return; }
+    var heading = s.querySelector(":scope > h2, :scope > h3"), part = null;
+    [].slice.call(s.childNodes).forEach(function (node) {
+      var isBreak = node.nodeType === 1 && node.classList.contains("slide-break");
+      if (isBreak || !part) {
+        part = document.createElement("div");
+        s.insertBefore(part, node);
+        addSlide(part);
+        if (isBreak && heading) {   /* repeat the heading, on the slide only */
+          var copy = part.appendChild(document.createElement(heading.tagName));
+          copy.className = "slide-only";
+          copy.innerHTML = heading.innerHTML;
+        }
+      }
+      if (isBreak) node.remove(); else part.appendChild(node);
+    });
+  });
+
+  /* --- top bar and present-mode bar --- */
+  opener.insertAdjacentHTML("beforebegin",
+    '<div class="topbar"><button class="ib" id="sb-toggle" aria-label="Show or hide the menu" type="button">' +
+    '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="14" height="12" rx="2"/><path d="M7 3v12"/></svg></button>' +
+    '<div class="crumb"><span></span> · <b></b></div>' +
+    '<div class="seg" role="group" aria-label="Reading mode"><button id="m-read" aria-pressed="true" type="button">Read</button><button id="m-pres" aria-pressed="false" type="button">Present</button></div></div>');
+  main.querySelector(".crumb span").textContent = text(sidebar.querySelector(".sidebar-title a"));
+  main.querySelector(".crumb b").textContent = text(active && (active.querySelector(".chapter-title") || active));
+  body.insertAdjacentHTML("beforeend",
+    '<div class="pbar"><button class="ib" id="p-prev" aria-label="Previous slide" type="button">←</button><div class="trk"><i id="p-fill"></i></div><span id="p-count"></span><button class="ib" id="p-next" aria-label="Next slide" type="button">→</button><button class="ib" id="p-full" aria-label="Full screen" title="Full screen" type="button">⛶</button></div>');
+
+  /* --- headings of the current section, in the sidebar --- */
+  var links = [];
+  if (active && sections.length) {
+    var ul = document.createElement("ul");
+    ul.className = "sub-toc";
+    sections.forEach(function (s) {
+      var a = document.createElement("a");
+      a.href = "#" + s.id;
+      a.textContent = text(s.querySelector("h2, h3"));
+      if (s.matches(".level3")) a.className = "level3";
+      ul.appendChild(document.createElement("li")).appendChild(a);
+      links.push(a);
+    });
+    active.closest(".sidebar-item-container").after(ul);
+  }
+  /* highlight the current heading, and show only its own subsections */
+  function mark(i) {
+    var start = i - 1;
+    while (start > 0 && sections[start].matches(".level3")) start--;
+    var inside = false;
+    links.forEach(function (a, k) {
+      if (k === start) inside = true;
+      else if (!sections[k].matches(".level3")) inside = false;
+      a.classList.toggle("on", k === i - 1);
+      a.hidden = sections[k].matches(".level3") && !inside;
+    });
+    if (links[i - 1]) links[i - 1].scrollIntoView({ block: "nearest" });
+  }
+  mark(0);
+
+  /* --- present mode --- */
+  /* scale the current slide, up or down, to fill the window without overflowing it:
+     its height, its width and its widest line of code */
+  function fit() {
+    if (!body.classList.contains("present")) return;
+    var page = document.documentElement, slide = slides[idx], code = [].slice.call(slide.querySelectorAll("pre:not(.sk-top-container pre), div.sourceCode"));
+    function fits(scale) {
+      slide.style.setProperty("--scale", scale);
+      return page.scrollHeight <= window.innerHeight && page.scrollWidth <= window.innerWidth &&
+        code.every(function (c) { return c.scrollWidth <= c.clientWidth + 1; });
+    }
+    var low = 0.1, high = 1.8;
+    for (var i = 0; i < 8; i++) {
+      var mid = (low + high) / 2;
+      if (fits(mid)) low = mid; else high = mid;
+    }
+    fits(low);
+  }
+  /* anything that can change a slide's size: the window, fonts, images, opening "Show the code" */
+  window.addEventListener("resize", fit);
+  main.addEventListener("toggle", fit, true);
+  main.addEventListener("load", fit, true);
+  if (document.fonts) document.fonts.addEventListener("loadingdone", fit);
+
+  function show(n) {
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, k) { s.classList.toggle("cur", k === idx); });
+    $("p-fill").style.width = ((idx + 1) / slides.length * 100) + "%";
+    $("p-count").textContent = (idx + 1) + " / " + slides.length;
+    fit();
+    window.scrollTo(0, 0);
+  }
+  function present(on) {
+    body.classList.toggle("present", on);
+    $("m-read").setAttribute("aria-pressed", String(!on));
+    $("m-pres").setAttribute("aria-pressed", String(on));
+    if (on) show(idx);
+    if (!on && document.fullscreenElement) document.exitFullscreen();
+  }
+  $("m-read").onclick = function () { present(false); };
+  $("m-pres").onclick = function () { present(true); };
+  $("sb-toggle").onclick = function () { body.classList.toggle("sb-closed"); };
+  $("p-prev").onclick = function () { show(idx - 1); };
+  $("p-next").onclick = function () { show(idx + 1); };
+  if (document.fullscreenEnabled) {
+    $("p-full").onclick = function () {
+      if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+    };
+  } else $("p-full").remove();
+  document.addEventListener("keydown", function (e) {
+    if (!body.classList.contains("present")) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); show(idx + 1); }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(idx - 1); }
+    if (e.key === "Escape") present(false);
+  });
+
+  /* --- highlight the heading being read --- */
+  var reading = new IntersectionObserver(function (entries) {
+    if (body.classList.contains("present")) return;
+    entries.forEach(function (en) { if (en.isIntersecting) mark(sections.indexOf(en.target) + 1); });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  sections.forEach(function (s) { reading.observe(s); });
+
+  /* --- completion dots: a section is done once its end has been on screen.
+         Saved in this browser only, by page address. --- */
+  var chapters = [].slice.call(sidebar.querySelectorAll('a.sidebar-link[href$=".html"]')).slice(1);   /* all but the home page */
+  var done = JSON.parse(store.get("done") || "{}");
+  function paint(a) {
+    var dot = a.querySelector(".dot") || a.appendChild(document.createElement("i"));
+    dot.className = "dot" + (done[a.pathname] ? " done" : "");
+    dot.title = done[a.pathname] ? "Completed" : "Not completed yet";
+  }
+  chapters.forEach(paint);
+  document.addEventListener("DOMContentLoaded", function () {   /* the previous/next links come after this script */
+    var end = document.querySelector("nav.page-navigation");
+    if (end && chapters.indexOf(active) >= 0) {
+      new IntersectionObserver(function (entries, o) {
+        if (!entries.some(function (en) { return en.isIntersecting; })) return;
+        done[active.pathname] = 1;
+        store.set("done", JSON.stringify(done));
+        paint(active);
+        o.disconnect();
+      }).observe(end);
+    }
+  });
+
+  /* --- "Comfortable reading" switch --- */
+  sidebar.querySelector(".sidebar-menu-container").insertAdjacentHTML("beforeend",
+    '<div class="form-check form-switch dys-switch" title="Softer, light stone page, which some readers find easier on the eyes">' +
+    '<input class="form-check-input" type="checkbox" role="switch" id="dys-toggle">' +
+    '<label class="form-check-label" for="dys-toggle">Comfortable reading</label></div>');
+  var dys = $("dys-toggle");
+  function comfortable(on) { body.classList.toggle("dys", on); dys.checked = on; store.set("dys", on ? "1" : "0"); }
+  dys.addEventListener("change", function () { comfortable(dys.checked); });
+  if (store.get("dys") === "1") comfortable(true);
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../index.html" class="pagination-link" aria-label="Preface">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Preface</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/reusable-code/index.html" class="pagination-link" aria-label="Writing reusable code">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Writing reusable code</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

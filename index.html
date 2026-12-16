@@ -8,7 +8,7 @@
 
 <meta name="author" content="Jean Golding Institute">
 
-<title>HPC for AI - Part 1 – HPC for AI · Part 1</title>
+<title>Data Science and Software Engineering in Python</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -58,9 +58,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </style>
 
 
-<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
-<link href="./pages/00-before.html" rel="next">
+<link href="./chapters/foundations/index.html" rel="next">
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-html/quarto.js"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -86,9 +86,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Public+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
 
 
 </head>
@@ -103,7 +106,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-          <h1 class="quarto-secondary-nav-title">HPC for AI - Part 1</h1>
+          <h1 class="quarto-secondary-nav-title">Data Science and Software Engineering in Python</h1>
         </a>     
     </div>
   </nav>
@@ -117,7 +120,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <img src="./assets/logo.png" alt="" class="sidebar-logo py-0 d-lg-inline d-none">
       </a>
     <div class="sidebar-title mb-0 py-0">
-      <a href="./">HPC for AI</a> 
+      <a href="./">Data Science and Software Engineering in Python</a> 
     </div>
       </div>
     <div class="sidebar-menu-container"> 
@@ -125,57 +128,62 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Home</span></a>
+ <span class="menu-text">Preface</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./pages/00-before.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">0 Before the course</span></a>
+  <a href="./chapters/foundations/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Python foundations</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./pages/01-why-hpc.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1 Why HPC for AI?</span></a>
+  <a href="./chapters/reusable-code/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Writing reusable code</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./pages/02-isambard.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2 Getting onto Isambard-AI</span></a>
+  <a href="./chapters/pandas/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Working with data in pandas</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./pages/03-fracatlas.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3 Meet FracAtlas</span></a>
+  <a href="./chapters/visualisation/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Data visualisation</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./pages/04-one-gpu.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4 Training on one GPU</span></a>
+  <a href="./chapters/machine-learning/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Machine learning</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./pages/05-four-gpus.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">5 Scaling to four GPUs</span></a>
+  <a href="./chapters/credits/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Credits</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./pages/06-good-practice.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">6 Good practice</span></a>
+  <a href="./chapters/case-studies/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Case studies</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./pages/07-credits.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">7 Credits and references</span></a>
-  </div>
-</li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -187,8 +195,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title d-none d-lg-block">HPC for AI - Part 1</h1>
-<p class="subtitle lead">Training a computer vision model on Isambard-AI</p>
+<h1 class="title d-none d-lg-block">Data Science and Software Engineering in Python</h1>
 </div>
 
 
@@ -211,9 +218,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<div class="section-question">
-<p>4,083 X-rays and four GPUs. Can we teach a computer to spot a fracture?</p>
-</div>
+<section id="preface" class="level1 unnumbered">
+<h1 class="unnumbered">Preface</h1>
 <div class="key-points callout callout-style-default callout-tip callout-titled" title="In short">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -225,300 +231,604 @@ In short
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li>Use Isambard-AI, one of the UK’s national supercomputers for AI research, to train a computer vision model.</li>
-<li>Train a bone-fracture classifier on one GPU, then see what happens with four.</li>
-<li>Learn to judge a classifier on imbalanced medical data and to work well on a shared supercomputer.</li>
+<li>This book takes you from your first line of Python to training machine learning models.</li>
+<li>You don’t need any programming experience to start.</li>
+<li>Set up Google Colab or Jupyter before you begin.</li>
 </ul>
 </div>
 </div>
-<section id="introduction" class="level2">
-<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>In this course you’ll use Isambard-AI, one of the UK’s national supercomputers for AI research, to train a computer vision model.</p>
-<p>Training a deep learning model means repeating the same calculations over and over, often millions of times. A laptop can manage this for small problems, but it soon gets too slow. Supercomputers like Isambard-AI are built around GPUs (graphics processing units), which can do thousands of these calculations at the same time. During the course you’ll see how much difference a GPU makes, and what happens when you use more than one.</p>
-<p>We’re going to explore this topic using a case study: training a model to spot bone fractures in X-ray images. A model like this could, with a lot more work, help clinicians decide which scans to look at first. This could be useful for patient triage in an emergency department.</p>
-<p>Each section of the course starts with a question, and in most sections you’ll answer it by running part of a notebook on Isambard-AI:</p>
-<p><em>Why HPC? → Isambard-AI → The data → 1 GPU → 4 GPUs → Good practice</em></p>
+<section id="about-this-book" class="level2">
+<h2 class="anchored" data-anchor-id="about-this-book">About this book</h2>
+<p>Python is known for its simple syntax, which makes it an excellent choice for beginners, and it has become a very popular tool for analysing data. This book introduces Python programming first, then uses it to work with data:</p>
+<ul>
+<li><a href="chapters/foundations/index.html" class="quarto-xref"><span>1&nbsp; Python foundations</span></a>: write and run simple programs in a notebook.</li>
+<li><a href="chapters/reusable-code/index.html" class="quarto-xref"><span>2&nbsp; Writing reusable code</span></a>: organise your code into functions and modules, and handle errors.</li>
+<li><a href="chapters/pandas/index.html" class="quarto-xref"><span>3&nbsp; Working with data in pandas</span></a>: read, query and filter tables of data.</li>
+<li><a href="chapters/visualisation/index.html" class="quarto-xref"><span>4&nbsp; Data visualisation</span></a>: explore your data and communicate your results with plots.</li>
+<li><a href="chapters/machine-learning/index.html" class="quarto-xref"><span>5&nbsp; Machine learning</span></a>: train and evaluate models with scikit-learn.</li>
+<li><a href="chapters/case-studies/index.html" class="quarto-xref"><span>Appendix A — Case studies</span></a>: worked examples from research.</li>
+</ul>
+<p>If you already know some Python, set up your workspace and go straight to the chapter you need.</p>
 </section>
-<section id="the-data-fracatlas" class="level2">
-<h2 class="anchored" data-anchor-id="the-data-fracatlas">The data: FracAtlas</h2>
-<p>FracAtlas is a public dataset of 4,083 X-ray images of hands, legs, hips and shoulders. The images were collected from three hospitals in Bangladesh and labelled by two radiologists, and 719 of them show at least one fracture. They have been anonymised and are shared under a CC BY 4.0 licence.</p>
-<p>The images come with a file called <code>dataset.csv</code>, which has one row per image. These are the columns we’ll use:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
+<section id="how-to-read-this-book" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-read-this-book">How to read this book</h2>
+<p>Python code is shown on a grey background. When the code has been run, its output appears below, next to a vertical grey line:</p>
+<div id="8cb1cdd4" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Hello, Python!"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Hello, Python!</code></pre>
+</div>
+</div>
+<p>In some cases we introduce general programming concepts using <em>pseudocode</em>, a high-level, easy-to-read syntax close to natural language. It isn’t Python code and you can’t run it, but it is useful to describe how your code should behave. For example:</p>
+<pre><code>FOR EACH sample IN my_study
+    IF (sample.value &gt; 100)
+        DO SOMETHING
+    OTHERWISE
+        DO SOMETHING ELSE</code></pre>
+<p>There are exercises throughout the book. Try each one yourself before you look at the answer.</p>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Exercises are in blue boxes.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Answers are in yellow boxes. Click on one to open it.</p>
+</div>
+</div>
+</div>
+<p>Grey boxes at the start of a chapter or section sum up what is in it. Green boxes give useful information, red boxes are warnings, and grey boxes that you can open have extra detail, including some notes for trainers.</p>
+</section>
+<section id="sec-setup" class="level2">
+<h2 class="anchored" data-anchor-id="sec-setup">Set up your workspace</h2>
+<p>Before you start, make sure that you have a working Python environment with the right packages installed. There are two options.</p>
+<section id="option-a-google-colab-recommended" class="level3">
+<h3 class="anchored" data-anchor-id="option-a-google-colab-recommended">Option A: Google Colab (recommended)</h3>
+<p><a href="https://colab.google/">Google Colab</a> is a free, cloud‑based platform that lets you write and run Python code directly in your web browser. It provides an environment similar to Jupyter Notebooks, but without the need to install Python or any additional software on your computer. This makes it an ideal starting point if you don’t want to worry about technical setup.</p>
+<p>Colab also includes a wide range of pre‑installed scientific and machine‑learning libraries—such as NumPy, Pandas, Matplotlib, and TensorFlow—so you can focus on learning concepts rather than configuring tools. Notebooks are easy to share, collaborate on, and store in Google Drive, making it a convenient platform for both individual study and group work. With its simplicity and accessibility, Colab provides a smooth entry point into Python programming and practical machine‑learning experimentation.</p>
+<p>To check that Colab works, load the Penguins dataset by running this in a new notebook cell:</p>
+<div id="346eee7b" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load libraries</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the dataset</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>penguins <span class="op">=</span> sns.load_dataset(<span class="st">"penguins"</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Show the first few rows</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>penguins.head()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
 <thead>
 <tr class="header">
-<th>Column</th>
-<th>Description</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">species</th>
+<th data-quarto-table-cell-role="th">island</th>
+<th data-quarto-table-cell-role="th">bill_length_mm</th>
+<th data-quarto-table-cell-role="th">bill_depth_mm</th>
+<th data-quarto-table-cell-role="th">flipper_length_mm</th>
+<th data-quarto-table-cell-role="th">body_mass_g</th>
+<th data-quarto-table-cell-role="th">sex</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>image_id</code></td>
-<td>File name of the image, e.g.&nbsp;<code>IMG0000019.jpg</code></td>
+<td data-quarto-table-cell-role="th">0</td>
+<td>Adelie</td>
+<td>Torgersen</td>
+<td>39.1</td>
+<td>18.7</td>
+<td>181.0</td>
+<td>3750.0</td>
+<td>Male</td>
 </tr>
 <tr class="even">
-<td><code>fractured</code></td>
-<td>1 if the image shows a fracture, 0 if not. This is what we want the model to predict.</td>
+<td data-quarto-table-cell-role="th">1</td>
+<td>Adelie</td>
+<td>Torgersen</td>
+<td>39.5</td>
+<td>17.4</td>
+<td>186.0</td>
+<td>3800.0</td>
+<td>Female</td>
 </tr>
 <tr class="odd">
-<td><code>hand</code>, <code>leg</code>, <code>hip</code>, <code>shoulder</code></td>
-<td>1 if the image shows that part of the body</td>
+<td data-quarto-table-cell-role="th">2</td>
+<td>Adelie</td>
+<td>Torgersen</td>
+<td>40.3</td>
+<td>18.0</td>
+<td>195.0</td>
+<td>3250.0</td>
+<td>Female</td>
 </tr>
 <tr class="even">
-<td><code>hardware</code></td>
-<td>1 if the image shows surgical hardware, such as plates or screws</td>
+<td data-quarto-table-cell-role="th">3</td>
+<td>Adelie</td>
+<td>Torgersen</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
+<td>NaN</td>
 </tr>
 <tr class="odd">
-<td><code>multiscan</code></td>
-<td>1 if the same body part was X-rayed from more than one angle</td>
+<td data-quarto-table-cell-role="th">4</td>
+<td>Adelie</td>
+<td>Torgersen</td>
+<td>36.7</td>
+<td>19.3</td>
+<td>193.0</td>
+<td>3450.0</td>
+<td>Female</td>
 </tr>
 </tbody>
 </table>
+
+</div>
+</div>
+</div>
 </section>
-<section id="how-to-read-this-document" class="level2">
-<h2 class="anchored" data-anchor-id="how-to-read-this-document">How to read this document</h2>
-<p>The notebook is already written, so you won’t need to type much code. Instead, read each cell before you run it and make sure you know what it’s doing. Once a cell has run, try changing something and running it again; the exercise at the end of each section gives you some ideas. Training the model takes a few minutes each time, so that’s a good moment to ask questions.</p>
-<p>Code from the course notebook is shown in a box with the notebook’s name at the top. You’ll find exactly the same code in one of the notebook’s cells:</p>
-<div class="code-with-filename">
-<div class="code-with-filename-file">
-<pre><strong>hpc-for-ai.ipynb</strong></pre>
+<section id="option-b-jupyter-notebooks-with-uv" class="level3">
+<h3 class="anchored" data-anchor-id="option-b-jupyter-notebooks-with-uv">Option B: Jupyter notebooks with <code>uv</code></h3>
+<p>Jupyter Notebooks are interactive documents that allow you to combine executable Python code, text, visuals, and equations in a single place. They run code in small, editable “cells,” making it easy to experiment, get immediate feedback, and document your reasoning as you go. This format is especially useful for learning, as it supports step‑by‑step exploration, visualisation of results, and clear explanations alongside the code.</p>
+<p>There are several ways to install and run Jupyter Notebooks, ranging from full Python distributions like Anaconda to lightweight package managers and online platforms. For this book, we recommend using the <code>uv</code> package manager, as it provides a simple, reliable, and <strong>reproducible</strong> environment setup with minimal configuration.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="What is a package manager?">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<div class="sourceCode" id="cb1" data-filename="hpc-for-ai.ipynb"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>baseline <span class="op">=</span> (test_df[<span class="st">"fractured"</span>] <span class="op">==</span> <span class="dv">0</span>).mean()</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Always guessing 'not fractured' would be </span><span class="sc">{</span>baseline<span class="sc">:.1%}</span><span class="ss"> accurate"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="callout-title-container flex-fill">
+What is a package manager?
 </div>
-<p>Commands to type into a terminal look like this:</p>
-<div class="code-with-filename">
-<div class="code-with-filename-file">
-<pre><strong>Terminal</strong></pre>
 </div>
-<div class="sourceCode" id="cb2" data-filename="Terminal"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nvidia-smi</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="callout-body-container callout-body">
+<p>A package manager is a tool that helps you install, update, and manage software libraries (called “packages”) for a programming language. For most python projects, <a href="https://docs.astral.sh/uv/">uv</a> will be a great choice of package manager.</p>
 </div>
-<p>There’s an exercise at the end of each section, in a blue box. The answer is in the yellow box underneath; have a go yourself before you open it. Green boxes sum up the main points of each section.</p>
+</div>
+<section id="install-uv" class="level4">
+<h4 class="anchored" data-anchor-id="install-uv">Install <code>uv</code></h4>
+<div class="slide-break">
+
+</div>
+<p>Package manager installation should only need to be done <strong>once</strong> on your computer. If you encounter any issues, see <a href="https://docs.astral.sh/uv/getting-started/installation/">here</a> for more installation methods to try.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" aria-current="page">Windows</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false">Mac</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false">Linux</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p>Open your Command Prompt and run:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bat code-with-copy"><code class="sourceCode dosbat"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>powershell <span class="at">-ExecutionPolicy</span> ByPass <span class="at">-c</span> <span class="st">"irm https://astral.sh/uv/install.ps1 | iex"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<p>Open Terminal and run:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-Ls</span> https://astral.sh/uv/install.sh <span class="kw">|</span> <span class="fu">bash</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<p>Open Terminal and run:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-Ls</span> https://astral.sh/uv/install.sh <span class="kw">|</span> <span class="fu">bash</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+</div>
+<p>After installation, check that uv is available by typing <code>uv --version</code>, then pressing enter. You may need to restart your terminal for the changes to take effect.</p>
 </section>
-<section id="intended-learning-outcomes" class="level2">
-<h2 class="anchored" data-anchor-id="intended-learning-outcomes">Intended learning outcomes</h2>
-<p>By the end of this course, you will:</p>
+<section id="move-into-project-directory" class="level4">
+<h4 class="anchored" data-anchor-id="move-into-project-directory">Move into Project Directory</h4>
+<p>To set up your Python environment, you need to be in your project directory. Follow these steps:</p>
+<ol type="1">
+<li>Open your terminal.</li>
+<li>Create or navigate to your project directory.</li>
+</ol>
+<div class="slide-break">
+
+</div>
+</section>
+<section id="create-a-virtual-environment" class="level4">
+<h4 class="anchored" data-anchor-id="create-a-virtual-environment">Create a Virtual Environment</h4>
+<p>Enter the following command to create a minimal virtual environment:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> init <span class="at">--bare</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>This will create a <code>pyproject.toml</code> file, which will record information on all of the packages you install in your virtual environment.</p>
+</section>
+<section id="install-packages" class="level4">
+<h4 class="anchored" data-anchor-id="install-packages">Install Packages</h4>
+<p>Add the packages that we use in this book, including JupyterLab, which is where we write and run code:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> add jupyterlab pandas seaborn scikit-learn</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Two of the examples in <a href="chapters/case-studies/index.html" class="quarto-xref"><span>Appendix A — Case studies</span></a> need extra packages:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> add openpyxl scikit-image</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="opening-jupyterlab" class="level4">
+<h4 class="anchored" data-anchor-id="opening-jupyterlab">Opening JupyterLab</h4>
+<p>Now you can open JupyterLab with:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run jupyter lab</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="slide-break">
+
+</div>
+<p>This will take some time, and you will see text being printed in the terminal. Once JupyterLab is running, a browser window should pop open. This window should look similar to the image below.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="./assets/jupyterlab.png" class="img-fluid figure-img"></p>
+<figcaption>JupyterLab Window</figcaption>
+</figure>
+</div>
+</section>
+<section id="create-a-notebook" class="level4">
+<h4 class="anchored" data-anchor-id="create-a-notebook">Create a Notebook</h4>
+<p>To create a notebook, click the “Notebook” icon in the JupyterLab launcher. The window should now look like this:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="./assets/jupyterlab-notebook.png" class="img-fluid figure-img"></p>
+<figcaption>JupyterLab Notebook, with key features highlighted with arrows and blue boxes.</figcaption>
+</figure>
+</div>
+<p>In each cell, python code can be entered. It can be run by clicking the “Run” button or by pressing <code>Shift + Enter</code>.</p>
+</section>
+</section>
+</section>
+<section id="getting-familiar-with-notebooks" class="level2">
+<h2 class="anchored" data-anchor-id="getting-familiar-with-notebooks">Getting familiar with notebooks</h2>
+<div class="key-points callout callout-style-default callout-tip callout-titled" title="In this section">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+In this section
+</div>
+</div>
+<div class="callout-body-container callout-body">
 <ul>
-<li>Understand when and why AI projects need high-performance computing (HPC).</li>
-<li>Be able to start a JupyterHub session with GPUs on Isambard-AI.</li>
-<li>Be able to prepare an image dataset and train an image classification model on a GPU.</li>
-<li>Know how to judge a classifier on imbalanced medical data.</li>
-<li>Understand how training a model on multiple GPUs works.</li>
-<li>Know how to work considerately on a shared supercomputer.</li>
+<li>Learn how to use Jupyter Notebooks, including code execution, markdown documentation, and inline visualizations</li>
 </ul>
-</section>
-<section id="what-this-course-doesnt-cover" class="level2">
-<h2 class="anchored" data-anchor-id="what-this-course-doesnt-cover">What this course doesn’t cover</h2>
-<ul>
-<li>Batch jobs and Slurm scripts, which are covered in Introduction to HPC.</li>
-<li>Training across several nodes. For that, see the BriCS Distributed PyTorch Training tutorial.</li>
-<li>How neural networks work. See Introduction to AI.</li>
-</ul>
+</div>
+</div>
+<div class="deeper callout callout-style-default callout-note callout-titled" title="Trainer notes">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Trainer notes
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Recommended time: 15 minutes</p>
+<p>Even if some students may not understand some of the python code below, they can copy-paste it for now. The key point is getting familiar with Jupyter Notebooks interface.</p>
+</div>
+</div>
+</div>
+<p>Open a new notebook, as explained in the previous section.</p>
+<p>Once the notebook is launched, you will see a wide box with <code>[ ]:</code> to the left. The box is an input cell where you type any Python code you want to run:</p>
+<div id="d7351ace" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Python code can be written in 'Code' cells</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Output appears below when the cell is run"</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"To run a cell, press Ctrl-Enter or Shift-Enter with the cursor inside"</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"or use the run button (▶) in the toolbar at the top"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Output appears below when the cell is run
+To run a cell, press Ctrl-Enter or Shift-Enter with the cursor inside
+or use the run button (▶) in the toolbar at the top</code></pre>
+</div>
+</div>
+<p>In your notebook, type the following in the first cell and then run it with Shift-Enter, you should see the same output:</p>
+<div id="70e12bcd" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">5</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="dv">7</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>a <span class="op">+</span> b</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<pre><code>12</code></pre>
+</div>
+</div>
+<p>The cells in a notebook are linked together so a variable defined in one is available in all the cells from that point on so in the second cell you can use the variables <code>a</code> and <code>b</code>:</p>
+<div id="53393d0f" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">-</span> b</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<pre><code>-2</code></pre>
+</div>
+</div>
+<section id="markdown" class="level3">
+<h3 class="anchored" data-anchor-id="markdown">Markdown</h3>
+<p>If you want to write some text as documentation (like these words here) then you should label the cell as being a Markdown cell. Do that by selecting the cell and going to the dropdown at the top of the page labelled <em>Code</em> and changing it to <em>Markdown</em>.</p>
+<p>It is becoming common for people to use Jupyter notebooks as a sort of lab notebook where they document their processes, interspersed with code. This style of working where you give prose and code equal weight is sometimes called <em>literate programming</em>.</p>
+<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Exercise
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Take the following code and break it down, chunk by chunk, interspersing it with documentation explaining what each part does using Markdown blocks:</p>
+<div id="9d34de1e" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>prices <span class="op">=</span> {</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"apple"</span>: <span class="fl">0.40</span>,</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"banana"</span>: <span class="fl">0.50</span>,</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>my_basket <span class="op">=</span> {</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"apple"</span>: <span class="dv">1</span>,</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"banana"</span>: <span class="dv">6</span>,</span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>total_grocery_bill <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> fruit, count <span class="kw">in</span> my_basket.items():</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>    total_grocery_bill <span class="op">+=</span> prices[fruit] <span class="op">*</span> count</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"I owe the grocer £</span><span class="sc">{</span>total_grocery_bill<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>You don’t need to put only one line of code per cell, it makes sense sometimes to group some lines together.</p>
+<p>Throughout this book, use notebooks to solve the problems. Follow along with the examples, typing them into your own notebooks and see how they work.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Show answer
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Your notebook could look similar to:</p>
+<p><strong>My first notebook</strong></p>
+<p>We first define the price of apples and bananas.</p>
+<div id="194b4392" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>prices <span class="op">=</span> {</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"apple"</span>: <span class="fl">0.40</span>,</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"banana"</span>: <span class="fl">0.50</span>,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Then we state how many apples and bananas we have in the basket.</p>
+<div id="d1fd8f63" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>my_basket <span class="op">=</span> {</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"apple"</span>: <span class="dv">1</span>,</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"banana"</span>: <span class="dv">6</span>,</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>For each fruit in the basket we calculate the price to pay and add it to the total bill.</p>
+<div id="550019ac" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>total_grocery_bill <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> fruit, count <span class="kw">in</span> my_basket.items():</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    total_grocery_bill <span class="op">+=</span> prices[fruit] <span class="op">*</span> count</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>We print a message with the total owed to the shop.</p>
+<div id="078396c2" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"I owe the grocer £</span><span class="sc">{</span>total_grocery_bill<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>I owe the grocer £3.40</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
 
 
+</section>
+</section>
 </section>
 
 </main> <!-- /main -->
 <script>
+/* Adds to every page: top bar, present mode, the current section's headings in
+   the sidebar, completion dots and the "Comfortable reading" switch.
+   Nothing here is specific to one course. */
 (function () {
-  var b = document.body;
+  var body = document.body;
   var main = document.getElementById("quarto-document-content");
-  if (!main) return;
+  var sidebar = document.getElementById("quarto-sidebar");
+  if (!main || !sidebar) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var text = function (el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var active = sidebar.querySelector(".sidebar-link.active");
 
-  /* --- group the page into slides: opener + each ## section --- */
-  var h2s = [].slice.call(main.querySelectorAll(":scope > section.level2"));
-  var opener = document.createElement("div");
-  opener.className = "slide";
-  var kids = [].slice.call(main.children);
-  var first = h2s[0];
-  kids.forEach(function (k) {
-    if (k === first) return;
-    if (first && k.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING) opener.appendChild(k);
+  /* unwrap the level 1 section that only the book's home page has, and the sections of minor
+     headings (####), so that slide breaks work under them */
+  main.querySelectorAll(":scope > section.level1, section.level4, section.level5").forEach(function (s) {
+    s.firstElementChild.id = s.id;
+    s.replaceWith.apply(s, [].slice.call(s.childNodes));
   });
-  main.insertBefore(opener, first || null);
-  var slides = [opener].concat(h2s);
-  h2s.forEach(function (s) { s.classList.add("slide"); });
-  var idx = 0;
 
-  /* --- top bar --- */
-  var title = (document.querySelector("h1.title") || {}).textContent || document.title;
-  var bar = document.createElement("div");
-  bar.className = "topbar";
-  bar.innerHTML =
-    '<button class="ib" id="sb-toggle" aria-label="Show or hide the menu" type="button">' +
+  /* put ### sections next to their ## section instead of inside it, so each can be its own slide */
+  main.querySelectorAll(":scope > section.level2").forEach(function (s) {
+    [].slice.call(s.querySelectorAll(":scope > section.level3")).reverse().forEach(function (sub) {
+      if (s.classList.contains("no-slide")) sub.classList.add("no-slide");
+      s.after(sub);
+    });
+  });
+
+  /* --- slides: the opener, then one per ## or ### section, split at each .slide-break.
+         Sections marked .no-slide are left out. --- */
+  var sections = [].slice.call(main.querySelectorAll(":scope > section.level2, :scope > section.level3"));
+  var opener = document.createElement("div");
+  while (main.firstChild && main.firstChild !== sections[0]) opener.appendChild(main.firstChild);
+  main.insertBefore(opener, main.firstChild);
+  var slides = [], idx = 0;
+  function addSlide(el) { el.classList.add("slide"); slides.push(el); }
+  [opener].concat(sections).forEach(function (s) {
+    if (s.classList.contains("no-slide")) return;
+    if (!s.querySelector(":scope > .slide-break")) { addSlide(s); return; }
+    var heading = s.querySelector(":scope > h2, :scope > h3"), part = null;
+    [].slice.call(s.childNodes).forEach(function (node) {
+      var isBreak = node.nodeType === 1 && node.classList.contains("slide-break");
+      if (isBreak || !part) {
+        part = document.createElement("div");
+        s.insertBefore(part, node);
+        addSlide(part);
+        if (isBreak && heading) {   /* repeat the heading, on the slide only */
+          var copy = part.appendChild(document.createElement(heading.tagName));
+          copy.className = "slide-only";
+          copy.innerHTML = heading.innerHTML;
+        }
+      }
+      if (isBreak) node.remove(); else part.appendChild(node);
+    });
+  });
+
+  /* --- top bar and present-mode bar --- */
+  opener.insertAdjacentHTML("beforebegin",
+    '<div class="topbar"><button class="ib" id="sb-toggle" aria-label="Show or hide the menu" type="button">' +
     '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="14" height="12" rx="2"/><path d="M7 3v12"/></svg></button>' +
-    '<div class="crumb">HPC for AI · <b></b></div>' +
-    '<div class="seg" role="group" aria-label="Reading mode"><button id="m-read" aria-pressed="true" type="button">Read</button><button id="m-pres" aria-pressed="false" type="button">Present</button></div>';
-  bar.querySelector("b").textContent = title.trim();
-  main.insertBefore(bar, main.firstChild);
+    '<div class="crumb"><span></span> · <b></b></div>' +
+    '<div class="seg" role="group" aria-label="Reading mode"><button id="m-read" aria-pressed="true" type="button">Read</button><button id="m-pres" aria-pressed="false" type="button">Present</button></div></div>');
+  main.querySelector(".crumb span").textContent = text(sidebar.querySelector(".sidebar-title a"));
+  main.querySelector(".crumb b").textContent = text(active && (active.querySelector(".chapter-title") || active));
+  body.insertAdjacentHTML("beforeend",
+    '<div class="pbar"><button class="ib" id="p-prev" aria-label="Previous slide" type="button">←</button><div class="trk"><i id="p-fill"></i></div><span id="p-count"></span><button class="ib" id="p-next" aria-label="Next slide" type="button">→</button><button class="ib" id="p-full" aria-label="Full screen" title="Full screen" type="button">⛶</button></div>');
 
-  /* --- bottom bar for present mode --- */
-  var pbar = document.createElement("div");
-  pbar.className = "pbar";
-  pbar.innerHTML = '<button id="p-prev" aria-label="Previous slide" type="button">←</button><div class="trk"><i id="p-fill"></i></div><span id="p-count"></span><button id="p-next" aria-label="Next slide" type="button">→</button>';
-  b.appendChild(pbar);
-
-  /* --- subsection list under the current item in the left menu --- */
+  /* --- headings of the current section, in the sidebar --- */
   var links = [];
-  var active = document.querySelector("#quarto-sidebar .sidebar-link.active");
-  if (active && h2s.length) {
+  if (active && sections.length) {
     var ul = document.createElement("ul");
     ul.className = "sub-toc";
-    h2s.forEach(function (s, i) {
-      var h = s.querySelector("h2");
-      var li = document.createElement("li");
+    sections.forEach(function (s) {
       var a = document.createElement("a");
       a.href = "#" + s.id;
-      a.textContent = h ? h.textContent.replace(/\s+/g, " ").trim() : "Section";
-      a.addEventListener("click", function (e) {
-        if (b.classList.contains("present")) { e.preventDefault(); show(i + 1); }
-      });
-      li.appendChild(a); ul.appendChild(li); links.push(a);
+      a.textContent = text(s.querySelector("h2, h3"));
+      if (s.matches(".level3")) a.className = "level3";
+      ul.appendChild(document.createElement("li")).appendChild(a);
+      links.push(a);
     });
-    var box = active.closest(".sidebar-item-container") || active;
-    box.parentNode.insertBefore(ul, box.nextSibling);
+    active.closest(".sidebar-item-container").after(ul);
   }
+  /* highlight the current heading, and show only its own subsections */
+  function mark(i) {
+    var start = i - 1;
+    while (start > 0 && sections[start].matches(".level3")) start--;
+    var inside = false;
+    links.forEach(function (a, k) {
+      if (k === start) inside = true;
+      else if (!sections[k].matches(".level3")) inside = false;
+      a.classList.toggle("on", k === i - 1);
+      a.hidden = sections[k].matches(".level3") && !inside;
+    });
+    if (links[i - 1]) links[i - 1].scrollIntoView({ block: "nearest" });
+  }
+  mark(0);
 
-  /* --- Slides / Notebook / Setup pills under the title --- */
-  var home = document.querySelector("#quarto-sidebar .sidebar-link");
-  var base = home ? (home.getAttribute("href") || "").replace(/index\.html.*$/, "") : "";
-  var menu = document.querySelector("#quarto-sidebar .sidebar-menu-container");
-  if (menu) {
-    var res = document.createElement("div");
-    res.className = "res";
-    [["Notebook", "hpc-for-ai.ipynb"]].forEach(function (r) {
-      var a = document.createElement("a"); a.textContent = r[0]; a.href = base + r[1]; res.appendChild(a);
-    });
-    menu.parentNode.insertBefore(res, menu);
+  /* --- present mode --- */
+  /* scale the current slide, up or down, to fill the window without overflowing it:
+     its height, its width and its widest line of code */
+  function fit() {
+    if (!body.classList.contains("present")) return;
+    var page = document.documentElement, slide = slides[idx], code = [].slice.call(slide.querySelectorAll("pre:not(.sk-top-container pre), div.sourceCode"));
+    function fits(scale) {
+      slide.style.setProperty("--scale", scale);
+      return page.scrollHeight <= window.innerHeight && page.scrollWidth <= window.innerWidth &&
+        code.every(function (c) { return c.scrollWidth <= c.clientWidth + 1; });
+    }
+    var low = 0.1, high = 1.8;
+    for (var i = 0; i < 8; i++) {
+      var mid = (low + high) / 2;
+      if (fits(mid)) low = mid; else high = mid;
+    }
+    fits(low);
   }
-  function mark(i) { links.forEach(function (a, k) { a.classList.toggle("on", k === i - 1); }); }
+  /* anything that can change a slide's size: the window, fonts, images, opening "Show the code" */
+  window.addEventListener("resize", fit);
+  main.addEventListener("toggle", fit, true);
+  main.addEventListener("load", fit, true);
+  if (document.fonts) document.fonts.addEventListener("loadingdone", fit);
 
   function show(n) {
     idx = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach(function (s, k) { s.classList.toggle("cur", k === idx); });
-    document.getElementById("p-fill").style.width = ((idx + 1) / slides.length * 100) + "%";
-    document.getElementById("p-count").textContent = (idx + 1) + " / " + slides.length;
-    mark(idx); window.scrollTo(0, 0);
+    $("p-fill").style.width = ((idx + 1) / slides.length * 100) + "%";
+    $("p-count").textContent = (idx + 1) + " / " + slides.length;
+    fit();
+    window.scrollTo(0, 0);
   }
-  function setMode(m) {
-    var on = m === "present";
-    b.classList.toggle("present", on);
-    document.getElementById("m-read").setAttribute("aria-pressed", String(!on));
-    document.getElementById("m-pres").setAttribute("aria-pressed", String(on));
-    if (on) show(idx); else slides.forEach(function (s) { s.classList.remove("cur"); });
+  function present(on) {
+    body.classList.toggle("present", on);
+    $("m-read").setAttribute("aria-pressed", String(!on));
+    $("m-pres").setAttribute("aria-pressed", String(on));
+    if (on) show(idx);
+    if (!on && document.fullscreenElement) document.exitFullscreen();
   }
-  document.getElementById("m-read").onclick = function () { setMode("read"); };
-  document.getElementById("m-pres").onclick = function () { setMode("present"); };
-  document.getElementById("sb-toggle").onclick = function () { b.classList.toggle("sb-closed"); };
-  document.getElementById("p-prev").onclick = function () { show(idx - 1); };
-  document.getElementById("p-next").onclick = function () { show(idx + 1); };
+  $("m-read").onclick = function () { present(false); };
+  $("m-pres").onclick = function () { present(true); };
+  $("sb-toggle").onclick = function () { body.classList.toggle("sb-closed"); };
+  $("p-prev").onclick = function () { show(idx - 1); };
+  $("p-next").onclick = function () { show(idx + 1); };
+  if (document.fullscreenEnabled) {
+    $("p-full").onclick = function () {
+      if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+    };
+  } else $("p-full").remove();
   document.addEventListener("keydown", function (e) {
-    if (!b.classList.contains("present")) return;
+    if (!body.classList.contains("present")) return;
     if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); show(idx + 1); }
     if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(idx - 1); }
-    if (e.key === "Escape") setMode("read");
+    if (e.key === "Escape") present(false);
   });
 
-  /* --- highlight the subsection being read --- */
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) {
-      if (b.classList.contains("present")) return;
-      es.forEach(function (en) { if (en.isIntersecting) mark(h2s.indexOf(en.target) + 1); });
-    }, { rootMargin: "-20% 0px -70% 0px" });
-    h2s.forEach(function (s) { io.observe(s); });
+  /* --- highlight the heading being read --- */
+  var reading = new IntersectionObserver(function (entries) {
+    if (body.classList.contains("present")) return;
+    entries.forEach(function (en) { if (en.isIntersecting) mark(sections.indexOf(en.target) + 1); });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  sections.forEach(function (s) { reading.observe(s); });
+
+  /* --- completion dots: a section is done once its end has been on screen.
+         Saved in this browser only, by page address. --- */
+  var chapters = [].slice.call(sidebar.querySelectorAll('a.sidebar-link[href$=".html"]')).slice(1);   /* all but the home page */
+  var done = JSON.parse(store.get("done") || "{}");
+  function paint(a) {
+    var dot = a.querySelector(".dot") || a.appendChild(document.createElement("i"));
+    dot.className = "dot" + (done[a.pathname] ? " done" : "");
+    dot.title = done[a.pathname] ? "Completed" : "Not completed yet";
   }
-  mark(0);
-})();
-</script>
-
-<script>
-/* ---- sidebar: fonts, title + subtitle, numbered items, completion dots ---- */
-(function () {
-  /* load the fonts even if the head include was dropped */
-  if (!document.querySelector('link[href*="Bricolage"]')) {
-    var l = document.createElement("link"); l.rel = "stylesheet";
-    l.href = "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap";
-    document.head.appendChild(l);
-  }
-  var sb = document.getElementById("quarto-sidebar");
-  if (!sb) return;
-
-  /* title + subtitle */
-  var t = sb.querySelector(".sidebar-title");
-  if (t) {
-    var a = t.querySelector("a");
-    if (a) a.textContent = "HPC for AI"; else t.textContent = "HPC for AI";
-    if (!t.querySelector("small")) { var s = document.createElement("small"); s.textContent = "Part 1 \u00b7 Isambard-AI"; t.appendChild(s); }
-  }
-
-  /* completion state (this browser only) */
-  var KEY = "hpc-ai-1-done", done = {};
-  try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
-  function id(href) { return (href || "").split("#")[0].replace(/^.*\//, ""); }
-
-  var curId = id(location.pathname);
-  sb.querySelectorAll("a.sidebar-link").forEach(function (a) {
-    if (a.closest(".sub-toc")) return;
-    var li = a.closest("li");
-    var span = a.querySelector(".menu-text") || a;
-    var txt = span.textContent.replace(/\s+/g, " ").trim();
-    if (txt === "Home") { if (li) li.classList.add("home-item"); return; }
-    var m = txt.match(/^(\d+)\s+(.*)$/);
-    if (!m) return;
-    var pid = id(a.getAttribute("href"));
-    span.innerHTML = "";
-    var n = document.createElement("span"); n.className = "n"; n.textContent = m[1];
-    var lbl = document.createElement("span"); lbl.className = "lbl"; lbl.textContent = m[2];
-    span.appendChild(n); span.appendChild(lbl);
-    span.style.display = "contents";
-    var dot = document.createElement("i");
-    dot.className = "dot" + (done[pid] ? "" : " todo");
-    dot.dataset.pid = pid; dot.title = done[pid] ? "Completed" : "Not completed yet";
-    a.appendChild(dot);
+  chapters.forEach(paint);
+  document.addEventListener("DOMContentLoaded", function () {   /* the previous/next links come after this script */
+    var end = document.querySelector("nav.page-navigation");
+    if (end && chapters.indexOf(active) >= 0) {
+      new IntersectionObserver(function (entries, o) {
+        if (!entries.some(function (en) { return en.isIntersecting; })) return;
+        done[active.pathname] = 1;
+        store.set("done", JSON.stringify(done));
+        paint(active);
+        o.disconnect();
+      }).observe(end);
+    }
   });
 
-  /* a section counts as completed once the reader reaches its end */
-  var end = document.querySelector("nav.page-navigation") || document.querySelector(".nav-footer");
-  if (end && "IntersectionObserver" in window && curId) {
-    new IntersectionObserver(function (es, o) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        done[curId] = 1; save(); o.disconnect();
-        var d = sb.querySelector('.dot[data-pid="' + curId + '"]');
-        if (d) { d.classList.remove("todo"); d.title = "Completed"; }
-      });
-    }).observe(end);
-  }
-})();
-</script>
-<style>
-  .dys-wrap { position: sticky; bottom: 0; margin-top: 1.5rem; padding: .75rem 0; background: inherit; border-top: 1px solid var(--bs-border-color); }
-  .dys-switch { display: flex; align-items: center; gap: .6rem; font-size: .85rem; }
-  body.dys, body.dys #quarto-content, body.dys #quarto-sidebar, body.dys .sidebar,
-  body.dys #quarto-document-content, body.dys .dys-wrap { background-color: #fff8d1 !important; }
-  body.dys pre, body.dys code { background-color: #f6edc0; }
-</style>
-<script>
-(function () {
-  var side = document.querySelector("#quarto-sidebar .sidebar-menu-container");
-  if (!side) return;
-  var wrap = document.createElement("div");
-  wrap.className = "dys-wrap";
-  wrap.innerHTML = '<div class="form-check form-switch dys-switch" title="Softer, pale yellow page, which some readers find easier on the eyes">' +
+  /* --- "Comfortable reading" switch --- */
+  sidebar.querySelector(".sidebar-menu-container").insertAdjacentHTML("beforeend",
+    '<div class="form-check form-switch dys-switch" title="Softer, light stone page, which some readers find easier on the eyes">' +
     '<input class="form-check-input" type="checkbox" role="switch" id="dys-toggle">' +
-    '<label class="form-check-label" for="dys-toggle">Comfortable reading</label></div>';
-  side.appendChild(wrap);
-  var box = wrap.querySelector("input");
-  function set(on) {
-    document.body.classList.toggle("dys", on); box.checked = on;
-    try { localStorage.setItem("dys", on ? "1" : "0"); } catch (e) {}
-  }
-  box.addEventListener("change", function () { set(box.checked); });
-  try { if (localStorage.getItem("dys") === "1") set(true); } catch (e) {}
+    '<label class="form-check-label" for="dys-toggle">Comfortable reading</label></div>');
+  var dys = $("dys-toggle");
+  function comfortable(on) { body.classList.toggle("dys", on); dys.checked = on; store.set("dys", on ? "1" : "0"); }
+  dys.addEventListener("change", function () { comfortable(dys.checked); });
+  if (store.get("dys") === "1") comfortable(true);
 })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
@@ -613,7 +923,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   }
     var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
     var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp("https:\/\/pauerola\.github\.io\/demo-course-format\/");
+      var filterRegex = new RegExp('/' + window.location.host + '/');
     var isInternal = (href) => {
         return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
     }
@@ -945,8 +1255,8 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./pages/00-before.html" class="pagination-link" aria-label="0  Before the course">
-        <span class="nav-page-text">0 Before the course</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./chapters/foundations/index.html" class="pagination-link" aria-label="Python foundations">
+        <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Python foundations</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
