@@ -5,6 +5,8 @@ $primary: #ab1f2d;        // Bristol red: assumed, replace with the exact value
 $ink:     #221a1b;        // body text
 $muted:   #6e6162;        // secondary text
 $line:    #eadcdc;        // borders
+$menu-muted: #635657;     // secondary text in the menu
+$menu-line:  #d9cccc;     // lines in the menu
 $hover:   #fbeeee;        // hover and current-item background
 $panel:   #f3f1f1;        // "In short" and "Going deeper" boxes
 $code:    rgba(60, 50, 50, .07);   // behind code: see-through, so always a bit darker than what is under it
@@ -18,7 +20,6 @@ $red:     #b3261e;  $red-tint:    #fdecea;   // Warning
 // Quarto and Bootstrap variables
 $body-color: $ink;
 $link-color: $primary;
-$sidebar-bg: #ffffff;
 $code-block-bg: $code;
 $code-bg: $code;
 $font-size-root: 16px;
@@ -33,9 +34,10 @@ $font-family-monospace: "JetBrains Mono", ui-monospace, monospace;
 /*-- scss:rules --*/
 
 /* ---- page colour: white, or light stone with "Comfortable reading" on ---- */
-body { --page: #ffffff; --panel: #{$panel}; }
-body.dys { --page: #ece7df; --panel: #f6f3ee; }
-body.dys, body.dys #quarto-sidebar { background-color: var(--page); }
+body { --page: #ffffff; --menu: #f3f0f0; --panel: #{$panel}; }
+body.dys { --page: #ece7df; --menu: #e2dbd1; --panel: #f6f3ee; }
+body.dys { background-color: var(--page); }
+#quarto-sidebar { background-color: var(--menu); }   /* the menu is a little darker than the page */
 
 /* ---- sidebar ---- */
 #quarto-sidebar { font-size: .9rem; line-height: 1.35; }
@@ -50,20 +52,20 @@ body.dys, body.dys #quarto-sidebar { background-color: var(--page); }
   display: flex; gap: 6px; padding: 6px 8px; border-radius: 6px; color: $ink;
   &:hover { background: $hover; }
   &.active, &.active .chapter-number { color: $primary; font-weight: 600; }
-  .chapter-number { font: 500 .75rem $font-family-monospace; color: $muted; }
+  .chapter-number { font: 500 .75rem $font-family-monospace; color: $menu-muted; }
   .menu-text:has(.chapter-number) { padding-left: 1.1em; text-indent: -1.1em; }   /* long titles wrap under the title */
 }
 /* completion dots */
 .dot {
   margin-left: auto; width: 7px; height: 7px; border-radius: 50%; flex: none; align-self: center;
-  border: 1.5px solid #e3d3d4;
+  border: 1.5px solid #c9b8b9;
   &.done { background: #e08a92; border-color: #e08a92; }
 }
 /* headings of the current section */
 .sub-toc {
-  list-style: none; margin: 2px 0 8px 18px; padding: 0 0 0 12px; border-left: 2px solid $line;
+  list-style: none; margin: 2px 0 8px 18px; padding: 0 0 0 12px; border-left: 2px solid $menu-line;
   a {
-    display: block; padding: 3px 8px; border-radius: 5px; text-decoration: none; color: $muted; font-size: .85rem;
+    display: block; padding: 3px 8px; border-radius: 5px; text-decoration: none; color: $menu-muted; font-size: .85rem;
     &:hover { color: $ink; }
     &.level3 { margin-left: 12px; }
     &.on { color: $primary; font-weight: 600; background: $hover; }
@@ -71,7 +73,7 @@ body.dys, body.dys #quarto-sidebar { background-color: var(--page); }
 }
 .dys-switch {
   display: flex; align-items: center; gap: .6rem; font-size: .85rem;
-  margin-top: 1.5rem; padding-top: .75rem; border-top: 1px solid $line;
+  margin-top: 1.5rem; padding-top: .75rem; border-top: 1px solid $menu-line;
 }
 
 /* ---- top bar ---- */

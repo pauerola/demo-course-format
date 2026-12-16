@@ -1,0 +1,16 @@
+[project]
+name = "python-book"
+version = "0.1.0"
+description = "Data Science and Software Engineering in Python"
+requires-python = ">=3.12"
+dependencies = [
+    "jupyter",
+    "jupyter-cache",
+    "openpyxl",
+    "pandas",
+    "pillow",
+    "scikit-image",
+    "scikit-learn>=1.5,<1.7",   # newer versions ignore the colours of some decision boundary plots
+    "scipy<1.18",               # for this version of scikit-learn
+    "seaborn>=0.13",
+]
