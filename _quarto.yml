@@ -12,25 +12,90 @@ book:
   sidebar:
     style: docked
     logo: assets/logo.png
+    collapse-level: 1             # only the current chapter is open in the menu
   chapters:
     - index.qmd
-    - chapters/foundations/index.qmd
-    - chapters/reusable-code/index.qmd
-    - chapters/pandas/index.qmd
-    - chapters/visualisation/index.qmd
-    - chapters/machine-learning/index.qmd
+    - chapters/preface/how-to-read.qmd
+    - chapters/preface/setup.qmd
+    - chapters/preface/notebooks.qmd
+    - part: chapters/foundations/index.qmd
+      chapters:
+        - chapters/foundations/what-is-programming.qmd
+        - chapters/foundations/hello-python.qmd
+        - chapters/foundations/variables.qmd
+        - chapters/foundations/data-types.qmd
+        - chapters/foundations/operators.qmd
+        - chapters/foundations/lists.qmd
+        - chapters/foundations/dictionaries.qmd
+        - chapters/foundations/control-structures.qmd
+        - chapters/foundations/if-statements.qmd
+        - chapters/foundations/for-loops.qmd
+        - chapters/foundations/while-loops.qmd
+        - chapters/foundations/worksheet.qmd
+    - part: chapters/reusable-code/index.qmd
+      chapters:
+        - chapters/reusable-code/writing-functions.qmd
+        - chapters/reusable-code/arguments.qmd
+        - chapters/reusable-code/built-in-functions.qmd
+        - chapters/reusable-code/importing-modules.qmd
+        - chapters/reusable-code/your-own-modules.qmd
+        - chapters/reusable-code/f-strings.qmd
+        - chapters/reusable-code/list-comprehensions.qmd
+        - chapters/reusable-code/errors.qmd
+        - chapters/reusable-code/morse-code.qmd
+        - chapters/reusable-code/worksheet.qmd
+    - part: chapters/pandas/index.qmd
+      chapters:
+        - chapters/pandas/what-is-pandas.qmd
+        - chapters/pandas/reading-data.qmd
+        - chapters/pandas/messy-data.qmd
+        - chapters/pandas/plotting-your-data.qmd
+        - chapters/pandas/querying-data.qmd
+        - chapters/pandas/filtering-data.qmd
+    - part: chapters/visualisation/index.qmd
+      chapters:
+        - chapters/visualisation/plotting-with-seaborn.qmd
+        - chapters/visualisation/relationships.qmd
+        - chapters/visualisation/distributions.qmd
+        - chapters/visualisation/categories.qmd
+        - chapters/visualisation/improving-plots.qmd
+        - chapters/visualisation/titanic.qmd
+    - part: chapters/machine-learning/index.qmd
+      chapters:
+        - chapters/machine-learning/learning-paradigms.qmd
+        - chapters/machine-learning/iris-dataset.qmd
+        - chapters/machine-learning/supervised-learning.qmd
+        - chapters/machine-learning/unsupervised-learning.qmd
+        - chapters/machine-learning/reinforcement-learning.qmd
+        - chapters/machine-learning/loading-data.qmd
+        - chapters/machine-learning/correlation.qmd
+        - chapters/machine-learning/regression.qmd
+        - chapters/machine-learning/testing-your-model.qmd
+        - chapters/machine-learning/classification.qmd
+        - chapters/machine-learning/hyperparameters.qmd
+        - chapters/machine-learning/scaling-and-pca.qmd
+        - chapters/machine-learning/decision-trees.qmd
+        - chapters/machine-learning/image-clustering.qmd
+        - chapters/machine-learning/discussion.qmd
     - chapters/credits/index.qmd
   appendices:
-    - chapters/case-studies/index.qmd
+    - part: chapters/case-studies/index.qmd
+      chapters:
+        - chapters/case-studies/breast-cancer.qmd
+        - chapters/case-studies/house-prices.qmd
+        - chapters/case-studies/medical-images.qmd
+        - chapters/case-studies/feature-importance.qmd
+        - chapters/case-studies/morphological-traits.qmd
+        - chapters/case-studies/alzheimers-disease.qmd
 
 execute:
-  cache: true                       # only run a chapter's code again when the code changes
+  cache: true                       # only run a page's code again when the code changes
 
 format:
   html:
     theme: [default, custom.scss]
-    toc: false                      # the sidebar lists the current chapter's headings
-    number-depth: 3
+    toc: false                      # the sidebar lists the current page's headings
+    number-depth: 2
     grid:
       sidebar-width: 270px
       body-width: 2200px

@@ -1,0 +1,24 @@
+# f-strings
+
+Being able to print things (on the screen for example) is a fundamental part of interacting with a programming language. So far, we've kept it simple by passing the data we want to print directly to `print()` using the fact that if you pass multiple arguments then it will print each of them, separated by spaces, combining our data with a message:
+
+```{python}
+#| filename: format.py
+my_num = 42
+
+print("My num is", my_num)
+```
+
+This works perfectly well but you are using the implicit space that's added by `print` as part of your sentence. What we can do instead is create a string which contains the message we want to print and put special placeholders inside it where we want our data to appear. There's a few different ways to do this in Python (an older but still valid method you may see uses `%` and another uses a `format()` function) but for this book we will use the method called *f-strings* which was introduced in Python 3.6 (released December 2016).
+
+If you put a single `f` directly in front of the string that you are creating, it will enable a special string mode which lets you place `{}` inside the string with a variable name between the curly brackets `{}`:
+
+```{python}
+#| filename: format.py
+answer = 42
+pi = 3.14159
+
+print(f"The answer is {answer} and pi is {pi}")
+```
+
+We call this process of substituting values of variables into placeholders *string interpolation*, and you can have as many interpolations in a string as you like.

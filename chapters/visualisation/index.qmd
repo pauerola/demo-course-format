@@ -1,4 +1,4 @@
-# Data visualisation {#sec-visualisation}
+# Data visualisation
 
 ::: section-question
 Which plot tells the story in my data?
@@ -15,15 +15,3 @@ Which plot tells the story in my data?
 :::
 
 By the end of this chapter you will be able to choose and create plots to explore your data and communicate your results.
-
-{{< include _plotting-with-seaborn.qmd >}}
-
-{{< include _relationships.qmd >}}
-
-{{< include _distributions.qmd >}}
-
-{{< include _categories.qmd >}}
-
-{{< include _improving-plots.qmd >}}
-
-{{< include _titanic.qmd >}}

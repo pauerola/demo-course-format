@@ -1,4 +1,4 @@
-# Writing reusable code {#sec-reusable-code}
+# Writing reusable code
 
 ::: section-question
 How do I stop copying and pasting my code?
@@ -16,23 +16,3 @@ How do I stop copying and pasting my code?
 :::
 
 By the end of this chapter you will be able to organise your code into functions and modules, and check that it works.
-
-{{< include _writing-functions.qmd >}}
-
-{{< include _arguments.qmd >}}
-
-{{< include _built-in-functions.qmd >}}
-
-{{< include _importing-modules.qmd >}}
-
-{{< include _your-own-modules.qmd >}}
-
-{{< include _f-strings.qmd >}}
-
-{{< include _list-comprehensions.qmd >}}
-
-{{< include _errors.qmd >}}
-
-{{< include _morse-code.qmd >}}
-
-{{< include _worksheet.qmd >}}

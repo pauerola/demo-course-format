@@ -1,0 +1,81 @@
+# Loading your data
+
+::: {.callout-tip .key-points title="In this section"}
+- Load a dataset with pandas and plot it with seaborn
+- Name the parts of a dataset: features, labels and samples
+
+:::
+
+::: {.callout-note .deeper collapse="true" title="Trainer notes"}
+Recommended time: 30 minutes
+
+This section introduces some examples on how to read files from Python and perform quick visualizations and exploratory data analysis.
+
+Common issues: 
+
+- Not being able to read the file because it is not in the same folder, or right folder.
+- Libraries (pandas, scikit-learn) not imported.
+
+:::
+
+First we shall need some data. For this example we shall be pretending that we have measured these data from an experiment and we want to extract the underlying parameters of the system that generated them.
+
+There is a CSV file which you can read into pandas using `read_csv`:
+
+```python
+import pandas as pd
+
+data = pd.read_csv("https://bristol-training.github.io/data-analysis-python-2/data/linear.csv")
+data.head()
+```
+
+```{python}
+#| echo: false
+
+import pandas as pd
+
+data = pd.read_csv("./data/linear.csv")
+data.head()
+```
+
+::: {.callout-warning title="Troubleshooting"}
+If you experience any issues with this step, please see [Working with data in pandas](/chapters/pandas/index.qmd) for further troubleshooting instructions.
+:::
+
+We can see here that the data has two columns, `x` and `y`. Traditionally, $x$ is used for the things we can easily measure in the world and use as inputs, and $y$ is used for the thing we want to predict. In our case, we want to work out what the value of $y$ should be for any given $x$.
+
+In this case we have one single $x$ column but in a more complicated data set we may have multiple $x_1$, $x_2$ etc. in which case the set together is sometimes given the upper-case letter $X$. Each $x_n$ column is called a *feature*. Features are usually things that you have measured as part of a experiment (e.g. height of a person, temperature of a room, size of a garden etc.).
+
+Our $y$ column is the thing that we are going to create a model to predict the value of. The $y$ column of the input data is often called the *label* or the *target*.
+
+::: slide-break
+:::
+
+Let's check how many rows we have:
+
+```{python}
+data.count()
+```
+
+We have 50 rows here. In the input data, each row is often called a *sample* (though sometimes also called an *instance*, *example* or *observation*). For example, it could be the information about a single person from a census or the measurements at a particular time from a weather station.
+
+::: {.callout-tip title="Tidy data"}
+Tidy data is data where:
+
+- Each variable is a column;  each column is a variable.
+- Each observation is a row;  each row is an observation.
+- Each value is a cell;  each cell is a single value.
+:::
+
+::: slide-break
+:::
+
+Let's have a look at what the data looks like when plotted:
+
+```{python}
+import seaborn as sns
+
+sns.relplot(data=data, x="x", y="y")
+```
+
+We can clearly visually see here that there is a linear relationship between the $x$ and $y$ values but we need to be able to extract the exact parameters programmatically.

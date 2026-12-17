@@ -1,0 +1,120 @@
+# Visualise your data
+
+Pandas comes with some tools for displaying tables of data visually. We won't cover the details of manipulating these plots here but for quickly checking the shape of the data, it's incredibly useful. It's a good idea to plot your data once you've read it in as it will often show issues with the data more clearly than by scanning tables of numbers.
+
+If you have a variable containing a `DataFrame` (like `census`, which we read in @sec-messy-data), you can plot it as a line graph using:
+
+```{python}
+import pandas as pd
+
+census = pd.read_csv(
+    "./data/city_pop.csv",
+    skiprows=5,
+    sep=";",
+    na_values="-1",
+    index_col="year",
+)
+
+census.plot()
+```
+
+From this we can quickly see the missing data showing as gaps in the graph, and also that there are no clearly anomalous entries.
+
+::: slide-break
+:::
+
+If you want to dive deeper into how this graph can be improved visually, see @sec-improving-plots.
+
+::: {.callout-note .exercise title="Exercise"}
+Read the file [`meantemp_monthly_totals.txt`](https://bristol-training.github.io/data-analysis-python-1/data/meantemp_monthly_totals.txt) into Pandas. This data is originally from the [Met Office](https://www.metoffice.gov.uk/hadobs/hadcet/data/download.html) and there's [a description of the format there](https://www.metoffice.gov.uk/hadobs/hadcet/data/data_format.html) under "Format for monthly CET series data". It contains some historical weather data for a location in the UK. Import that file as a Pandas `DataFrame` using `read_csv()`, making sure that you set the index column, skip the appropriate rows, separate the columns correctly and cover all the possible NaN values.
+
+**Hint:** This data is a little tricky to deal with as it uses spaces to separate its columns. You can't just use `sep=" "` as that will assume that a _single_ space is the separator. Instead of using `sep` at all, you need to tell it to use _whitespace_ (e.g. spaces, tabs, etc.) as the _delimiter_ (search the documentation for an appropriate argument).
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+```{python}
+import pandas as pd
+```
+
+Firstly, if we read the data in without passing any extra arguments, we get:
+
+```{python}
+temperature = pd.read_csv(
+    "./data/meantemp_monthly_totals.txt",
+)
+temperature.head()
+```
+
+So we need to do the same as before, setting the `skiprows` argument:
+
+```{python}
+temperature = pd.read_csv(
+    "./data/meantemp_monthly_totals.txt",
+    skiprows=4,  # skip first 4 rows of the header
+)
+temperature.head()
+```
+
+It's not separating the columns correctly so if we look at the data and see spaces, we _might_ think that using `sep=" "` would work, but if we try it:
+
+```{python}
+temperature = pd.read_csv(
+    "./data/meantemp_monthly_totals.txt",
+    skiprows=4,
+    sep=" ",  # try this...
+)
+temperature.head()
+```
+
+That doesn't look right. This is because `sep=" "` means "use a single space" as the separator, but in the data most columns are separated by multiple spaces. To make it use "any number of spaces" as the separator, you can instead set `sep=r'\s+'`:
+
+```{python}
+temperature = pd.read_csv(
+    "./data/meantemp_monthly_totals.txt",
+    skiprows=4,
+    sep=r'\s+',  # whitespace-separated columns
+)
+temperature.head()
+```
+
+That looks much better! Now we set the `index_col`:
+
+```{python}
+temperature = pd.read_csv(
+    "./data/meantemp_monthly_totals.txt",
+    skiprows=4,
+    sep=r'\s+',
+    index_col="Year",  # Set the index
+)
+temperature.head()
+```
+
+And, as we should always do, we plot the data we've just read in:
+
+```{python}
+temperature.plot()
+```
+
+Something is wrong with this. There's a line on the right-hand side which seems wrong. If we look at the last few lines of the data to see what's going on:
+
+```{python}
+temperature.tail()
+```
+
+We can see there are some `-99.9` in the data, representing missing data. We should fix this with `na_values`:
+
+```{python}
+temperature = pd.read_csv(
+    "./data/meantemp_monthly_totals.txt",
+    skiprows=4,
+    sep=r'\s+',
+    index_col="Year",
+    na_values=["-99.9"]
+)
+temperature.tail()
+```
+
+```{python}
+temperature.plot()
+```
+:::

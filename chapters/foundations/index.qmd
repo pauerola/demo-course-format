@@ -1,4 +1,4 @@
-# Python foundations {#sec-foundations}
+# Python foundations
 
 ::: section-question
 How do I tell a computer what to do?
@@ -16,27 +16,3 @@ How do I tell a computer what to do?
 :::
 
 By the end of this chapter you will be able to write and run simple programs in a notebook.
-
-{{< include _what-is-programming.qmd >}}
-
-{{< include _hello-python.qmd >}}
-
-{{< include _variables.qmd >}}
-
-{{< include _data-types.qmd >}}
-
-{{< include _operators.qmd >}}
-
-{{< include _lists.qmd >}}
-
-{{< include _dictionaries.qmd >}}
-
-{{< include _control-structures.qmd >}}
-
-{{< include _if-statements.qmd >}}
-
-{{< include _for-loops.qmd >}}
-
-{{< include _while-loops.qmd >}}
-
-{{< include _worksheet.qmd >}}

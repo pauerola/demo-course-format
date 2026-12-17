@@ -1,0 +1,73 @@
+# Learning paradigms
+
+::: {.callout-tip .key-points title="In this section"}
+- Understand what machine learning is
+- Recognise the three learning paradigms: supervised, unsupervised and reinforcement learning
+:::
+
+::: {.callout-note .deeper collapse="true" title="Trainer notes"}
+Recommended time: 15 minutes
+
+To be read by the student. The following sections apply each paradigm to the same dataset (iris), so learners can see how the *question* determines the paradigm.
+:::
+
+*Machine learning* is the name given to the tools, techniques and algorithms which are used to extract information from data. Rather than writing the rules of a problem by hand, we give the computer examples and let an algorithm *learn* the rules (the *parameters* of a *model*) from them. Machine learning algorithms are usually grouped into three *paradigms*, which differ in the kind of data they learn from and the kind of feedback they receive.
+
+```{mermaid}
+flowchart TD
+    ML[Machine Learning] --> S[Supervised<br/><i>labelled data</i>]
+    ML --> U[Unsupervised<br/><i>unlabelled data</i>]
+    ML --> R[Reinforcement<br/><i>rewards from an environment</i>]
+    S --> REG[Regression<br/>predict a number]
+    S --> CLA[Classification<br/>predict a category]
+    U --> DR[Dimensionality reduction<br/>simplify the data]
+    U --> CLU[Clustering<br/>find groups]
+    R --> POL[Policy<br/>learn which action to take]
+```
+
+**Supervised learning** uses *labelled* data: for every example we know the inputs (*features*, $X$) and the correct answer (*label*, $y$). The model learns to map inputs to outputs so it can predict $y$ for new data. If $y$ is a number it is a **regression** task; if $y$ is a category it is a **classification** task.
+
+**Unsupervised learning** uses *unlabelled* data: only $X$. The algorithm looks for hidden structure, such as simpler representations of the data (**dimensionality reduction**) or groups of similar examples (**clustering**).
+
+**Reinforcement learning** has no fixed dataset. An **agent** learns by trial and error, taking **actions** in an **environment** and receiving **rewards** or penalties. Its goal is to learn a strategy (a *policy*) that maximises the total reward.
+
+| Paradigm | Data | Feedback | Example question about iris | Read more |
+|---|---|---|---|---|
+| Supervised | Labelled pairs $(X, y)$ | The correct answer | Which species is this flower? | @sec-supervised |
+| Unsupervised | Unlabelled $X$ | None | Are there natural groups of flowers? | @sec-unsupervised |
+| Reinforcement | Interaction with an environment | Rewards and penalties | Which measurement should I take next? | @sec-reinforcement |
+
+## The supervised learning process
+
+![](/assets/ml_workflow.svg){width=99%}
+
+There is a standard process that you go through with most supervised learning problems which is worth understanding as it affects how you should go about data collection as well as the types of problems you can use it to solve. For this explanation, let's pretend that we want to create a model which can predict the price of a house based on its age, the number of rooms it has and the size of its garden.
+
+They all start with the initial data collection. You go out into "the wild" and collect some data, $X$, this could be people's heights or lengths of leaves of trees or anything in your field which you consider easy to collect/measure. In our example here we would measure a large number of houses' ages, room counts and garden sizes. We put these data into a table with one row per house and three columns, one for each feature. 
+
+Alongside that you, as an expert, label each data point you collected with some extra data and call that $y$. In our case $y$ is the price of the house. This is something which requires an expert's eye to assess and we are trying to create a predictive model which can replace the job of the expert house-price surveyor.
+
+Once you have collected your data, you need to choose which model best represents the relationship between $X$ and $y$. Perhaps a linear regression is sufficient or maybe you need something more complex. There is no magic solution to knowing which model to use, it comes from experience and experimentation.
+
+Using $X$ and $y$ we train (or "fit") our model to predict the relationship between those two (making sure to split them into *train* and *test* subsets to validate our model). After this point the parameters of our model are fixed and can be detached from the data that were used to train it. It is now a "black box" which can make predictions.
+
+::: slide-break
+:::
+
+Imagine now that a client comes to us and asks us to estimate how much they might be able to sell their house for. They tell us how old the house is, how many rooms it has and the size of its garden. We put these three numbers ($x^\prime$) into our model and it returns for us a prediction, $\hat{y}$.
+
+Of course, $\hat{y}$ is just a prediction, it is not necessarily correct. There is usually a true value that we are hoping that we are near to, $y$. We can measure the quality of our model by seeing how close we are to the true value by subtracting one from the other: $y - \hat{y}$. This is called the *residual*.
+
+## Advanced AI Techniques
+
+### Neural Networks and Deep Learning
+
+Neural networks, inspired by the human brain, consist of interconnected layers of artificial neurons. Deep learning, a subset of neural networks with multiple hidden layers, has shown remarkable success in various domains, including:
+
+- Computer Vision
+- Natural Language Processing
+- Speech Recognition
+
+### Language Models
+
+Large language models, such as GPT (Generative Pre-trained Transformer), have revolutionized natural language processing tasks. These models are trained on vast amounts of text data and can generate human-like text, answer questions, and perform various language-related tasks.

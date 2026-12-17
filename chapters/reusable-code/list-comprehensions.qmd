@@ -1,0 +1,67 @@
+# List comprehensions
+
+This section is a little different to the rest of the chapter. Rather than being a technique for making your code more easily sharable, reliable or user-friendly, it's instead a language feature which can make your life easier.
+
+There's a common pattern that you will see come up a lot in programming in general and in Python in particular and that is "loop-append". You will write it yourself in the Morse code project at the end of this chapter, which turns a message into a list of Morse letters with a loop like this:
+
+```{.python}
+morse = []
+
+for letter in message:
+    letter = letter.lower()
+    morse_letter = letter_to_morse[letter]
+    morse.append(morse_letter)
+
+morse_message = " ".join(morse)
+```
+
+The code first creates an empty list, knowing full-well that it's about to be filled up. The next three lines then loop over some input container (`message`) and use some result of that to iteratively append to the end of `morse`.
+
+`for` loops are useful when you want to *do something* for each item in a list but what we're doing here is taking one container and *transforming* it into something new. The purpose of this code is to *create* the new container, not to *use* the old one.
+
+This is such a common pattern that Python has special built-in syntax for doing this loop-append in one go called *list comprehension*. Taking a simpler example for now of an input of a `range` function and the output being the square of the inputs:
+
+```{python}
+s = []
+for i in range(4):
+    s.append(i*i)
+
+s
+```
+
+::: slide-break
+:::
+
+We end up outputting $0^2$, $1^2$, $2^2$ and $3^2$. The equivalent with a list comprehension would be:
+
+```{python}
+[i*i for i in range(4)]
+```
+
+You can see that the output has exactly the same answer but was done in one line instead of four. You might recognise some familiar features in there but they're not in the usual order. Let's look at it step-by-step:
+
+We start with the outer square brackets. They're doing similar things here to when you create a normal list like `[1, 2, 3]` but in this situation, due to what's inside, they work a little differently but the result is still a normal Python list:
+
+<pre>
+↓                     ↓
+<b style="color:darkred">[</b>i*i for i in range(4)<b style="color:darkred">]</b>
+</pre>
+
+The next part is the input for the comprehension. This syntax is taken from the normal `for` loop syntax and works in the same way. We're saying that we want to loop over `range(4)` and each time round the loop, we will use the variable `i` to refer to the current value:
+
+<pre>
+              ↓
+[i*i <b style="color:darkred">for i in range(4)</b>]
+</pre>
+
+The last part is where it differs. Rather than the body of the loop going on a new line after a colon, the body goes before the `for` keyword. You can only have a single expression here, not multiple lines of code. Also, there's no need for an explicit `append` call. Whatever is written in that place will be added into the list as it is created:
+
+<pre>
+  ↓
+[<b style="color:darkred">i*i</b> for i in range(4)]
+</pre>
+
+::: slide-break
+:::
+
+List comprehensions are powerful because they allow you to do a lot in a single line but that can be an issue if you try to do too much and it becomes very *noisy*. We would suggest that you try to keep your list comprehensions not much more complicated than the example we saw above.

@@ -1,0 +1,83 @@
+# Unsupervised learning {#sec-unsupervised}
+
+::: {.callout-tip .key-points title="In this section"}
+- Reduce the dimensions of a dataset with Principal Component Analysis (PCA)
+- Find groups in the data with k-means clustering
+- Compare the result with the known labels
+:::
+
+::: {.callout-note .deeper collapse="true" title="Trainer notes"}
+Recommended time: 15 minutes
+
+Stress that the species are *not* given to PCA or k-means: we only use them afterwards to check the results. Cluster numbers are arbitrary (cluster 0 is not species 0).
+:::
+
+In unsupervised learning the model only sees the measurements, never the species. Iris is useful here because we *do* know the species, so we can check what the algorithms find.
+
+## Dimensionality reduction (PCA)
+
+::: {.callout-tip title="Question"}
+Can we describe each flower with two numbers instead of four, and still keep most of the information?
+:::
+
+Many of the four measurements are strongly related, so they contain redundant information. *Principal Component Analysis* (PCA) finds new axes (*principal components*) that capture as much of the variation as possible. We standardise the measurements, keep the first two components and plot every flower in this new 2D space.
+
+```{python}
+#| code-fold: true
+#| code-summary: "Show the code"
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
+from sklearn.datasets import load_iris
+from sklearn.decomposition import PCA
+from sklearn.preprocessing import StandardScaler
+
+iris = load_iris(as_frame=True)
+df = iris.frame
+species = iris.target_names[df["target"]]
+
+X_scaled = StandardScaler().fit_transform(df[iris.feature_names])
+pca = PCA(n_components=2)
+X_pca = pd.DataFrame(pca.fit_transform(X_scaled), columns=["PC1", "PC2"])
+ratios = pca.explained_variance_ratio_
+
+ax = sns.scatterplot(data=X_pca, x="PC1", y="PC2", hue=species)
+ax.set(xlabel=f"PC1 ({ratios[0]:.0%} of variance)", ylabel=f"PC2 ({ratios[1]:.0%} of variance)",
+       title=f"Two components keep {ratios.sum():.0%} of the variance")
+ax.legend(title="species (not used by PCA)");
+```
+
+**Evaluation:** the two components keep 96% of the variation in the four measurements. PC1 (73%) roughly measures the overall size of the flower and PC2 (23%) mostly sepal width. The species, which PCA never saw, fall in different regions of the plot.
+
+## Clustering
+
+::: {.callout-tip title="Question"}
+Starting from the two principal components, and without knowing the species, are there natural groups of flowers?
+:::
+
+*k-means* splits the data into $k$ groups (*clusters*) by placing $k$ centres and assigning each flower to its nearest centre. We ask for three clusters and compare them with the real species using the *adjusted Rand index* (ARI): 1 means a perfect match, 0 a random assignment.
+
+```{python}
+#| code-fold: true
+#| code-summary: "Show the code"
+from sklearn.cluster import KMeans
+from sklearn.metrics import adjusted_rand_score
+
+kmeans = KMeans(n_clusters=3, n_init=10, random_state=42)
+clusters = kmeans.fit_predict(X_pca)
+ari = adjusted_rand_score(species, clusters)
+
+fig, axs = plt.subplots(1, 2, figsize=(11, 4.5), sharex=True, sharey=True)
+sns.scatterplot(data=X_pca, x="PC1", y="PC2", hue=clusters, palette="Set2", ax=axs[0])
+centres = pd.DataFrame(kmeans.cluster_centers_, columns=["PC1", "PC2"])
+sns.scatterplot(data=centres, x="PC1", y="PC2", marker="X", s=250, color="red",
+                edgecolor="k", label="centroid", ax=axs[0])
+axs[0].set_title(f"Clusters found by k-means (ARI = {ari:.2f})")
+axs[0].legend(title="cluster")
+sns.scatterplot(data=X_pca, x="PC1", y="PC2", hue=species, ax=axs[1])
+axs[1].set_title("Real species")
+
+pd.crosstab(species, clusters, rownames=["species"], colnames=["cluster"])
+```
+
+**Evaluation:** k-means rediscovers *setosa* perfectly (all 50 flowers in one cluster). The other two clusters broadly match *versicolor* and *virginica*, but 25 flowers where these species overlap end up in the "wrong" cluster, giving an ARI of 0.62.

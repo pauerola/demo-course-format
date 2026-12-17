@@ -12,7 +12,3 @@ The question this chapter answers?
 - First main point.
 - Second main point.
 :::
-
-{{< include _first-section.qmd >}}
-
-{{< include _exercise.qmd >}}

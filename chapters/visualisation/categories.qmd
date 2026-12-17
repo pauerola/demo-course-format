@@ -1,0 +1,83 @@
+# Plotting categorical data
+
+When you have categorical variables in your data, you usually want to compare between the categories. seaborn's [`catplot`](https://seaborn.pydata.org/generated/seaborn.catplot.html) and the [associated tutorial page](https://seaborn.pydata.org/tutorial/categorical.html) are the solution here.
+
+We will use the tips data again, so load it first:
+
+```{python}
+import pandas as pd
+import seaborn as sns
+
+sns.set_theme()
+
+tips = pd.read_csv("./data/tips.csv")
+```
+
+The categorical variables in our data set are `day` and `time`. If we wanted to see how the total bill depended on the day of the week, we could do the following:
+
+```{python}
+sns.catplot(
+    data=tips,
+    x="day",
+    y="total_bill",
+)
+```
+
+::: slide-break
+:::
+
+While the day of week is a categorical variable, it also has an understood common ordering to it where we would expect the days to presented in that order. We can specify the ordering with the `order` parameter:
+
+```{python}
+sns.catplot(
+    data=tips,
+    x="day",
+    y="total_bill",
+    order=["Thur", "Fri", "Sat", "Sun"],
+)
+```
+
+::: slide-break
+:::
+
+This is showing that it seems like Thursday and Friday have a slightly lower average that the other days. The default "strip plot" is good because it doesn't summarise the data too much, but when looking for averages something like a box plot might be better. Pass the argument `kind="box"` to do this:
+
+```{python}
+sns.catplot(
+    data=tips,
+    x="day",
+    y="total_bill",
+    order=["Thur", "Fri", "Sat", "Sun"],
+    kind="box",
+)
+```
+
+::: {.callout-note .exercise title="Exercise"}
+There seems to be a trend towards larger total bills at the weekend. Investigate whether this is due to a larger average spend per person or due to a larger average group size.
+
+See if using `kind="violin"` instead of `"box"` presents your data any better.
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+```{python}
+import pandas as pd
+
+tips = pd.read_csv("./data/tips.csv")
+```
+
+```{python}
+tips["bill_per_person"] = tips["total_bill"] / tips["size"]
+```
+
+```{python}
+import seaborn as sns
+```
+
+```{python}
+sns.catplot(data=tips, x="day", y="bill_per_person", order=["Thur", "Fri", "Sat", "Sun"], kind="box")
+```
+
+```{python}
+sns.catplot(data=tips, x="day", y="size", order=["Thur", "Fri", "Sat", "Sun"], kind="violin")
+```
+:::

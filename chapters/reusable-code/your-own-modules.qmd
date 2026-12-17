@@ -1,0 +1,150 @@
+# Writing your own modules
+
+We have seen how we can take sections of code and make them reusable in different contexts without having to copy and paste the code every time we want to use it in our script. By using functions we give the code block a name and define what it needs in order to do its job.
+
+Functions are a step in the right direction but they still have the problem that to use functions from one script in another you will have to copy and paste them over. The answer to this is to move the functions to a common location which both scripts can access. The Python solution for this is *modules*. Just like we used modules from The Python Standard Library earlier, we can create our own modules too.
+
+Continuing with the example of the `ounces_to_grams` function from earlier, let's see how we can use the function in other code, outside of that one script.
+
+```{python}
+#| filename: convert.py
+#| output: false
+def ounces_to_grams(weight):
+    new_weight = weight * 28.3495
+    return new_weight
+
+weight_in_grams = ounces_to_grams(12)
+
+print(weight_in_grams, "g")
+```
+
+There are two main categories of code in this file:
+
+1. The function, `ounces_to_grams` is the sort of code which is useful in many different situations.
+2. The code below which *uses* the function. This is specific code which has been written to solve *today's* problem of converting a specific value.
+
+::: slide-break
+:::
+
+We will need to create a new file to hold the function. Let's call it `convert.py`. Make
+sure this is in the same directory as your notebook. A `.py` file is a file containing
+Python code. Let's put the function we wrote earlier into that file:
+
+```{python}
+#| filename: convert.py
+#| eval: false
+def ounces_to_grams(weight):
+    new_weight = weight * 28.3495
+    return new_weight
+```
+
+Now, we want to try and run our function. Go back to your notebook and make a new code cell. 
+
+```{python}
+#| eval: false
+weight_in_grams = ounces_to_grams(12)
+
+print(weight_in_grams, "g")
+```
+
+```{python}
+#| echo: false
+%reset -f
+```
+
+You will get an error that it doesn't know what `ounces_to_grams` is:
+```{python}
+#| filename: recipes.py
+#| echo: false
+#| eval: true
+#| error: true
+weight_in_grams = ounces_to_grams(12)
+
+print(weight_in_grams, "g")
+```
+
+::: slide-break
+:::
+
+This is because that function is indeed not defined in this script. We need to tell it to load the file which contains the function we want to use, using the `import` statement:
+
+```{python}
+#| eval: false
+import convert
+
+weight_in_grams = convert.ounces_to_grams(12)
+
+print(weight_in_grams, "g")
+```
+
+```{python}
+#| output: true
+#| echo: false
+def ounces_to_grams(weight):
+    new_weight = weight * 28.3495
+    return new_weight
+
+weight_in_grams = ounces_to_grams(12)
+
+print(weight_in_grams, "g")
+```
+
+Here we have done a few things. First, on the first line we have *imported* our module. This is Python's way of getting access to code which is inside other modules. You'll notice that the way we do this is identical to when we were importing modules from the Standard Library (e.g. `math`) earlier.
+
+::: slide-break
+:::
+
+The name of a module is the same as the name of the file but without the `.py` extension. So, since we saved our *file* above as `convert.py`, the name of the *module* is `convert`. Then, when calling the function, we need to explicitly state that we're using the `ounces_to_grams` function from the `convert` module using `convert.ounces_to_grams`.
+
+::: {.callout-warning title="Importing your own modules in notebooks"}
+When you import a module that you have written (for example, `import morse`) in a notebook, Python loads the module into memory. If you edit and save the module file, the notebook will **not automatically reload the updated code**—it will keep using the old version until you restart the notebook's kernel.
+
+**Solutions:**
+
+- **Restart the kernel:** You can do this by clicking the **Restart Kernel** button in your notebook interface (it looks like a refresh button). This will clear everything from memory and reload your module the next time you import it. This will delete all your variables and imports though, so you will need to **re-run any previous cells** to get your environment back to the state it was in.
+  
+- **Use notebook magics:** the `autoreload` extension reloads your modules automatically every time you run a cell:
+  
+```{python}
+#| eval: false
+%load_ext autoreload
+%autoreload 2
+
+import convert
+
+weight_in_grams = convert.ounces_to_grams(12)
+print(weight_in_grams, "g")
+```
+
+:::
+
+::: slide-break
+:::
+
+::: {.callout-tip title="Defining aliases"}
+You can assign an *alias* to a module, so you don't need to type the full name every time. In the example above, we could do
+
+```{python}
+#| eval: false
+import convert as c
+
+weight_in_grams = c.ounces_to_grams(12)
+
+print(weight_in_grams, "g")
+```
+
+```{python}
+#| echo: false
+#| eval: true
+
+def ounces_to_grams(weight):
+    new_weight = weight * 28.3495
+    return new_weight
+
+weight_in_grams = ounces_to_grams(12)
+print(weight_in_grams, "g")
+```
+
+There are a few conventions that are good to know, for example the module `pandas` is by convention imported as `pd`, and `seaborn` as `sns`. You will see these modules in the next chapters.
+
+:::

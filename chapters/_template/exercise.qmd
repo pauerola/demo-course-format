@@ -1,0 +1,9 @@
+# Exercise {.unnumbered}
+
+::: {.callout-note .exercise title="Exercise"}
+What to do.
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+The answer.
+:::

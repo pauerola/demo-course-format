@@ -1,4 +1,4 @@
-# Machine learning {#sec-machine-learning}
+# Machine learning
 
 ::: section-question
 Can a computer learn the rules from examples?
@@ -16,33 +16,3 @@ Can a computer learn the rules from examples?
 :::
 
 By the end of this chapter you will be able to select, train, tune and evaluate machine learning models with scikit-learn.
-
-{{< include _learning-paradigms.qmd >}}
-
-{{< include _iris-dataset.qmd >}}
-
-{{< include _supervised-learning.qmd >}}
-
-{{< include _unsupervised-learning.qmd >}}
-
-{{< include _reinforcement-learning.qmd >}}
-
-{{< include _loading-data.qmd >}}
-
-{{< include _correlation.qmd >}}
-
-{{< include _regression.qmd >}}
-
-{{< include _testing-your-model.qmd >}}
-
-{{< include _classification.qmd >}}
-
-{{< include _hyperparameters.qmd >}}
-
-{{< include _scaling-and-pca.qmd >}}
-
-{{< include _decision-trees.qmd >}}
-
-{{< include _image-clustering.qmd >}}
-
-{{< include _discussion.qmd >}}

@@ -6,10 +6,15 @@
 - Set up Google Colab or Jupyter before you begin.
 :::
 
-{{< include chapters/preface/_about.qmd >}}
+## About this book
 
-{{< include chapters/preface/_how-to-read.qmd >}}
+Python is known for its simple syntax, which makes it an excellent choice for beginners, and it has become a very popular tool for analysing data. This book introduces Python programming first, then uses it to work with data:
 
-{{< include chapters/preface/_setup.qmd >}}
+- [Python foundations](/chapters/foundations/index.qmd): write and run simple programs in a notebook.
+- [Writing reusable code](/chapters/reusable-code/index.qmd): organise your code into functions and modules, and handle errors.
+- [Working with data in pandas](/chapters/pandas/index.qmd): read, query and filter tables of data.
+- [Data visualisation](/chapters/visualisation/index.qmd): explore your data and communicate your results with plots.
+- [Machine learning](/chapters/machine-learning/index.qmd): train and evaluate models with scikit-learn.
+- [Case studies](/chapters/case-studies/index.qmd): worked examples from research.
 
-{{< include chapters/preface/_notebooks.qmd >}}
+If you already know some Python, set up your workspace and go straight to the chapter you need.

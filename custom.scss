@@ -41,11 +41,11 @@ body.dys { background-color: var(--page); }
 
 /* ---- sidebar ---- */
 #quarto-sidebar { font-size: .9rem; line-height: 1.35; }
-.sidebar-logo-link { display: block; margin-bottom: 1.5rem; }
+.sidebar-logo-link { display: block; margin-bottom: 1.5rem; text-align: center; }
 .sidebar-logo { max-height: 80px; }
 #quarto-sidebar .sidebar-title {
   text-align: center; line-height: 1.2;
-  > a { font: 700 1.35rem/1.2 $font-family-sans-serif; color: $primary; }
+  > a { font: 400 1.35rem/1.2 $font-family-sans-serif; color: $primary; }
 }
 #quarto-sidebar .sidebar-item { margin: 0; }
 #quarto-sidebar a.sidebar-link {
@@ -55,19 +55,23 @@ body.dys { background-color: var(--page); }
   .chapter-number { font: 500 .75rem $font-family-monospace; color: $menu-muted; }
   .menu-text:has(.chapter-number) { padding-left: 1.1em; text-indent: -1.1em; }   /* long titles wrap under the title */
 }
+/* pages of a chapter, and the arrows that open and close them */
+#quarto-sidebar .sidebar-section { padding-left: 14px; }
+#quarto-sidebar .sidebar-item-section .sidebar-item-container { gap: 2px; }
+#quarto-sidebar .sidebar-item-section .sidebar-item-container a.sidebar-link { flex: 1; }
+.chapter-sections { list-style: none; padding: 0; li { padding: .3rem 0; } }
 /* completion dots */
 .dot {
   margin-left: auto; width: 7px; height: 7px; border-radius: 50%; flex: none; align-self: center;
   border: 1.5px solid #c9b8b9;
   &.done { background: #e08a92; border-color: #e08a92; }
 }
-/* headings of the current section */
+/* headings of the current page */
 .sub-toc {
   list-style: none; margin: 2px 0 8px 18px; padding: 0 0 0 12px; border-left: 2px solid $menu-line;
   a {
     display: block; padding: 3px 8px; border-radius: 5px; text-decoration: none; color: $menu-muted; font-size: .85rem;
     &:hover { color: $ink; }
-    &.level3 { margin-left: 12px; }
     &.on { color: $primary; font-weight: 600; background: $hover; }
   }
 }
@@ -99,7 +103,7 @@ h1, h2, h3 { font-weight: 700; letter-spacing: -.015em; }
 h1.title { text-wrap: balance; }
 body:not(.present) main.content > section {
   &.level2 h2:first-child { margin-top: 2.6rem; }
-  &.level3 h3:first-child { margin-top: 1.8rem; }
+  h3 { margin-top: 1.8rem; }
 }
 .section-question { font: 500 1.25rem/1.4 $font-family-sans-serif; color: $primary; margin-bottom: .6rem; }
 .section-meta { color: $muted; font-size: .85rem; margin-bottom: 1.2rem; }
@@ -138,6 +142,8 @@ div.sourceCode { border: 0; }
 div.sourceCode code span { &.im { color: #005f80; } &.st, &.ss, &.vs { color: #17603c; } }
 pre, code { font-variant-ligatures: none; }   /* show >= and != as they are typed */
 
+.lines { display: contents; }   /* groups of lines in long code, for the slides */
+
 /* ---- output of code that has been run ---- */
 .cell-output { border-left: 3px solid #cfc4c4; padding-left: .8em; margin-bottom: 1em; overflow-x: auto; }
 
@@ -147,7 +153,7 @@ nav.page-navigation {
   .nav-page a { border: 1px solid $line; border-radius: 10px; padding: 12px 16px; color: $ink; font-weight: 600; &:hover { border-color: $primary; } }
 }
 
-/* ---- present mode: one slide per ## or ### section, or .slide-break ---- */
+/* ---- present mode: one slide per ## section, or .slide-break ---- */
 .pbar, .slide-only { display: none; }
 body.present {
   padding-top: 0 !important;   /* Quarto leaves room for its small-screen header, which is hidden here */
@@ -165,9 +171,10 @@ body.present {
   .slide p, .slide li { font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.55; overflow-wrap: anywhere;
     max-width: calc(75ch / min(var(--scale, 1), 1)); }   /* smaller text gets longer lines, to use the space */
   .slide pre.sourceCode, .slide pre.sourceCode code { white-space: pre-wrap; }   /* wrap long lines of code */
-  .slide h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); }
-  main .slide :is(h2, h3) { margin-top: 0; }
-  .slide h3 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); }
+  .off { display: none !important; }
+  .slide h2, .slide.continued h1.title { font-size: clamp(2rem, 4.4vw, 3.2rem); }
+  main .slide h2 { margin-top: 0; }
+  .slide h3 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
   h1.title { font-size: clamp(2.6rem, 6vw, 4.4rem); }
   .pbar {
     display: flex; position: fixed; inset: auto 0 0; height: 56px; align-items: center; gap: 14px; z-index: 1030;

@@ -1,0 +1,67 @@
+# The iris dataset
+
+::: {.callout-tip .key-points title="In this section"}
+- Load the iris dataset with scikit-learn
+- Identify the instances, features and labels of a dataset
+- Split a dataset into training and test sets
+:::
+
+::: {.callout-note .deeper collapse="true" title="Trainer notes"}
+Recommended time: 5 minutes
+:::
+
+The *iris dataset*, published by Ronald A. Fisher in 1936, contains measurements of **150 iris flowers**, 50 from each of three species: *setosa*, *versicolor* and *virginica*. For each flower, four **features** were measured in centimetres: sepal length, sepal width, petal length and petal width. It is included in scikit-learn, so no download is needed.
+
+![](/assets/iris.png){width=70%}
+
+```{python}
+#| code-fold: true
+#| code-summary: "Show the code"
+from sklearn.datasets import load_iris
+
+iris = load_iris(as_frame=True)
+df = iris.frame
+df["species"] = iris.target_names[df["target"]]
+df.drop(columns="target").sample(5, random_state=1)
+```
+
+::: slide-break
+:::
+
+Each **row** is an *instance* (one flower). The four measurements are the **features** ($X$), and the species is the **label** ($y$) that we may want to predict.
+
+```{python}
+#| code-fold: true
+#| code-summary: "Show the code"
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+fig, axs = plt.subplots(1, 2, figsize=(10, 4))
+sns.scatterplot(data=df, x="sepal length (cm)", y="sepal width (cm)", hue="species",
+                ax=axs[0], legend=False).set(title="Sepals")
+sns.scatterplot(data=df, x="petal length (cm)", y="petal width (cm)", hue="species",
+                ax=axs[1]).set(title="Petals");
+```
+
+*Setosa* is clearly separated from the other two species by its petals, while *versicolor* and *virginica* overlap slightly.
+
+## Training and test sets
+
+To check how well a model works on data it has never seen, we keep part of the data aside. The model learns from the **training set** (80% of the flowers) and is evaluated on the **test set** (20%).
+
+```{python}
+#| code-fold: true
+#| code-summary: "Show the code"
+from sklearn.model_selection import train_test_split
+
+X = df[iris.feature_names]
+y = df["species"]
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+print(f"Training set: {len(X_train)} flowers, test set: {len(X_test)} flowers")
+```
+
+::: {.callout-warning title="Data leakage"}
+If information from the test set reaches the model during training, its performance will look better than it really is. Split first, and do not use the test set until the final evaluation.
+:::

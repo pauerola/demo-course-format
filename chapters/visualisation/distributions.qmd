@@ -1,0 +1,120 @@
+# Plotting distributions
+
+Rather than looking at how one variable relates to another, sometimes you want to see how the data points in one particular dimension are arrayed. As with the x and y axes for `relplot`, this only makes sense for variables that are numerical.
+
+We will use the tips data again, so load it first:
+
+```{python}
+import pandas as pd
+import seaborn as sns
+
+sns.set_theme()
+
+tips = pd.read_csv("./data/tips.csv")
+```
+
+For example, we might want to get an overview of what kind of values we have for the total bill. We could summarise this down to a few single variables like `tips["total_bill"].mean()` and `tips["total_bill"].std()` but this loses a lot of information.
+
+seaborn provides a function for investigating the distribution of a variable called [`displot`](https://seaborn.pydata.org/generated/seaborn.displot.html) which works in a similar way to `relplot`. You pass the data frame you want to visualise and then start specifying the dimensions that you want to show.
+
+Note: `displot` was added in version 0.11 of seaborn. If you are on an earlier version then you will not have it available. In this case you should upgrade your version of seaborn to at least 0.11. If you cannot upgrade then you can make histograms using the [`distplot`](https://seaborn.pydata.org/archive/0.10/generated/seaborn.distplot.html) function (note the extra `t`), though it lacks some features.
+
+For example, to show a histogram of the total bill, you do the following:
+
+::: slide-break
+:::
+
+```{python}
+sns.displot(
+    data=tips,
+    x="total_bill",
+)
+```
+
+As with `relplot` we can ask seaborn to show additional dimensions of our data with the following arguments (which have the same meaning as in `relplot`): `x`, `y`, `hue`, `row` and `col`.
+
+::: slide-break
+:::
+
+So, to compare the distribution of total bills between lunch time and dinner time, arraying them by column, you can do:
+
+```{python}
+sns.displot(
+    data=tips,
+    x="total_bill",
+    col="time",  # Added this line
+)
+```
+
+::: slide-break
+:::
+
+Since `displot` shows the *count* of the values in each bin by default, the first thing that you would conclude is that there are more dinner data than lunch. If this is the story you are exploring then it's all good. However, we want to show how the *distribution* varies from lunch to dinner. To have it ignore the absolute values of the counts and to instead normalise the counts within each category, you can set `common_norm=False` which allows each subset to normalise individually:
+
+```{python}
+sns.displot(
+    data=tips,
+    x="total_bill",
+    col="time",
+    stat="density",  # Added this line
+    common_norm=False,  # Added this line
+)
+```
+
+We can now see that the lunch bills have a higher single peak which suggests that it has a tighter distribution. However, plotting them side-by-side makes it difficult to compare the point at which the peak happens in each data set. Do they align or are they shifted?
+
+::: slide-break
+:::
+
+To solve this, we can plot the two overlaid by using the `hue` semantic instead of the `col`:
+
+```{python}
+sns.displot(
+    data=tips,
+    x="total_bill",
+    hue="time",  # Changed this line
+    stat="density",
+    common_norm=False,
+)
+```
+
+We can now see that the lunch orders peak at a similar value to dinner but are shifted slightly to the left. They also have a tighter distribution.
+
+::: slide-break
+:::
+
+To simplify the view down further, you can smooth the bins by applying a "kernel density estimation" which allows you to turn it into a line graph:
+
+```{python}
+sns.displot(
+    data=tips,
+    x="total_bill",
+    hue="time",
+    kind="kde",  # Changed this line
+    common_norm=False,
+)
+```
+
+Now we can directly see that the lunch peak is tighter and peaks slightly lower.
+
+::: {.callout-note .exercise title="Exercise 2"}
+Investigate how the time of day affects how much each person spends *on average*.
+:::
+
+::: {.callout-caution collapse="true" title="Show answer"}
+```{python}
+import pandas as pd
+
+tips = pd.read_csv("./data/tips.csv")
+```
+
+```{python}
+tips["bill_per_person"] = tips["total_bill"] / tips["size"]
+```
+
+```{python}
+import seaborn as sns
+
+sns.displot(data=tips, x="bill_per_person", hue="time", kind="kde", common_norm=False)
+```
+:::

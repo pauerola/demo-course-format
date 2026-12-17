@@ -1,4 +1,4 @@
-# Working with data in pandas {#sec-pandas}
+# Working with data in pandas
 
 ::: section-question
 How do I get answers out of a table of data?
@@ -12,15 +12,3 @@ How do I get answers out of a table of data?
 :::
 
 By the end of this chapter you will be able to read a data file, deal with format issues, and ask questions of your data.
-
-{{< include _what-is-pandas.qmd >}}
-
-{{< include _reading-data.qmd >}}
-
-{{< include _messy-data.qmd >}}
-
-{{< include _plotting-your-data.qmd >}}
-
-{{< include _querying-data.qmd >}}
-
-{{< include _filtering-data.qmd >}}
