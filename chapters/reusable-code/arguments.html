@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>14&nbsp; Arguments – Data Science and Software Engineering in Python</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<link href="../../chapters/reusable-code/built-in-functions.html" rel="next">
+<link href="../../chapters/reusable-code/writing-functions.html" rel="prev">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+
+
+</head>
+
+<body class="nav-sidebar docked fullcontent">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Arguments</span></h1>
+        </a>     
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../../index.html" class="sidebar-logo-link">
+      <img src="../../assets/logo.png" alt="" class="sidebar-logo py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Data Science and Software Engineering in Python</a> 
+    </div>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/preface/how-to-read.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to read this book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/preface/setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Set up your workspace</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/preface/notebooks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting familiar with notebooks</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/foundations/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Python foundations</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/what-is-programming.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">What is programming?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/hello-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Hello, Python!</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Variables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/data-types.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Data types</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/lists.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Lists</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/dictionaries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Dictionaries</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/control-structures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Control structures</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/if-statements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">If statements</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/for-loops.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">For loops</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/while-loops.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">While loops</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/worksheet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Practice: worksheet</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/reusable-code/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Writing reusable code</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/writing-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Writing functions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/arguments.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Arguments</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/built-in-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Built-in functions and methods</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/importing-modules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Importing functions from modules</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/your-own-modules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Writing your own modules</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/f-strings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">f-strings</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/list-comprehensions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">List comprehensions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/errors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Errors and exceptions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/morse-code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Practice: Morse code</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/worksheet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Practice: worksheet</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/pandas/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Working with data in pandas</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pandas/what-is-pandas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">What is pandas?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pandas/reading-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Reading data from a file</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pandas/messy-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Dealing with messy data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pandas/plotting-your-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Visualise your data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pandas/querying-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Querying your data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pandas/filtering-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Filtering data</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/visualisation/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data visualisation</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/visualisation/plotting-with-seaborn.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Plotting with seaborn</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/visualisation/relationships.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Plotting relationships</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/visualisation/distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Plotting distributions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/visualisation/categories.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Plotting categorical data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/visualisation/improving-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Improving the look of a plot</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/visualisation/titanic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Practice: the Titanic</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/machine-learning/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Machine learning</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/learning-paradigms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Learning paradigms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/iris-dataset.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">The iris dataset</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/supervised-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Supervised learning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/unsupervised-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Unsupervised learning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/reinforcement-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Reinforcement learning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/loading-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Loading your data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/correlation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Exploring data with correlation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Fitting data: regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/testing-your-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Testing your model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/classification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Fitting data: classification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/hyperparameters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Choosing hyperparameters</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/scaling-and-pca.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Practice: feature scaling and PCA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/decision-trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Practice: decision trees and random forests</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/image-clustering.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Practice: clustering images</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/discussion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Questions for discussion</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/credits/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Credits</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/case-studies/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Case studies</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/case-studies/breast-cancer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Logistic regression: breast cancer</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/case-studies/house-prices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Logistic regression: house prices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/case-studies/medical-images.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Clustering medical images</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/case-studies/feature-importance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Feature importance</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/case-studies/morphological-traits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">PCA of morphological traits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/case-studies/alzheimers-disease.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Predicting Alzheimer’s disease</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Arguments</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Note that you must pass in the right number of arguments to a function. <code>ounces_to_grams</code> expects one argument, so if you pass more or less you will get an error. Try this now:</p>
+<div id="02a67ff7" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ounces_to_grams(weight):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    new_weight <span class="op">=</span> weight <span class="op">*</span> <span class="fl">28.3495</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> new_weight</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>weight_in_grams <span class="op">=</span> ounces_to_grams()  <span class="co"># We've removed the arguments to this function</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(weight_in_grams, <span class="st">"g"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-error">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
+<span class="ansi-red-fg">TypeError</span>                                 Traceback (most recent call last)
+<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[1]</span><span class="ansi-green-fg">, line 5</span>
+<span class="ansi-green-fg">      2</span>     new_weight = weight * <span class="ansi-green-fg">28.3495</span>
+<span class="ansi-green-fg">      3</span>     <span style="font-weight:bold;color:rgb(0,135,0)">return</span> new_weight
+<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">5</span> weight_in_grams = ounces_to_grams()  <span style="font-style:italic;color:rgb(95,135,135)"># We've removed the arguments to this function</span>
+<span class="ansi-green-fg">      7</span> <span style="color:rgb(0,135,0)">print</span>(weight_in_grams, <span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">g</span><span class="ansi-yellow-fg">"</span>)
+
+<span class="ansi-red-fg">TypeError</span>: ounces_to_grams() missing 1 required positional argument: 'weight'</pre>
+</div>
+</div>
+</div>
+<p>As you can see, Python tells you that you’ve given the function a wrong number of arguments. It expects 1 (<code>weight</code>). Likewise, if you give too many arguments you get a similar error:</p>
+<div id="4f41143d" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ounces_to_grams(weight):</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    new_weight <span class="op">=</span> weight <span class="op">*</span> <span class="fl">28.3495</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> new_weight</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>weight_in_grams <span class="op">=</span> ounces_to_grams(<span class="dv">12</span>, <span class="dv">10</span>)  <span class="co"># We've passed too many arguments now</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(weight_in_grams, <span class="st">"g"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-error">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
+<span class="ansi-red-fg">TypeError</span>                                 Traceback (most recent call last)
+<span class="ansi-cyan-fg">Cell</span><span class="ansi-cyan-fg"> </span><span class="ansi-green-fg">In[2]</span><span class="ansi-green-fg">, line 5</span>
+<span class="ansi-green-fg">      2</span>     new_weight = weight * <span class="ansi-green-fg">28.3495</span>
+<span class="ansi-green-fg">      3</span>     <span style="font-weight:bold;color:rgb(0,135,0)">return</span> new_weight
+<span class="ansi-green-fg">----&gt; </span><span class="ansi-green-fg">5</span> weight_in_grams = ounces_to_grams(<span class="ansi-green-fg">12</span>, <span class="ansi-green-fg">10</span>)  <span style="font-style:italic;color:rgb(95,135,135)"># We've passed too many arguments now</span>
+<span class="ansi-green-fg">      7</span> <span style="color:rgb(0,135,0)">print</span>(weight_in_grams, <span class="ansi-yellow-fg">"</span><span class="ansi-yellow-fg">g</span><span class="ansi-yellow-fg">"</span>)
+
+<span class="ansi-red-fg">TypeError</span>: ounces_to_grams() takes 1 positional argument but 2 were given</pre>
+</div>
+</div>
+</div>
+<div class="slide-break">
+
+</div>
+<p>It is possible to define functions that take no arguments:</p>
+<div id="a7a6ca58" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pi():</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="fl">3.14159</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>answer <span class="op">=</span> pi()</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(answer)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>3.14159</code></pre>
+</div>
+</div>
+<p>single arguments:</p>
+<div id="a6130918" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> double(x):</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x <span class="op">*</span> <span class="dv">2</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>answer <span class="op">=</span> double(<span class="dv">4</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(answer)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>8</code></pre>
+</div>
+</div>
+<p>or lots of arguments:</p>
+<div id="394fb514" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> lots_of_args(a, b, c, d, e):</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="st">"a"</span>: a, <span class="st">"b"</span>: b, <span class="st">"c"</span>: c, <span class="st">"d"</span>: d, <span class="st">"e"</span>: e}</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>answer <span class="op">=</span> lots_of_args(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(answer)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>{'a': 1, 'b': 2, 'c': 3, 'd': 4, 'e': 5}</code></pre>
+</div>
+</div>
+
+
+
+</main> <!-- /main -->
+<script>
+/* Adds to every page: top bar, present mode, the current section's headings in
+   the sidebar, completion dots and the "Comfortable reading" switch.
+   Nothing here is specific to one course. */
+(function () {
+  var body = document.body;
+  var main = document.getElementById("quarto-document-content");
+  var sidebar = document.getElementById("quarto-sidebar");
+  if (!main || !sidebar) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var text = function (el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var active = sidebar.querySelector(".sidebar-link.active");
+
+  /* --- numbers. Quarto counts pages from 1 to the end of the book. Number them by
+         chapter instead: 3 for a chapter, 3.2 for its pages, 3.2.1 for their headings. --- */
+  var pages = [].slice.call(sidebar.querySelectorAll('a.sidebar-link[href$=".html"]'));
+  var numbers = {};   /* page address: number */
+  var address = function (a) { return a.pathname.replace(/index\.html$/, ""); };
+  var isPage = function (a) { return a && a.matches('[href$=".html"]'); };
+  var children = function (li) { return [].slice.call(li.querySelectorAll(":scope > ul > li")); };
+  function numberChapter(li, n) {
+    numbers[address(li.querySelector("a"))] = n;
+    li.querySelector(".menu-text").insertAdjacentHTML("afterbegin", '<span class="chapter-number"></span>&nbsp; ');
+    var k = 0;
+    children(li).forEach(function (page) {
+      if (page.querySelector(".chapter-number")) numbers[address(page.querySelector("a"))] = n + "." + (++k);
+    });
+  }
+  var chapterCount = 0;
+  sidebar.querySelectorAll(".sidebar-menu-container > ul > .sidebar-item-section").forEach(function (li) {
+    if (isPage(li.querySelector("a"))) numberChapter(li, String(++chapterCount));
+    else children(li).forEach(function (appendix, i) { numberChapter(appendix, String.fromCharCode(65 + i)); });
+  });
+  function setNumber(el, n) { if (el && n) el.textContent = n; }
+  pages.forEach(function (a) { setNumber(a.querySelector(".chapter-number"), numbers[address(a)]); });
+  var here = active && numbers[address(active)];
+  if (here) {
+    document.querySelectorAll("h1.title, h1.quarto-secondary-nav-title").forEach(function (h) {
+      var title = h.querySelector(".quarto-section-identifier") || h;
+      title.innerHTML = title.innerHTML.replace(/^\s*Appendix [A-Z]\s+—\s+/, "");
+      if (!h.querySelector(".chapter-number")) h.insertAdjacentHTML("afterbegin", '<span class="chapter-number"></span>&nbsp; ');
+      h.querySelector(".chapter-number").textContent = here;
+    });
+    main.querySelectorAll(".header-section-number").forEach(function (n) { n.textContent = n.textContent.replace(/^[^.]+/, here); });
+    document.title = here + " " + document.title.replace(/^(Appendix [A-Z]\s+—\s+|\d+\s+)/, "");
+  }
+  main.querySelectorAll("a.quarto-xref").forEach(function (a) {
+    var n = numbers[address(a)];
+    if (n) a.textContent = a.textContent.replace(/^(Chapter|Appendix|Section)?\s*(\d+|[A-Z])(?=[\s.]|$)/, function (m, word) { return (word ? "Section " : "") + n; });
+  });
+
+  /* a chapter's own page ends with the list of its sections */
+  var chapterItem = active && active.closest("li");
+  if (chapterItem && chapterItem.matches(".sidebar-item-section")) {
+    var list = document.createElement("ul");
+    list.className = "chapter-sections";
+    children(chapterItem).forEach(function (page) {
+      var link = document.createElement("a");
+      link.href = page.querySelector("a").href;
+      link.innerHTML = page.querySelector(".menu-text").innerHTML;
+      list.appendChild(document.createElement("li")).appendChild(link);
+    });
+    main.appendChild(list);
+  }
+
+  /* unwrap the level 1 section that only the book's home page has, and the sections of minor
+     headings (###), so that slide breaks work under them */
+  main.querySelectorAll(":scope > section.level1, section.level3, section.level4").forEach(function (s) {
+    s.firstElementChild.id = s.id;
+    s.replaceWith.apply(s, [].slice.call(s.childNodes));
+  });
+
+  /* --- slides: the opener, then one per ## section, split at each .slide-break.
+         Sections marked .no-slide are left out. --- */
+  var sections = [].slice.call(main.querySelectorAll(":scope > section.level2"));
+  var opener = document.createElement("div");
+  while (main.firstChild && main.firstChild !== sections[0]) opener.appendChild(main.firstChild);
+  main.insertBefore(opener, main.firstChild);
+  var parts = [], slides = [], idx = 0;
+  function addSlide(el) { el.classList.add("slide"); parts.push(el); }
+
+  /* --- slides longer than MAX_LINES are split between paragraphs, list items, code and output.
+         Long boxes and long code are split too. Tables and pictures stay whole. --- */
+  var MAX_LINES = 20, CHARS = 85, PICTURE = 10;   /* characters in a line, and lines that a picture counts as */
+  function lines(el) {
+    if (el.matches("script, style, button, .code-with-filename-file, .no-slide, .deeper, .callout-caution")) return 0;
+    if (el.matches("pre")) return el.textContent.trim().split("\n").length;
+    if (el.matches("details")) return 1;
+    if (el.matches("table")) return el.rows.length;
+    if (el.matches("img, svg")) return PICTURE;
+    var blocks = [].filter.call(el.children, function (c) {
+      return c.matches("p, div, ul, ol, li, dl, dt, dd, pre, table, figure, blockquote, details, h3, h4, img, svg");
+    });
+    if (blocks.length) return blocks.reduce(function (sum, c) { return sum + lines(c); }, 0);
+    return Math.ceil(el.textContent.trim().length / CHARS);
+  }
+  /* put the lines of a long piece of code in groups, ending at a blank line if there is one */
+  function groupLines(code) {
+    var nodes = [];
+    [].slice.call(code.childNodes).forEach(function (node) {   /* plain text: one node for each line */
+      if (node.nodeType !== 3) { nodes.push(node); return; }
+      (node.data.match(/[^\n]*\n|[^\n]+$/g) || []).forEach(function (line) { nodes.push(document.createTextNode(line)); });
+      node.remove();
+    });
+    var rows = [[]];
+    nodes.forEach(function (node) {
+      rows[rows.length - 1].push(node);
+      if (/\n$/.test(node.textContent)) rows.push([]);
+    });
+    if (!rows[rows.length - 1].length) rows.pop();
+    while (rows.length) {
+      var size = Math.min(MAX_LINES, rows.length);
+      if (size < rows.length) {
+        for (var k = size; k > 3; k--) if (!rows[k - 1].map(function (n) { return n.textContent; }).join("").trim()) { size = k; break; }
+      }
+      var group = code.appendChild(document.createElement("span"));
+      group.className = "lines";
+      rows.splice(0, size).forEach(function (row) { row.forEach(function (n) { group.appendChild(n); }); });
+    }
+  }
+  function split(slide) {   /* returns, for each slide, the elements to hide */
+    var units = [], wrappers = [];
+    (function collect(parent) {
+      [].forEach.call(parent.children, function (c) {
+        if (c.matches("header, h2, button, .callout-header, .code-with-filename-file")) return;   /* shown on every slide */
+        var long = lines(c) > MAX_LINES;
+        if (long && c.matches("pre")) {
+          var code = c.querySelector("code") || c;
+          groupLines(code);
+          wrappers.push(c);
+          [].forEach.call(code.children, function (g) { units.push({ el: g, lines: g.textContent.trim().split("\n").length }); });
+        } else if (long && (c.matches(".cell, ul, ol, li:has(> p), .callout, .callout-body-container, .code-with-filename, div.sourceCode") ||
+            (c.matches(".cell-output, .cell-output-display") && !c.querySelector("table, img, svg")))) {
+          if (c.matches("ol")) [].forEach.call(c.children, function (li, i) { li.value = c.start + i; });
+          wrappers.push(c);
+          collect(c);
+        } else units.push({ el: c, lines: lines(c) });
+      });
+    })(slide);
+    var groups = [[]], count = function (g) { return g.reduce(function (sum, u) { return sum + u.lines; }, 0); };
+    units.forEach(function (u) {
+      var group = groups[groups.length - 1];
+      if (count(group) > 3 && u.lines && count(group) + u.lines > MAX_LINES) {   /* three lines or fewer never stay alone */
+        /* a minor heading, or a line that introduces what comes next, moves with it */
+        var last = group[group.length - 1], carry = [];
+        if (group.length > 1 && (last.el.matches("h3, h4") || (/:$/.test(text(last.el)) && last.lines + u.lines <= MAX_LINES))) carry.push(group.pop());
+        groups.push(group = carry);
+      }
+      group.push(u);
+    });
+    /* don't leave a line or two alone at the end */
+    var end = groups[groups.length - 1], before = groups[groups.length - 2];
+    if (before && before.length > 1 && count(end) < 3 && count(end) + before[before.length - 1].lines <= MAX_LINES) end.unshift(before.pop());
+    return groups.map(function (group) {
+      var shown = group.map(function (u) { return u.el; });
+      return units.map(function (u) { return u.el; }).filter(function (el) { return shown.indexOf(el) < 0; })
+        .concat(wrappers.filter(function (w) { return !shown.some(function (el) { return w.contains(el); }); }));
+    });
+  }
+  [opener].concat(sections).forEach(function (s) {
+    if (s.classList.contains("no-slide")) return;
+    if (!s.querySelector(":scope > .slide-break")) { addSlide(s); return; }
+    var heading = s.querySelector(":scope > h2, :scope > header h1.title"), part = null;
+    [].slice.call(s.childNodes).forEach(function (node) {
+      var isBreak = node.nodeType === 1 && node.classList.contains("slide-break");
+      if (isBreak || !part) {
+        part = document.createElement("div");
+        s.insertBefore(part, node);
+        addSlide(part);
+        if (isBreak && heading) {   /* repeat the heading, on the slide only */
+          var copy = part.appendChild(document.createElement("h2"));
+          copy.className = "slide-only";
+          copy.innerHTML = heading.innerHTML;
+        }
+      }
+      if (isBreak) node.remove(); else part.appendChild(node);
+    });
+  });
+
+  parts.forEach(function (el) {
+    split(el).forEach(function (hide, i) { slides.push({ el: el, hide: hide, continued: i > 0 }); });
+  });
+
+  /* --- top bar and present-mode bar --- */
+  opener.insertAdjacentHTML("beforebegin",
+    '<div class="topbar"><button class="ib" id="sb-toggle" aria-label="Show or hide the menu" type="button">' +
+    '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="14" height="12" rx="2"/><path d="M7 3v12"/></svg></button>' +
+    '<div class="crumb"><span></span> · <b></b></div>' +
+    '<div class="seg" role="group" aria-label="Reading mode"><button id="m-read" aria-pressed="true" type="button">Read</button><button id="m-pres" aria-pressed="false" type="button">Present</button></div></div>');
+  var parent = active && active.closest("ul.sidebar-section");   /* the chapter, or the book if there isn't one */
+  parent = parent && parent.parentNode.querySelector("a");
+  main.querySelector(".crumb span").textContent = text(isPage(parent) ? parent : sidebar.querySelector(".sidebar-title a"));
+  main.querySelector(".crumb b").textContent = text(active);
+  body.insertAdjacentHTML("beforeend",
+    '<div class="pbar"><button class="ib" id="p-prev" aria-label="Previous slide" type="button">←</button><div class="trk"><i id="p-fill"></i></div><span id="p-count"></span><button class="ib" id="p-next" aria-label="Next slide" type="button">→</button><button class="ib" id="p-full" aria-label="Full screen" title="Full screen" type="button">⛶</button></div>');
+
+  /* --- headings of the current page, in the sidebar --- */
+  var links = [];
+  if (active && sections.length) {
+    var ul = document.createElement("ul");
+    ul.className = "sub-toc";
+    sections.forEach(function (s) {
+      var a = document.createElement("a");
+      a.href = "#" + s.id;
+      a.textContent = text(s.querySelector("h2"));
+      ul.appendChild(document.createElement("li")).appendChild(a);
+      links.push(a);
+    });
+    active.closest(".sidebar-item-container").after(ul);
+  }
+  function mark(i) { links.forEach(function (a, k) { a.classList.toggle("on", k === i); }); }
+  if (active) active.scrollIntoView({ block: "nearest" });
+
+  /* --- present mode --- */
+  /* text has the same size on every slide, in proportion to the window (--window).
+     If a slide is too full, its pictures shrink first, down to a third of the window (--picture),
+     then its text (--fit). Headings never change. */
+  function fit() {
+    if (!body.classList.contains("present")) return;
+    var page = document.documentElement, slide = slides[idx].el, code = [].slice.call(slide.querySelectorAll("pre:not(.sk-top-container pre), div.sourceCode"));
+    function set(name, value) { slide.style.setProperty(name, value); }
+    function fits() {
+      return page.scrollHeight <= window.innerHeight && page.scrollWidth <= window.innerWidth &&
+        code.every(function (c) { return c.scrollWidth <= c.clientWidth + 1; });
+    }
+    function largest(name, low, high) {   /* the largest value that fits; low if none does */
+      set(name, high);
+      if (fits()) return;
+      for (var i = 0; i < 8; i++) {
+        var mid = (low + high) / 2;
+        set(name, mid);
+        if (fits()) low = mid; else high = mid;
+      }
+      set(name, low);
+    }
+    set("--window", Math.min(Math.max(window.innerWidth / 1280, 0.7), window.innerHeight / 720));
+    set("--fit", 1);
+    largest("--picture", 0.33, 0.75);
+    largest("--fit", 0.1, 1);
+  }
+  /* anything that can change a slide's size: the window, fonts, images, opening "Show the code" */
+  window.addEventListener("resize", fit);
+  main.addEventListener("toggle", fit, true);
+  main.addEventListener("load", fit, true);
+  if (document.fonts) document.fonts.addEventListener("loadingdone", fit);
+
+  function show(n) {
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    main.querySelectorAll(".cur, .off, .continued").forEach(function (el) { el.classList.remove("cur", "off", "continued"); });
+    var slide = slides[idx];
+    slide.el.classList.add("cur");
+    slide.el.classList.toggle("continued", slide.continued);
+    slide.hide.forEach(function (el) { el.classList.add("off"); });
+    $("p-fill").style.width = ((idx + 1) / slides.length * 100) + "%";
+    $("p-count").textContent = (idx + 1) + " / " + slides.length;
+    fit();
+    window.scrollTo(0, 0);
+  }
+  function present(on) {
+    body.classList.toggle("present", on);
+    $("m-read").setAttribute("aria-pressed", String(!on));
+    $("m-pres").setAttribute("aria-pressed", String(on));
+    if (on) show(idx);
+    if (!on && document.fullscreenElement) document.exitFullscreen();
+  }
+  $("m-read").onclick = function () { present(false); };
+  $("m-pres").onclick = function () { present(true); };
+  $("sb-toggle").onclick = function () { body.classList.toggle("sb-closed"); };
+  /* next or previous slide. At either end of the page, carry on with the slides of the page next to it */
+  function go(step) {
+    if (slides[idx + step]) { show(idx + step); return; }
+    var link = document.querySelector(step > 0 ? ".nav-page-next a" : ".nav-page-previous a");
+    if (!link) return;
+    try { sessionStorage.setItem("slides", step > 0 ? "first" : "last"); } catch (e) {}
+    window.location.href = link.href;
+  }
+  try {
+    var from = sessionStorage.getItem("slides");
+    sessionStorage.removeItem("slides");
+    if (from) { idx = from === "last" ? slides.length - 1 : 0; present(true); }
+  } catch (e) {}
+  $("p-prev").onclick = function () { go(-1); };
+  $("p-next").onclick = function () { go(1); };
+  if (document.fullscreenEnabled) {
+    $("p-full").onclick = function () {
+      if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+    };
+  } else $("p-full").remove();
+  document.addEventListener("keydown", function (e) {
+    if (!body.classList.contains("present")) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(1); }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(-1); }
+    if (e.key === "Escape") present(false);
+  });
+
+  /* --- highlight the heading being read --- */
+  var reading = new IntersectionObserver(function (entries) {
+    if (body.classList.contains("present")) return;
+    entries.forEach(function (en) { if (en.isIntersecting) mark(sections.indexOf(en.target)); });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  sections.forEach(function (s) { reading.observe(s); });
+
+  /* --- completion dots: a page is done once its end has been on screen, and a chapter once all
+         its pages are. Saved in this browser only, by page address. --- */
+  var done = JSON.parse(store.get("done") || "{}");
+  function isDone(a) {
+    var li = a.closest("li");
+    return li.matches(".sidebar-item-section") ? children(li).every(function (p) { return isDone(p.querySelector("a")); }) : !!done[a.pathname];
+  }
+  function paint(a) {
+    var dot = a.querySelector(".dot") || a.appendChild(document.createElement("i"));
+    dot.className = "dot" + (isDone(a) ? " done" : "");
+    dot.title = isDone(a) ? "Completed" : "Not completed yet";
+  }
+  pages.slice(1).forEach(paint);   /* all but the home page */
+  document.addEventListener("DOMContentLoaded", function () {   /* the previous/next links come after this script */
+    document.querySelectorAll(".nav-page a").forEach(function (a) {
+      var n = numbers[address(a)], label = a.querySelector(".nav-page-text");
+      if (!n) return;
+      if (!label.querySelector(".chapter-number")) label.insertAdjacentHTML("afterbegin", '<span class="chapter-number"></span>&nbsp; ');
+      setNumber(label.querySelector(".chapter-number"), n);
+    });
+    var end = document.querySelector("nav.page-navigation");
+    if (end && active) {
+      new IntersectionObserver(function (entries, o) {
+        if (!entries.some(function (en) { return en.isIntersecting; })) return;
+        done[active.pathname] = 1;
+        store.set("done", JSON.stringify(done));
+        pages.slice(1).forEach(paint);
+        o.disconnect();
+      }).observe(end);
+    }
+  });
+
+  /* --- "Comfortable reading" switch --- */
+  sidebar.querySelector(".sidebar-menu-container").insertAdjacentHTML("beforeend",
+    '<div class="form-check form-switch dys-switch" title="Softer, light stone page, which some readers find easier on the eyes">' +
+    '<input class="form-check-input" type="checkbox" role="switch" id="dys-toggle">' +
+    '<label class="form-check-label" for="dys-toggle">Comfortable reading</label></div>');
+  var dys = $("dys-toggle");
+  function comfortable(on) { body.classList.toggle("dys", on); dys.checked = on; store.set("dys", on ? "1" : "0"); }
+  dys.addEventListener("change", function () { comfortable(dys.checked); });
+  if (store.get("dys") === "1") comfortable(true);
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/reusable-code/writing-functions.html" class="pagination-link" aria-label="Writing functions">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Writing functions</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/reusable-code/built-in-functions.html" class="pagination-link" aria-label="Built-in functions and methods">
+        <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Built-in functions and methods</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

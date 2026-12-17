@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>4&nbsp; Data visualisation – Data Science and Software Engineering in Python</title>
+<title>Data visualisation – Data Science and Software Engineering in Python</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -20,47 +20,13 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
-<link href="../../chapters/machine-learning/index.html" rel="next">
-<link href="../../chapters/pandas/index.html" rel="prev">
+<link href="../../chapters/visualisation/plotting-with-seaborn.html" rel="next">
+<link href="../../chapters/pandas/filtering-data.html" rel="prev">
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-html/quarto.js"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
@@ -86,9 +52,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
-
-<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
@@ -106,7 +69,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
         <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
-          <h1 class="quarto-secondary-nav-title"><span id="sec-visualisation" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Data visualisation</span></span></h1>
+          <h1 class="quarto-secondary-nav-title">Data visualisation</h1>
         </a>     
     </div>
   </nav>
@@ -133,34 +96,371 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../chapters/foundations/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Python foundations</span></span></a>
+  <a href="../../chapters/preface/how-to-read.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to read this book</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../chapters/reusable-code/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Writing reusable code</span></span></a>
+  <a href="../../chapters/preface/setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Set up your workspace</span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../chapters/pandas/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Working with data in pandas</span></span></a>
+  <a href="../../chapters/preface/notebooks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting familiar with notebooks</span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/foundations/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Python foundations</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../chapters/visualisation/index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Data visualisation</span></span></a>
+  <a href="../../chapters/foundations/what-is-programming.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">What is programming?</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../chapters/machine-learning/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Machine learning</span></span></a>
+  <a href="../../chapters/foundations/hello-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Hello, Python!</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Variables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/data-types.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Data types</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/lists.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Lists</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/dictionaries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Dictionaries</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/control-structures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Control structures</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/if-statements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">If statements</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/for-loops.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">For loops</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/while-loops.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">While loops</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/worksheet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Practice: worksheet</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/reusable-code/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Writing reusable code</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/writing-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Writing functions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/arguments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Arguments</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/built-in-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Built-in functions and methods</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/importing-modules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Importing functions from modules</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/your-own-modules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Writing your own modules</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/f-strings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">f-strings</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/list-comprehensions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">List comprehensions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/errors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Errors and exceptions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/morse-code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Practice: Morse code</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/worksheet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Practice: worksheet</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/pandas/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Working with data in pandas</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pandas/what-is-pandas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">What is pandas?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pandas/reading-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Reading data from a file</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pandas/messy-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Dealing with messy data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pandas/plotting-your-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Visualise your data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pandas/querying-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Querying your data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pandas/filtering-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Filtering data</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/visualisation/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Data visualisation</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/visualisation/plotting-with-seaborn.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Plotting with seaborn</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/visualisation/relationships.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Plotting relationships</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/visualisation/distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Plotting distributions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/visualisation/categories.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Plotting categorical data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/visualisation/improving-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Improving the look of a plot</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/visualisation/titanic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Practice: the Titanic</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/machine-learning/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Machine learning</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/learning-paradigms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Learning paradigms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/iris-dataset.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">The iris dataset</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/supervised-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Supervised learning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/unsupervised-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Unsupervised learning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/reinforcement-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Reinforcement learning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/loading-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Loading your data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/correlation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Exploring data with correlation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Fitting data: regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/testing-your-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Testing your model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/classification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Fitting data: classification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/hyperparameters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Choosing hyperparameters</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/scaling-and-pca.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Practice: feature scaling and PCA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/decision-trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Practice: decision trees and random forests</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/image-clustering.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Practice: clustering images</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/discussion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Questions for discussion</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../chapters/credits/index.html" class="sidebar-item-text sidebar-link">
@@ -169,19 +469,60 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
  <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/case-studies/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Case studies</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../../chapters/case-studies/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Case studies</span></span></a>
+  <a href="../../chapters/case-studies/breast-cancer.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Logistic regression: breast cancer</span></span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/case-studies/house-prices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Logistic regression: house prices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/case-studies/medical-images.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Clustering medical images</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/case-studies/feature-importance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Feature importance</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/case-studies/morphological-traits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">PCA of morphological traits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/case-studies/alzheimers-disease.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Predicting Alzheimer’s disease</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
       </ul>
   </li>
     </ul>
@@ -195,7 +536,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title d-none d-lg-block"><span id="sec-visualisation" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Data visualisation</span></span></h1>
+<h1 class="title d-none d-lg-block">Data visualisation</h1>
 </div>
 
 
@@ -236,1233 +577,8 @@ In short
 </div>
 </div>
 <p>By the end of this chapter you will be able to choose and create plots to explore your data and communicate your results.</p>
-<section id="plotting-with-seaborn" class="level2" data-number="4.1">
-<h2 data-number="4.1" class="anchored" data-anchor-id="plotting-with-seaborn"><span class="header-section-number">4.1</span> Plotting with seaborn</h2>
-<p>The de facto standard plotting and visualisation library for Python is <a href="https://matplotlib.org/">matplotlib</a>. It is incredibly versatile and it is worth getting to know. However, its API can be a little complex and can require a fair bit of code to get plot looking how you want.</p>
-<p>There are libraries which build on top of matplotlib to provide a nice interface, while still allowing you to peek beneath the surface to access the full power of matplotlib. We’ve seen that pandas can do some plotting directly from <code>DataFrame</code>s and in this chapter we look at another, the popular <a href="https://seaborn.pydata.org">seaborn</a> library.</p>
-<section id="seaborn" class="level3" data-number="4.1.1">
-<h3 data-number="4.1.1" class="anchored" data-anchor-id="seaborn"><span class="header-section-number">4.1.1</span> seaborn</h3>
-<p>The built-in pandas plotting we saw earlier is really useful because it is always available at your fingertips and it smooths over some of the tricky parts of matplotlib, but it will only take you so far.</p>
-<p>seaborn is a third-party library which provides an easy-to-use interface for plotting tabular data which integrates with pandas really well. By convention it is imported as <code>sns</code>:</p>
-<div id="dbed7bf6" class="cell" data-execution_count="2">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<p>seaborn comes with its own style which affects the colours, grid, fonts etc. You don’t have to use the seaborn theme but it generally looks nicer than the matplotlib defaults:</p>
-<div id="abace764" class="cell" data-execution_count="3">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>sns.set_theme()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<p>Note, in versions before seaborn 0.11 this function was called <code>sns.set()</code>. If you are running an older version you will need to use that form.</p>
-<p>Once you’ve done this, you’re all ready to get started. So let’s grab some data and start thinking about what we might want to plot. We’ll use the “tips” data set from before as it’s got some interesting features in the data for us to explore:</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>tips <span class="op">=</span> pd.read_csv(<span class="st">"./data/tips.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Before diving in, it’s worth thinking about what kinds of plots we can do and what kind of information we want to show. When communicating your results to an audience you should consider the story you are trying to tell. Not story in the “fiction” sense but story in the “narrative” sense. Visualisations should be used to discover and back up conclusions and so the choice of what you show, as well as the choice of what you don’t is important.</p>
-<div class="slide-break">
-
-</div>
-<p>There are three major kinds of visualisation that you may want to use:</p>
-<dl>
-<dt>Plotting <em>relationships between</em> variables in the data set</dt>
-<dd>
-This is showing how a change in one variable affects another variable. For example it could be scatter plot of how age and weight are related or a line plot of the change in temperature over time.
-</dd>
-<dt>Plotting the <em>distribution</em> of variables</dt>
-<dd>
-This is usually about <em>how many</em> of each value you have and how they are spread out. For example it could be a histogram of the spread of marks for a class of students or the ages of people in a country.
-</dd>
-<dt>Seeing how the data varies by <em>category</em></dt>
-<dd>
-Categories in your data can be used in conjunction with both the methods described above but sometimes splitting your data by category and looking at each separately is a good choice. For example it could be a bar chart of how much each country spent on foreign aid.
-</dd>
-</dl>
-</section>
-</section>
-<section id="plotting-relationships" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="plotting-relationships"><span class="header-section-number">4.2</span> Plotting relationships</h2>
-<p>We’ll start with looking at how we can visualise how data are related to each other. seaborn offers a generic interface for doing this called <code>relplot()</code>. You can find more information in the seaborn <a href="https://seaborn.pydata.org/generated/seaborn.relplot.html">documentation for the <code>relplot()</code> function</a> and the more general page on <a href="https://seaborn.pydata.org/tutorial/relational.html">visualising statistical relationships</a>.</p>
-<p>You use <code>relplot()</code> by passing it the DataFrame you want to explore and the two dimensions of the table that you want to compare. This only makes sense for dimensions that are numerical (e.g.&nbsp;height, weight, price, etc.) and not for “categorical” data like “day of the week” or “species”. The numerical variables in our data are <code>total_bill</code>, <code>tip</code> and <code>size</code>.</p>
-<p>The <code>data</code> argument should be the entire DataFrame and the <code>x</code> and <code>y</code> arguments should be the names of the columns to plot. So, to plot the values of tips against the total bill, we do:</p>
-<div id="d5eb6c04" class="cell" data-execution_count="5">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sns.relplot(</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>tips,</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"total_bill"</span>,</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">"tip"</span>,</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-5-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="slide-break">
-
-</div>
-<p>By default it creates a scatter plot and uses the column names as axis labels. To set the axis labels to something more useful, you can call <code>set()</code> on the object returned by <code>relplot()</code>:</p>
-<div id="a1e90c48" class="cell" data-execution_count="6">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>sns.relplot(</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>tips,</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"total_bill"</span>,</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">"tip"</span>,</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>).<span class="bu">set</span>(</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    xlabel<span class="op">=</span><span class="st">"Total bill (£)"</span>,</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    ylabel<span class="op">=</span><span class="st">"Tip (£)"</span>,</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-6-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>In the example above we chose two variables from our table of data and used them as a visual dimension in our plot. We wanted the total bill to be represented as the distance from left-to-right and the tip amount to be represented as the distance from bottom-to-top.</p>
-<div class="slide-break">
-
-</div>
-<p>seaborn provides a bunch of different dimensions onto which you can map your data:</p>
-<ul>
-<li><code>x=</code>: see above</li>
-<li><code>y=</code>: see above</li>
-<li><code>hue=</code>: assign a different colour depending on the value. If the variable is numerical then it will vary the colour smoothly, if it is categorical then it will assign discrete colours to each category.</li>
-<li><code>size=</code>: vary the size of the marker depending on the value</li>
-<li><code>style=</code>: use a different marker type (e.g.&nbsp;▲, ◆, ●, ◼) for the variable. Only makes sense for discrete variables.</li>
-<li><code>row=</code> and <code>col=</code>: for discrete variables, draw a separate subplot along a row or column for each category</li>
-</ul>
-<div class="slide-break">
-
-</div>
-<p>If you have multiple dimensions to visualise, you can therefore plot up to 7 dimensional data. Here’s an example using 5 dimensions for different variables:</p>
-<div id="251be0dd" class="cell" data-execution_count="7">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>sns.relplot(</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>tips,</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"total_bill"</span>,</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">"tip"</span>,</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    hue<span class="op">=</span><span class="st">"day"</span>,</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    size<span class="op">=</span><span class="st">"size"</span>,</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    style<span class="op">=</span><span class="st">"time"</span>,</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>).<span class="bu">set</span>(</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    xlabel<span class="op">=</span><span class="st">"Total bill (£)"</span>,</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    ylabel<span class="op">=</span><span class="st">"Tip (£)"</span>,</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-7-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="slide-break">
-
-</div>
-<p>But this very quickly gets very hard to interpret and understand. It is instead recommended to keep the number of variables plotted at once small and instead use the plotting dimensions redundantly, i.e.&nbsp;using both the marker style and the hue for the same data variable. This can make the plot more accessible when printed in black-and-white or when viewed by someone with colour-blindness:</p>
-<div id="486d6853" class="cell" data-execution_count="8">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>sns.relplot(</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>tips,</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"total_bill"</span>,</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">"tip"</span>,</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    hue<span class="op">=</span><span class="st">"day"</span>,</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    style<span class="op">=</span><span class="st">"day"</span>,</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>).<span class="bu">set</span>(</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    xlabel<span class="op">=</span><span class="st">"Total bill (£)"</span>,</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    ylabel<span class="op">=</span><span class="st">"Tip (£)"</span>,</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-8-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="slide-break">
-
-</div>
-<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Exercise
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<ul>
-<li>Using the <code>bill_per_person</code> and <code>percent_tip</code> columns from the previous chapter, plot the relationship between the percentage tip, and the bill per-person.</li>
-<li>Set the colour of the data points to be based on the day of the week.</li>
-</ul>
-</div>
-</div>
-<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Show answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>tips <span class="op">=</span> pd.read_csv(<span class="st">"./data/tips.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div id="060d2e86" class="cell" data-execution_count="9">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>tips[<span class="st">"bill_per_person"</span>] <span class="op">=</span> tips[<span class="st">"total_bill"</span>] <span class="op">/</span> tips[<span class="st">"size"</span>]</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>tips[<span class="st">"percent_tip"</span>] <span class="op">=</span> (tips[<span class="st">"tip"</span>] <span class="op">/</span> tips[<span class="st">"total_bill"</span>])<span class="op">*</span><span class="dv">100</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div id="0b18f382" class="cell" data-execution_count="10">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>sns.relplot(</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>tips,</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"bill_per_person"</span>,</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">"percent_tip"</span>,</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    hue<span class="op">=</span><span class="st">"day"</span>,</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    style<span class="op">=</span><span class="st">"day"</span>,</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>).<span class="bu">set</span>(</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    xlabel<span class="op">=</span><span class="st">"Bill per person (£)"</span>,</span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    ylabel<span class="op">=</span><span class="st">"Tip percent"</span>,</span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-10-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="plotting-distributions" class="level2" data-number="4.3">
-<h2 data-number="4.3" class="anchored" data-anchor-id="plotting-distributions"><span class="header-section-number">4.3</span> Plotting distributions</h2>
-<p>Rather than looking at how one variable relates to another, sometimes you want to see how the data points in one particular dimension are arrayed. As with the x and y axes for <code>relplot</code>, this only makes sense for variables that are numerical.</p>
-<p>For example, we might want to get an overview of what kind of values we have for the total bill. We could summarise this down to a few single variables like <code>tips["total_bill"].mean()</code> and <code>tips["total_bill"].std()</code> but this loses a lot of information.</p>
-<p>seaborn provides a function for investigating the distribution of a variable called <a href="https://seaborn.pydata.org/generated/seaborn.displot.html"><code>displot</code></a> which works in a similar way to <code>relplot</code>. You pass the data frame you want to visualise and then start specifying the dimensions that you want to show.</p>
-<p>Note: <code>displot</code> was added in version 0.11 of seaborn. If you are on an earlier version then you will not have it available. In this case you should upgrade your version of seaborn to at least 0.11. If you cannot upgrade then you can make histograms using the <a href="https://seaborn.pydata.org/archive/0.10/generated/seaborn.distplot.html"><code>distplot</code></a> function (note the extra <code>t</code>), though it lacks some features.</p>
-<p>For example, to show a histogram of the total bill, you do the following:</p>
-<div class="slide-break">
-
-</div>
-<div id="c6b50d4f" class="cell" data-execution_count="11">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>sns.displot(</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>tips,</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"total_bill"</span>,</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-11-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>As with <code>relplot</code> we can ask seaborn to show additional dimensions of our data with the following arguments (which have the same meaning as in <code>relplot</code>): <code>x</code>, <code>y</code>, <code>hue</code>, <code>row</code> and <code>col</code>.</p>
-<div class="slide-break">
-
-</div>
-<p>So, to compare the distribution of total bills between lunch time and dinner time, arraying them by column, you can do:</p>
-<div id="6dcf9153" class="cell" data-execution_count="12">
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>sns.displot(</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>tips,</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"total_bill"</span>,</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    col<span class="op">=</span><span class="st">"time"</span>,  <span class="co"># Added this line</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-12-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="slide-break">
-
-</div>
-<p>Since <code>displot</code> shows the <em>count</em> of the values in each bin by default, the first thing that you would conclude is that there are more dinner data than lunch. If this is the story you are exploring then it’s all good. However, we want to show how the <em>distribution</em> varies from lunch to dinner. To have it ignore the absolute values of the counts and to instead normalise the counts within each category, you can set <code>common_norm=False</code> which allows each subset to normalise individually:</p>
-<div id="fb2fec07" class="cell" data-execution_count="13">
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>sns.displot(</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>tips,</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"total_bill"</span>,</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    col<span class="op">=</span><span class="st">"time"</span>,</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    stat<span class="op">=</span><span class="st">"density"</span>,  <span class="co"># Added this line</span></span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    common_norm<span class="op">=</span><span class="va">False</span>,  <span class="co"># Added this line</span></span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-13-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>We can now see that the lunch bills have a higher single peak which suggests that it has a tighter distribution. However, plotting them side-by-side makes it difficult to compare the point at which the peak happens in each data set. Do they align or are they shifted?</p>
-<div class="slide-break">
-
-</div>
-<p>To solve this, we can plot the two overlaid by using the <code>hue</code> semantic instead of the <code>col</code>:</p>
-<div id="b0961170" class="cell" data-execution_count="14">
-<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>sns.displot(</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>tips,</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"total_bill"</span>,</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    hue<span class="op">=</span><span class="st">"time"</span>,  <span class="co"># Changed this line</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    stat<span class="op">=</span><span class="st">"density"</span>,</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    common_norm<span class="op">=</span><span class="va">False</span>,</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-14-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>We can now see that the lunch orders peak at a similar value to dinner but are shifted slightly to the left. They also have a tighter distribution.</p>
-<div class="slide-break">
-
-</div>
-<p>To simplify the view down further, you can smooth the bins by applying a “kernel density estimation” which allows you to turn it into a line graph:</p>
-<div id="e50ab0fd" class="cell" data-execution_count="15">
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>sns.displot(</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>tips,</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"total_bill"</span>,</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    hue<span class="op">=</span><span class="st">"time"</span>,</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    kind<span class="op">=</span><span class="st">"kde"</span>,  <span class="co"># Changed this line</span></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    common_norm<span class="op">=</span><span class="va">False</span>,</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-15-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>Now we can directly see that the lunch peak is tighter and peaks slightly lower.</p>
-<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise 2">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Exercise 2
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Investigate how the time of day affects how much each person spends <em>on average</em>.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Show answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="981bd0d6" class="cell" data-execution_count="16">
-<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>tips <span class="op">=</span> pd.read_csv(<span class="st">"./data/tips.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div id="d4b1d1d0" class="cell" data-execution_count="17">
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>tips[<span class="st">"bill_per_person"</span>] <span class="op">=</span> tips[<span class="st">"total_bill"</span>] <span class="op">/</span> tips[<span class="st">"size"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div id="d0f174dd" class="cell" data-execution_count="18">
-<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>sns.displot(data<span class="op">=</span>tips, x<span class="op">=</span><span class="st">"bill_per_person"</span>, hue<span class="op">=</span><span class="st">"time"</span>, kind<span class="op">=</span><span class="st">"kde"</span>, common_norm<span class="op">=</span><span class="va">False</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-18-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="plotting-categorical-data" class="level2" data-number="4.4">
-<h2 data-number="4.4" class="anchored" data-anchor-id="plotting-categorical-data"><span class="header-section-number">4.4</span> Plotting categorical data</h2>
-<p>When you have categorical variables in your data, you usually want to compare between the categories. seaborn’s <a href="https://seaborn.pydata.org/generated/seaborn.catplot.html"><code>catplot</code></a> and the <a href="https://seaborn.pydata.org/tutorial/categorical.html">associated tutorial page</a> are the solution here.</p>
-<p>The categorical variables in our data set are <code>day</code> and <code>time</code>. If we wanted to see how the total bill depended on the day of the week, we could do the following:</p>
-<div id="d4b91d58" class="cell" data-execution_count="19">
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>sns.catplot(</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>tips,</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"day"</span>,</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">"total_bill"</span>,</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-19-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="slide-break">
-
-</div>
-<p>While the day of week is a categorical variable, it also has an understood common ordering to it where we would expect the days to presented in that order. We can specify the ordering with the <code>order</code> parameter:</p>
-<div id="8a39ad79" class="cell" data-execution_count="20">
-<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>sns.catplot(</span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>tips,</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"day"</span>,</span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">"total_bill"</span>,</span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    order<span class="op">=</span>[<span class="st">"Thur"</span>, <span class="st">"Fri"</span>, <span class="st">"Sat"</span>, <span class="st">"Sun"</span>],</span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-20-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="slide-break">
-
-</div>
-<p>This is showing that it seems like Thursday and Friday have a slightly lower average that the other days. The default “strip plot” is good because it doesn’t summarise the data too much, but when looking for averages something like a box plot might be better. Pass the argument <code>kind="box"</code> to do this:</p>
-<div id="3a4bc88a" class="cell" data-execution_count="21">
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>sns.catplot(</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>tips,</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"day"</span>,</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    y<span class="op">=</span><span class="st">"total_bill"</span>,</span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    order<span class="op">=</span>[<span class="st">"Thur"</span>, <span class="st">"Fri"</span>, <span class="st">"Sat"</span>, <span class="st">"Sun"</span>],</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    kind<span class="op">=</span><span class="st">"box"</span>,</span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-21-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Exercise
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>There seems to be a trend towards larger total bills at the weekend. Investigate whether this is due to a larger average spend per person or due to a larger average group size.</p>
-<p>See if using <code>kind="violin"</code> instead of <code>"box"</code> presents your data any better.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Show answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<div id="6af2779f" class="cell" data-execution_count="22">
-<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>tips <span class="op">=</span> pd.read_csv(<span class="st">"./data/tips.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div id="be3182c0" class="cell" data-execution_count="23">
-<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>tips[<span class="st">"bill_per_person"</span>] <span class="op">=</span> tips[<span class="st">"total_bill"</span>] <span class="op">/</span> tips[<span class="st">"size"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div id="d6faa592" class="cell" data-execution_count="24">
-<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div id="381dfc75" class="cell" data-execution_count="25">
-<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>sns.catplot(data<span class="op">=</span>tips, x<span class="op">=</span><span class="st">"day"</span>, y<span class="op">=</span><span class="st">"bill_per_person"</span>, order<span class="op">=</span>[<span class="st">"Thur"</span>, <span class="st">"Fri"</span>, <span class="st">"Sat"</span>, <span class="st">"Sun"</span>], kind<span class="op">=</span><span class="st">"box"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-25-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<div id="a1440cea" class="cell" data-execution_count="26">
-<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>sns.catplot(data<span class="op">=</span>tips, x<span class="op">=</span><span class="st">"day"</span>, y<span class="op">=</span><span class="st">"size"</span>, order<span class="op">=</span>[<span class="st">"Thur"</span>, <span class="st">"Fri"</span>, <span class="st">"Sat"</span>, <span class="st">"Sun"</span>], kind<span class="op">=</span><span class="st">"violin"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-26-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<section id="sec-improving-plots" class="level2" data-number="4.5">
-<h2 data-number="4.5" class="anchored" data-anchor-id="sec-improving-plots"><span class="header-section-number">4.5</span> Improving the look of a plot</h2>
-<p>In <a href="../pandas/index.html" class="quarto-xref"><span>Chapter 3</span></a> we plotted the population of three cities directly from pandas. Here we improve how that graph looks, one step at a time.</p>
-<div class="slide-break">
-
-</div>
-<div id="c91899b7" class="cell" data-execution_count="28">
-<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>city_pop_file <span class="op">=</span> <span class="st">"./data/city_pop.csv"</span></span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>census <span class="op">=</span> pd.read_csv(</span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    city_pop_file,</span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>    skiprows<span class="op">=</span><span class="dv">5</span>,</span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>    sep<span class="op">=</span><span class="st">";"</span>,</span>
-<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>    na_values<span class="op">=</span><span class="st">"-1"</span>,</span>
-<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>    index_col<span class="op">=</span><span class="st">"year"</span>,</span>
-<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>census</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="27">
-<div>
 
 
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">London</th>
-<th data-quarto-table-cell-role="th">Paris</th>
-<th data-quarto-table-cell-role="th">Rome</th>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">year</th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th"></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">2001</td>
-<td>7.322</td>
-<td>NaN</td>
-<td>2.547</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">2006</td>
-<td>7.652</td>
-<td>2.180</td>
-<td>2.627</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">2008</td>
-<td>NaN</td>
-<td>2.211</td>
-<td>2.720</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">2009</td>
-<td>NaN</td>
-<td>2.234</td>
-<td>2.734</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">2011</td>
-<td>8.174</td>
-<td>2.250</td>
-<td>2.760</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">2012</td>
-<td>8.293</td>
-<td>2.244</td>
-<td>2.627</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">2015</td>
-<td>8.615</td>
-<td>2.210</td>
-<td>NaN</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">2019</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-</tr>
-</tbody>
-</table>
-
-</div>
-</div>
-</div>
-<div class="slide-break">
-
-</div>
-<p>The simplest thing you can do is plot the graph with no additional options:</p>
-<div id="2db0c872" class="cell" data-execution_count="29">
-<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>census.plot()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-29-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="slide-break">
-
-</div>
-<p>The label on the x-axis is taken directly from the column name that we made into the index, <code>"year"</code>. Let’s make it have a capital letter at the start by passing the <code>xlabel</code> argument to <code>plot</code>:</p>
-<div id="83d2c742" class="cell" data-execution_count="30">
-<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>census.plot(</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    xlabel<span class="op">=</span><span class="st">"Year"</span>,</span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-30-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="slide-break">
-
-</div>
-<p>And then also set a y-axis label in a similar way:</p>
-<div id="adb719a5" class="cell" data-execution_count="31">
-<div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>census.plot(</span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    xlabel<span class="op">=</span><span class="st">"Year"</span>,</span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    ylabel<span class="op">=</span><span class="st">"Population (millions)"</span>,</span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-31-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="slide-break">
-
-</div>
-<p>The y-axis currently starts around 2 which makes the difference between London and the other cities look greater than it actually is. It’s usually a good idea to set your y-axis to start at zero. We can pass a tuple <code>(0, None)</code> to the <code>ylim</code> argument which tells the y-axis to start at <code>0</code> and the <code>None</code> tells it to use the default scale for the upper bound:</p>
-<div id="2afa4f6d" class="cell" data-execution_count="32">
-<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>census.plot(</span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    xlabel<span class="op">=</span><span class="st">"Year"</span>,</span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>    ylabel<span class="op">=</span><span class="st">"Population (millions)"</span>,</span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>    ylim<span class="op">=</span>(<span class="dv">0</span>, <span class="va">None</span>),</span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-32-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="slide-break">
-
-</div>
-<p>This is now a perfectly functional graph. All we might want to do now is to play with the aesthetics a little. Using <a href="https://seaborn.pydata.org">seaborn</a> we can use their theme which can use nicer fonts and colours:</p>
-<div id="c754d31f" class="cell" data-execution_count="33">
-<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>sns.set_theme()</span>
-<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>census.plot(</span>
-<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>    xlabel<span class="op">=</span><span class="st">"Year"</span>,</span>
-<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>    ylabel<span class="op">=</span><span class="st">"Population (millions)"</span>,</span>
-<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>    ylim<span class="op">=</span>(<span class="dv">0</span>, <span class="va">None</span>),</span>
-<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-33-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="slide-break">
-
-</div>
-<p>If we want a white background again, we can specify the seaborn style with <code>sns.set_style</code>:</p>
-<div id="dc357107" class="cell" data-execution_count="34">
-<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>sns.set_style(<span class="st">"white"</span>)</span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>census.plot(</span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>    xlabel<span class="op">=</span><span class="st">"Year"</span>,</span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>    ylabel<span class="op">=</span><span class="st">"Population (millions)"</span>,</span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>    ylim<span class="op">=</span>(<span class="dv">0</span>, <span class="va">None</span>),</span>
-<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-34-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="slide-break">
-
-</div>
-<p>Or, if we want, we can use seaborn directly as the plotting tool using seaborn’s <code>sns.relplot</code>:</p>
-<div id="7feadd41" class="cell" data-execution_count="35">
-<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>sns.relplot(data<span class="op">=</span>census, kind<span class="op">=</span><span class="st">"line"</span>).<span class="bu">set</span>(</span>
-<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>    xlabel<span class="op">=</span><span class="st">"Year"</span>,</span>
-<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>    ylabel<span class="op">=</span><span class="st">"Population (millions)"</span>,</span>
-<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>    ylim<span class="op">=</span>(<span class="dv">0</span>, <span class="va">None</span>),</span>
-<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-35-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="practice-the-titanic" class="level2" data-number="4.6">
-<h2 data-number="4.6" class="anchored" data-anchor-id="practice-the-titanic"><span class="header-section-number">4.6</span> Practice: the Titanic</h2>
-<p><img src="../../assets/titanic.jpg" class="img-fluid" width="300"></p>
-<p>For the final exercise you should try to combine together all the skills you’ve learned in this chapter and the last. This is expected to take you longer than any of the exercises so far.</p>
-<p>Read the file <a href="../../data/titanic.csv"><code>./data/titanic.csv</code></a>. This file contains information about all the passengers and crew aboard the RMS Titanic. Its columns are:</p>
-<ul>
-<li><code>name</code>: strings with the name of the passenger.</li>
-<li><code>gender</code>: “male” or “female”.</li>
-<li><code>age</code>: a float with the person’s age on the day of the sinking. The age of babies (under 12 months) is given as a fraction of one year.</li>
-<li><code>class</code>: a string specifying the class (1<sup>st</sup>, 2<sup>nd</sup> or 3<sup>rd</sup>) for passengers or the type of service aboard for crew members.</li>
-<li><code>embarked</code>: the person’s place of embarkation.</li>
-<li><code>country</code>: the person’s home country.</li>
-<li><code>ticketno</code>: the person’s ticket number (NA for crew members).</li>
-<li><code>fare</code>: the ticket price (NA for crew members, musicians and employees of the shipyard company).</li>
-<li><code>sibsp</code>: a number specifying the number of siblings/spouses aboard.</li>
-<li><code>parch</code>: a number specifying the number of parents/children aboard.</li>
-<li><code>survived</code>: a string (“no” or “yes”) specifying whether the person has survived the sinking.</li>
-</ul>
-<p>Work through the following suggested questions. Feel free to go off-course and explore whatever you think is interesting in the data.</p>
-<section id="summarising" class="level3" data-number="4.6.1">
-<h3 data-number="4.6.1" class="anchored" data-anchor-id="summarising"><span class="header-section-number">4.6.1</span> Summarising</h3>
-<ul>
-<li>Find the average age of all people on board</li>
-<li>Use a filter to select only the males</li>
-<li>Find the average age of the males on board</li>
-</ul>
-</section>
-<section id="filtering" class="level3" data-number="4.6.2">
-<h3 data-number="4.6.2" class="anchored" data-anchor-id="filtering"><span class="header-section-number">4.6.2</span> Filtering</h3>
-<ul>
-<li>Use a filter to select only the people in 3<sup>rd</sup> class.</li>
-<li>Create a DataFrame which only contains the passengers on the ship (those in first, second or third class).</li>
-</ul>
-</section>
-<section id="plotting" class="level3" data-number="4.6.3">
-<h3 data-number="4.6.3" class="anchored" data-anchor-id="plotting"><span class="header-section-number">4.6.3</span> Plotting</h3>
-<ul>
-<li>Plot and compare the distribution of ages for males and females.</li>
-<li>How does this differ by class?</li>
-</ul>
-</section>
-<section id="combining" class="level3" data-number="4.6.4">
-<h3 data-number="4.6.4" class="anchored" data-anchor-id="combining"><span class="header-section-number">4.6.4</span> Combining</h3>
-<p>Calculate the percentage that survived within each class.</p>
-</section>
-<section id="explore" class="level3" data-number="4.6.5">
-<h3 data-number="4.6.5" class="anchored" data-anchor-id="explore"><span class="header-section-number">4.6.5</span> Explore</h3>
-<p>Explore the data and see what you can find. For example, try exploring what the main factors predicting survival were.</p>
-</section>
-<section id="answers" class="level3 unnumbered no-slide">
-<h3 class="unnumbered no-slide anchored" data-anchor-id="answers">Answers</h3>
-<div class="callout callout-style-default callout-caution callout-titled" title="Show answer">
-<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Show answer
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>There’s some help with the answers to some parts of this exercise here.</p>
-<div id="b29cf034" class="cell" data-execution_count="36">
-<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>titanic <span class="op">=</span> pd.read_csv(<span class="st">"./data/titanic.csv"</span>)</span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>titanic</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="35">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">name</th>
-<th data-quarto-table-cell-role="th">gender</th>
-<th data-quarto-table-cell-role="th">age</th>
-<th data-quarto-table-cell-role="th">class</th>
-<th data-quarto-table-cell-role="th">embarked</th>
-<th data-quarto-table-cell-role="th">country</th>
-<th data-quarto-table-cell-role="th">ticketno</th>
-<th data-quarto-table-cell-role="th">fare</th>
-<th data-quarto-table-cell-role="th">sibsp</th>
-<th data-quarto-table-cell-role="th">parch</th>
-<th data-quarto-table-cell-role="th">survived</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">0</td>
-<td>Abbing, Mr. Anthony</td>
-<td>male</td>
-<td>42.0</td>
-<td>3rd</td>
-<td>S</td>
-<td>United States</td>
-<td>5547.0</td>
-<td>7.11</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>no</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
-<td>Abbott, Mr. Eugene Joseph</td>
-<td>male</td>
-<td>13.0</td>
-<td>3rd</td>
-<td>S</td>
-<td>United States</td>
-<td>2673.0</td>
-<td>20.05</td>
-<td>0.0</td>
-<td>2.0</td>
-<td>no</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">2</td>
-<td>Abbott, Mr. Rossmore Edward</td>
-<td>male</td>
-<td>16.0</td>
-<td>3rd</td>
-<td>S</td>
-<td>United States</td>
-<td>2673.0</td>
-<td>20.05</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>no</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
-<td>Abbott, Mrs. Rhoda Mary 'Rosa'</td>
-<td>female</td>
-<td>39.0</td>
-<td>3rd</td>
-<td>S</td>
-<td>England</td>
-<td>2673.0</td>
-<td>20.05</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>yes</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">4</td>
-<td>Abelseth, Miss. Karen Marie</td>
-<td>female</td>
-<td>16.0</td>
-<td>3rd</td>
-<td>S</td>
-<td>Norway</td>
-<td>348125.0</td>
-<td>7.13</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>yes</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">2202</td>
-<td>Wynn, Mr. Walter</td>
-<td>male</td>
-<td>41.0</td>
-<td>deck crew</td>
-<td>B</td>
-<td>England</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>yes</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">2203</td>
-<td>Yearsley, Mr. Harry</td>
-<td>male</td>
-<td>40.0</td>
-<td>victualling crew</td>
-<td>S</td>
-<td>England</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>yes</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">2204</td>
-<td>Young, Mr. Francis James</td>
-<td>male</td>
-<td>32.0</td>
-<td>engineering crew</td>
-<td>S</td>
-<td>England</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>no</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">2205</td>
-<td>Zanetti, Sig. Minio</td>
-<td>male</td>
-<td>20.0</td>
-<td>restaurant staff</td>
-<td>S</td>
-<td>England</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>no</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">2206</td>
-<td>Zarracchi, Sig. L.</td>
-<td>male</td>
-<td>26.0</td>
-<td>restaurant staff</td>
-<td>S</td>
-<td>England</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>NaN</td>
-<td>no</td>
-</tr>
-</tbody>
-</table>
-
-<p>2207 rows × 11 columns</p>
-</div>
-</div>
-</div>
-<p><strong>Summarising</strong></p>
-<p><strong>Find the average age of all people on board</strong></p>
-<div id="512e344f" class="cell" data-execution_count="37">
-<div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>titanic[<span class="st">"age"</span>].mean()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="36">
-<pre><code>np.float64(30.436734693877504)</code></pre>
-</div>
-</div>
-<p><strong>Use a filter to select only the males</strong></p>
-<div id="c14d6e8b" class="cell" data-execution_count="38">
-<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>all_males <span class="op">=</span> titanic[titanic[<span class="st">"gender"</span>] <span class="op">==</span> <span class="st">"male"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<p><strong>Find the average age of the males on board</strong></p>
-<div id="21fd74ba" class="cell" data-execution_count="39">
-<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>all_males[<span class="st">"age"</span>].mean()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="38">
-<pre><code>np.float64(30.83231351981346)</code></pre>
-</div>
-</div>
-<p><strong>Filtering</strong></p>
-<p><strong>Select on the people in 3<sup>rd</sup> class</strong></p>
-<div id="a98a9071" class="cell" data-execution_count="40">
-<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>titanic[titanic[<span class="st">"class"</span>] <span class="op">==</span> <span class="st">"3rd"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display" data-execution_count="39">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th"></th>
-<th data-quarto-table-cell-role="th">name</th>
-<th data-quarto-table-cell-role="th">gender</th>
-<th data-quarto-table-cell-role="th">age</th>
-<th data-quarto-table-cell-role="th">class</th>
-<th data-quarto-table-cell-role="th">embarked</th>
-<th data-quarto-table-cell-role="th">country</th>
-<th data-quarto-table-cell-role="th">ticketno</th>
-<th data-quarto-table-cell-role="th">fare</th>
-<th data-quarto-table-cell-role="th">sibsp</th>
-<th data-quarto-table-cell-role="th">parch</th>
-<th data-quarto-table-cell-role="th">survived</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">0</td>
-<td>Abbing, Mr. Anthony</td>
-<td>male</td>
-<td>42.0</td>
-<td>3rd</td>
-<td>S</td>
-<td>United States</td>
-<td>5547.0</td>
-<td>7.1100</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>no</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">1</td>
-<td>Abbott, Mr. Eugene Joseph</td>
-<td>male</td>
-<td>13.0</td>
-<td>3rd</td>
-<td>S</td>
-<td>United States</td>
-<td>2673.0</td>
-<td>20.0500</td>
-<td>0.0</td>
-<td>2.0</td>
-<td>no</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">2</td>
-<td>Abbott, Mr. Rossmore Edward</td>
-<td>male</td>
-<td>16.0</td>
-<td>3rd</td>
-<td>S</td>
-<td>United States</td>
-<td>2673.0</td>
-<td>20.0500</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>no</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">3</td>
-<td>Abbott, Mrs. Rhoda Mary 'Rosa'</td>
-<td>female</td>
-<td>39.0</td>
-<td>3rd</td>
-<td>S</td>
-<td>England</td>
-<td>2673.0</td>
-<td>20.0500</td>
-<td>1.0</td>
-<td>1.0</td>
-<td>yes</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">4</td>
-<td>Abelseth, Miss. Karen Marie</td>
-<td>female</td>
-<td>16.0</td>
-<td>3rd</td>
-<td>S</td>
-<td>Norway</td>
-<td>348125.0</td>
-<td>7.1300</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>yes</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-<td>...</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">1313</td>
-<td>Yūsuf, Mrs. Kātrīn</td>
-<td>female</td>
-<td>23.0</td>
-<td>3rd</td>
-<td>C</td>
-<td>Lebanon</td>
-<td>2668.0</td>
-<td>22.0702</td>
-<td>0.0</td>
-<td>2.0</td>
-<td>yes</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">1315</td>
-<td>Zakarian, Mr. Mapriededer</td>
-<td>male</td>
-<td>22.0</td>
-<td>3rd</td>
-<td>C</td>
-<td>Turkey</td>
-<td>2656.0</td>
-<td>7.0406</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>no</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">1316</td>
-<td>Zakarian, Mr. Ortin</td>
-<td>male</td>
-<td>27.0</td>
-<td>3rd</td>
-<td>C</td>
-<td>Turkey</td>
-<td>2670.0</td>
-<td>7.0406</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>no</td>
-</tr>
-<tr class="even">
-<td data-quarto-table-cell-role="th">1317</td>
-<td>Zenni, Mr. Philip</td>
-<td>male</td>
-<td>25.0</td>
-<td>3rd</td>
-<td>C</td>
-<td>Lebanon</td>
-<td>2620.0</td>
-<td>7.0406</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>yes</td>
-</tr>
-<tr class="odd">
-<td data-quarto-table-cell-role="th">1318</td>
-<td>Zimmermann, Mr. Leo</td>
-<td>male</td>
-<td>29.0</td>
-<td>3rd</td>
-<td>S</td>
-<td>Germany</td>
-<td>315082.0</td>
-<td>7.1706</td>
-<td>0.0</td>
-<td>0.0</td>
-<td>no</td>
-</tr>
-</tbody>
-</table>
-
-<p>709 rows × 11 columns</p>
-</div>
-</div>
-</div>
-<p><strong>Select just the passengers</strong></p>
-<p>One way is to combine together multiple selectors with <code>|</code>:</p>
-<div id="9d960cf1" class="cell" data-execution_count="41">
-<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>passengers <span class="op">=</span> titanic[</span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>    (titanic[<span class="st">"class"</span>] <span class="op">==</span> <span class="st">"1st"</span>) <span class="op">|</span> </span>
-<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>    (titanic[<span class="st">"class"</span>] <span class="op">==</span> <span class="st">"2nd"</span>) <span class="op">|</span> </span>
-<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>    (titanic[<span class="st">"class"</span>] <span class="op">==</span> <span class="st">"3rd"</span>)</span>
-<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<p>However, it is also possible to use the <code>isin</code> method to select from a list of matching options:</p>
-<div id="90c73949" class="cell" data-execution_count="42">
-<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>passengers <span class="op">=</span> titanic[titanic[<span class="st">"class"</span>].isin([<span class="st">"1st"</span>, <span class="st">"2nd"</span>, <span class="st">"3rd"</span>])]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<p><strong>Plotting</strong></p>
-<p><strong>Plot the distribution of ages for males and females</strong></p>
-<p>Using <code>displot</code> with <code>age</code> as the main variable shows the distribution. You can overlay the two genders using <code>hue="gender"</code>. To simplify the view, you can set <code>kind="kde"</code>. Since KDE mode smooths the data, you can also set a cutoff of 0 to avoid it showing negative ages:</p>
-<div id="40e70bc0" class="cell" data-execution_count="43">
-<div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>sns.displot(</span>
-<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>passengers,</span>
-<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"age"</span>,</span>
-<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>    hue<span class="op">=</span><span class="st">"gender"</span>,</span>
-<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>    kind<span class="op">=</span><span class="st">"kde"</span>,</span>
-<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>    cut<span class="op">=</span><span class="dv">0</span></span>
-<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-43-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<p><strong>How does this differ by class?</strong></p>
-<p>All that has changed from the last plot is adding in the split by <code>class</code> over multiple columns:</p>
-<div id="39d4db5c" class="cell" data-execution_count="44">
-<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>sns.displot(</span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>passengers,</span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"age"</span>,</span>
-<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>    hue<span class="op">=</span><span class="st">"gender"</span>,</span>
-<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>    kind<span class="op">=</span><span class="st">"kde"</span>,</span>
-<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>    cut<span class="op">=</span><span class="dv">0</span>,</span>
-<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>    col<span class="op">=</span><span class="st">"class"</span>,</span>
-<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>    col_order<span class="op">=</span>[<span class="st">"1st"</span>, <span class="st">"2nd"</span>, <span class="st">"3rd"</span>]</span>
-<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/cell-44-output-1.png" class="img-fluid figure-img"></p>
-</figure>
-</div>
-</div>
-</div>
-<p><strong>Combining</strong></p>
-<p>To reduce the duplication of effort here, I create a function which, given a set of data, calculated the survived fraction within. This is then called three times, once for each class:</p>
-<div id="b489f920" class="cell" data-execution_count="45">
-<div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> survived_ratio(df):</span>
-<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>    yes <span class="op">=</span> df[df[<span class="st">"survived"</span>] <span class="op">==</span> <span class="st">"yes"</span>]</span>
-<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">len</span>(yes) <span class="op">/</span> <span class="bu">len</span>(df)</span>
-<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>ratio_1st <span class="op">=</span> survived_ratio(passengers[passengers[<span class="st">"class"</span>] <span class="op">==</span> <span class="st">"1st"</span>])</span>
-<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>ratio_2nd <span class="op">=</span> survived_ratio(passengers[passengers[<span class="st">"class"</span>] <span class="op">==</span> <span class="st">"2nd"</span>])</span>
-<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a>ratio_3rd <span class="op">=</span> survived_ratio(passengers[passengers[<span class="st">"class"</span>] <span class="op">==</span> <span class="st">"3rd"</span>])</span>
-<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(ratio_1st, ratio_2nd, ratio_3rd)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>0.6203703703703703 0.4154929577464789 0.2552891396332863</code></pre>
-</div>
-</div>
-</div>
-</div>
-</div>
-
-
-</section>
-</section>
 
 </main> <!-- /main -->
 <script>
@@ -1482,33 +598,156 @@ Show answer
   };
   var active = sidebar.querySelector(".sidebar-link.active");
 
+  /* --- numbers. Quarto counts pages from 1 to the end of the book. Number them by
+         chapter instead: 3 for a chapter, 3.2 for its pages, 3.2.1 for their headings. --- */
+  var pages = [].slice.call(sidebar.querySelectorAll('a.sidebar-link[href$=".html"]'));
+  var numbers = {};   /* page address: number */
+  var address = function (a) { return a.pathname.replace(/index\.html$/, ""); };
+  var isPage = function (a) { return a && a.matches('[href$=".html"]'); };
+  var children = function (li) { return [].slice.call(li.querySelectorAll(":scope > ul > li")); };
+  function numberChapter(li, n) {
+    numbers[address(li.querySelector("a"))] = n;
+    li.querySelector(".menu-text").insertAdjacentHTML("afterbegin", '<span class="chapter-number"></span>&nbsp; ');
+    var k = 0;
+    children(li).forEach(function (page) {
+      if (page.querySelector(".chapter-number")) numbers[address(page.querySelector("a"))] = n + "." + (++k);
+    });
+  }
+  var chapterCount = 0;
+  sidebar.querySelectorAll(".sidebar-menu-container > ul > .sidebar-item-section").forEach(function (li) {
+    if (isPage(li.querySelector("a"))) numberChapter(li, String(++chapterCount));
+    else children(li).forEach(function (appendix, i) { numberChapter(appendix, String.fromCharCode(65 + i)); });
+  });
+  function setNumber(el, n) { if (el && n) el.textContent = n; }
+  pages.forEach(function (a) { setNumber(a.querySelector(".chapter-number"), numbers[address(a)]); });
+  var here = active && numbers[address(active)];
+  if (here) {
+    document.querySelectorAll("h1.title, h1.quarto-secondary-nav-title").forEach(function (h) {
+      var title = h.querySelector(".quarto-section-identifier") || h;
+      title.innerHTML = title.innerHTML.replace(/^\s*Appendix [A-Z]\s+—\s+/, "");
+      if (!h.querySelector(".chapter-number")) h.insertAdjacentHTML("afterbegin", '<span class="chapter-number"></span>&nbsp; ');
+      h.querySelector(".chapter-number").textContent = here;
+    });
+    main.querySelectorAll(".header-section-number").forEach(function (n) { n.textContent = n.textContent.replace(/^[^.]+/, here); });
+    document.title = here + " " + document.title.replace(/^(Appendix [A-Z]\s+—\s+|\d+\s+)/, "");
+  }
+  main.querySelectorAll("a.quarto-xref").forEach(function (a) {
+    var n = numbers[address(a)];
+    if (n) a.textContent = a.textContent.replace(/^(Chapter|Appendix|Section)?\s*(\d+|[A-Z])(?=[\s.]|$)/, function (m, word) { return (word ? "Section " : "") + n; });
+  });
+
+  /* a chapter's own page ends with the list of its sections */
+  var chapterItem = active && active.closest("li");
+  if (chapterItem && chapterItem.matches(".sidebar-item-section")) {
+    var list = document.createElement("ul");
+    list.className = "chapter-sections";
+    children(chapterItem).forEach(function (page) {
+      var link = document.createElement("a");
+      link.href = page.querySelector("a").href;
+      link.innerHTML = page.querySelector(".menu-text").innerHTML;
+      list.appendChild(document.createElement("li")).appendChild(link);
+    });
+    main.appendChild(list);
+  }
+
   /* unwrap the level 1 section that only the book's home page has, and the sections of minor
-     headings (####), so that slide breaks work under them */
-  main.querySelectorAll(":scope > section.level1, section.level4, section.level5").forEach(function (s) {
+     headings (###), so that slide breaks work under them */
+  main.querySelectorAll(":scope > section.level1, section.level3, section.level4").forEach(function (s) {
     s.firstElementChild.id = s.id;
     s.replaceWith.apply(s, [].slice.call(s.childNodes));
   });
 
-  /* put ### sections next to their ## section instead of inside it, so each can be its own slide */
-  main.querySelectorAll(":scope > section.level2").forEach(function (s) {
-    [].slice.call(s.querySelectorAll(":scope > section.level3")).reverse().forEach(function (sub) {
-      if (s.classList.contains("no-slide")) sub.classList.add("no-slide");
-      s.after(sub);
-    });
-  });
-
-  /* --- slides: the opener, then one per ## or ### section, split at each .slide-break.
+  /* --- slides: the opener, then one per ## section, split at each .slide-break.
          Sections marked .no-slide are left out. --- */
-  var sections = [].slice.call(main.querySelectorAll(":scope > section.level2, :scope > section.level3"));
+  var sections = [].slice.call(main.querySelectorAll(":scope > section.level2"));
   var opener = document.createElement("div");
   while (main.firstChild && main.firstChild !== sections[0]) opener.appendChild(main.firstChild);
   main.insertBefore(opener, main.firstChild);
-  var slides = [], idx = 0;
-  function addSlide(el) { el.classList.add("slide"); slides.push(el); }
+  var parts = [], slides = [], idx = 0;
+  function addSlide(el) { el.classList.add("slide"); parts.push(el); }
+
+  /* --- slides longer than MAX_LINES are split between paragraphs, list items, code and output.
+         Long boxes and long code are split too. Tables and pictures stay whole. --- */
+  var MAX_LINES = 20, CHARS = 85, PICTURE = 10;   /* characters in a line, and lines that a picture counts as */
+  function lines(el) {
+    if (el.matches("script, style, button, .code-with-filename-file, .no-slide, .deeper, .callout-caution")) return 0;
+    if (el.matches("pre")) return el.textContent.trim().split("\n").length;
+    if (el.matches("details")) return 1;
+    if (el.matches("table")) return el.rows.length;
+    if (el.matches("img, svg")) return PICTURE;
+    var blocks = [].filter.call(el.children, function (c) {
+      return c.matches("p, div, ul, ol, li, dl, dt, dd, pre, table, figure, blockquote, details, h3, h4, img, svg");
+    });
+    if (blocks.length) return blocks.reduce(function (sum, c) { return sum + lines(c); }, 0);
+    return Math.ceil(el.textContent.trim().length / CHARS);
+  }
+  /* put the lines of a long piece of code in groups, ending at a blank line if there is one */
+  function groupLines(code) {
+    var nodes = [];
+    [].slice.call(code.childNodes).forEach(function (node) {   /* plain text: one node for each line */
+      if (node.nodeType !== 3) { nodes.push(node); return; }
+      (node.data.match(/[^\n]*\n|[^\n]+$/g) || []).forEach(function (line) { nodes.push(document.createTextNode(line)); });
+      node.remove();
+    });
+    var rows = [[]];
+    nodes.forEach(function (node) {
+      rows[rows.length - 1].push(node);
+      if (/\n$/.test(node.textContent)) rows.push([]);
+    });
+    if (!rows[rows.length - 1].length) rows.pop();
+    while (rows.length) {
+      var size = Math.min(MAX_LINES, rows.length);
+      if (size < rows.length) {
+        for (var k = size; k > 3; k--) if (!rows[k - 1].map(function (n) { return n.textContent; }).join("").trim()) { size = k; break; }
+      }
+      var group = code.appendChild(document.createElement("span"));
+      group.className = "lines";
+      rows.splice(0, size).forEach(function (row) { row.forEach(function (n) { group.appendChild(n); }); });
+    }
+  }
+  function split(slide) {   /* returns, for each slide, the elements to hide */
+    var units = [], wrappers = [];
+    (function collect(parent) {
+      [].forEach.call(parent.children, function (c) {
+        if (c.matches("header, h2, button, .callout-header, .code-with-filename-file")) return;   /* shown on every slide */
+        var long = lines(c) > MAX_LINES;
+        if (long && c.matches("pre")) {
+          var code = c.querySelector("code") || c;
+          groupLines(code);
+          wrappers.push(c);
+          [].forEach.call(code.children, function (g) { units.push({ el: g, lines: g.textContent.trim().split("\n").length }); });
+        } else if (long && (c.matches(".cell, ul, ol, li:has(> p), .callout, .callout-body-container, .code-with-filename, div.sourceCode") ||
+            (c.matches(".cell-output, .cell-output-display") && !c.querySelector("table, img, svg")))) {
+          if (c.matches("ol")) [].forEach.call(c.children, function (li, i) { li.value = c.start + i; });
+          wrappers.push(c);
+          collect(c);
+        } else units.push({ el: c, lines: lines(c) });
+      });
+    })(slide);
+    var groups = [[]], count = function (g) { return g.reduce(function (sum, u) { return sum + u.lines; }, 0); };
+    units.forEach(function (u) {
+      var group = groups[groups.length - 1];
+      if (count(group) > 3 && u.lines && count(group) + u.lines > MAX_LINES) {   /* three lines or fewer never stay alone */
+        /* a minor heading, or a line that introduces what comes next, moves with it */
+        var last = group[group.length - 1], carry = [];
+        if (group.length > 1 && (last.el.matches("h3, h4") || (/:$/.test(text(last.el)) && last.lines + u.lines <= MAX_LINES))) carry.push(group.pop());
+        groups.push(group = carry);
+      }
+      group.push(u);
+    });
+    /* don't leave a line or two alone at the end */
+    var end = groups[groups.length - 1], before = groups[groups.length - 2];
+    if (before && before.length > 1 && count(end) < 3 && count(end) + before[before.length - 1].lines <= MAX_LINES) end.unshift(before.pop());
+    return groups.map(function (group) {
+      var shown = group.map(function (u) { return u.el; });
+      return units.map(function (u) { return u.el; }).filter(function (el) { return shown.indexOf(el) < 0; })
+        .concat(wrappers.filter(function (w) { return !shown.some(function (el) { return w.contains(el); }); }));
+    });
+  }
   [opener].concat(sections).forEach(function (s) {
     if (s.classList.contains("no-slide")) return;
     if (!s.querySelector(":scope > .slide-break")) { addSlide(s); return; }
-    var heading = s.querySelector(":scope > h2, :scope > h3"), part = null;
+    var heading = s.querySelector(":scope > h2, :scope > header h1.title"), part = null;
     [].slice.call(s.childNodes).forEach(function (node) {
       var isBreak = node.nodeType === 1 && node.classList.contains("slide-break");
       if (isBreak || !part) {
@@ -1516,7 +755,7 @@ Show answer
         s.insertBefore(part, node);
         addSlide(part);
         if (isBreak && heading) {   /* repeat the heading, on the slide only */
-          var copy = part.appendChild(document.createElement(heading.tagName));
+          var copy = part.appendChild(document.createElement("h2"));
           copy.className = "slide-only";
           copy.innerHTML = heading.innerHTML;
         }
@@ -1525,18 +764,24 @@ Show answer
     });
   });
 
+  parts.forEach(function (el) {
+    split(el).forEach(function (hide, i) { slides.push({ el: el, hide: hide, continued: i > 0 }); });
+  });
+
   /* --- top bar and present-mode bar --- */
   opener.insertAdjacentHTML("beforebegin",
     '<div class="topbar"><button class="ib" id="sb-toggle" aria-label="Show or hide the menu" type="button">' +
     '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="14" height="12" rx="2"/><path d="M7 3v12"/></svg></button>' +
     '<div class="crumb"><span></span> · <b></b></div>' +
     '<div class="seg" role="group" aria-label="Reading mode"><button id="m-read" aria-pressed="true" type="button">Read</button><button id="m-pres" aria-pressed="false" type="button">Present</button></div></div>');
-  main.querySelector(".crumb span").textContent = text(sidebar.querySelector(".sidebar-title a"));
-  main.querySelector(".crumb b").textContent = text(active && (active.querySelector(".chapter-title") || active));
+  var parent = active && active.closest("ul.sidebar-section");   /* the chapter, or the book if there isn't one */
+  parent = parent && parent.parentNode.querySelector("a");
+  main.querySelector(".crumb span").textContent = text(isPage(parent) ? parent : sidebar.querySelector(".sidebar-title a"));
+  main.querySelector(".crumb b").textContent = text(active);
   body.insertAdjacentHTML("beforeend",
     '<div class="pbar"><button class="ib" id="p-prev" aria-label="Previous slide" type="button">←</button><div class="trk"><i id="p-fill"></i></div><span id="p-count"></span><button class="ib" id="p-next" aria-label="Next slide" type="button">→</button><button class="ib" id="p-full" aria-label="Full screen" title="Full screen" type="button">⛶</button></div>');
 
-  /* --- headings of the current section, in the sidebar --- */
+  /* --- headings of the current page, in the sidebar --- */
   var links = [];
   if (active && sections.length) {
     var ul = document.createElement("ul");
@@ -1544,45 +789,41 @@ Show answer
     sections.forEach(function (s) {
       var a = document.createElement("a");
       a.href = "#" + s.id;
-      a.textContent = text(s.querySelector("h2, h3"));
-      if (s.matches(".level3")) a.className = "level3";
+      a.textContent = text(s.querySelector("h2"));
       ul.appendChild(document.createElement("li")).appendChild(a);
       links.push(a);
     });
     active.closest(".sidebar-item-container").after(ul);
   }
-  /* highlight the current heading, and show only its own subsections */
-  function mark(i) {
-    var start = i - 1;
-    while (start > 0 && sections[start].matches(".level3")) start--;
-    var inside = false;
-    links.forEach(function (a, k) {
-      if (k === start) inside = true;
-      else if (!sections[k].matches(".level3")) inside = false;
-      a.classList.toggle("on", k === i - 1);
-      a.hidden = sections[k].matches(".level3") && !inside;
-    });
-    if (links[i - 1]) links[i - 1].scrollIntoView({ block: "nearest" });
-  }
-  mark(0);
+  function mark(i) { links.forEach(function (a, k) { a.classList.toggle("on", k === i); }); }
+  if (active) active.scrollIntoView({ block: "nearest" });
 
   /* --- present mode --- */
-  /* scale the current slide, up or down, to fill the window without overflowing it:
-     its height, its width and its widest line of code */
+  /* text has the same size on every slide, in proportion to the window (--window).
+     If a slide is too full, its pictures shrink first, down to a third of the window (--picture),
+     then its text (--fit). Headings never change. */
   function fit() {
     if (!body.classList.contains("present")) return;
-    var page = document.documentElement, slide = slides[idx], code = [].slice.call(slide.querySelectorAll("pre:not(.sk-top-container pre), div.sourceCode"));
-    function fits(scale) {
-      slide.style.setProperty("--scale", scale);
+    var page = document.documentElement, slide = slides[idx].el, code = [].slice.call(slide.querySelectorAll("pre:not(.sk-top-container pre), div.sourceCode"));
+    function set(name, value) { slide.style.setProperty(name, value); }
+    function fits() {
       return page.scrollHeight <= window.innerHeight && page.scrollWidth <= window.innerWidth &&
         code.every(function (c) { return c.scrollWidth <= c.clientWidth + 1; });
     }
-    var low = 0.1, high = 1.8;
-    for (var i = 0; i < 8; i++) {
-      var mid = (low + high) / 2;
-      if (fits(mid)) low = mid; else high = mid;
+    function largest(name, low, high) {   /* the largest value that fits; low if none does */
+      set(name, high);
+      if (fits()) return;
+      for (var i = 0; i < 8; i++) {
+        var mid = (low + high) / 2;
+        set(name, mid);
+        if (fits()) low = mid; else high = mid;
+      }
+      set(name, low);
     }
-    fits(low);
+    set("--window", Math.min(Math.max(window.innerWidth / 1280, 0.7), window.innerHeight / 720));
+    set("--fit", 1);
+    largest("--picture", 0.33, 0.75);
+    largest("--fit", 0.1, 1);
   }
   /* anything that can change a slide's size: the window, fonts, images, opening "Show the code" */
   window.addEventListener("resize", fit);
@@ -1592,7 +833,11 @@ Show answer
 
   function show(n) {
     idx = Math.max(0, Math.min(slides.length - 1, n));
-    slides.forEach(function (s, k) { s.classList.toggle("cur", k === idx); });
+    main.querySelectorAll(".cur, .off, .continued").forEach(function (el) { el.classList.remove("cur", "off", "continued"); });
+    var slide = slides[idx];
+    slide.el.classList.add("cur");
+    slide.el.classList.toggle("continued", slide.continued);
+    slide.hide.forEach(function (el) { el.classList.add("off"); });
     $("p-fill").style.width = ((idx + 1) / slides.length * 100) + "%";
     $("p-count").textContent = (idx + 1) + " / " + slides.length;
     fit();
@@ -1608,8 +853,21 @@ Show answer
   $("m-read").onclick = function () { present(false); };
   $("m-pres").onclick = function () { present(true); };
   $("sb-toggle").onclick = function () { body.classList.toggle("sb-closed"); };
-  $("p-prev").onclick = function () { show(idx - 1); };
-  $("p-next").onclick = function () { show(idx + 1); };
+  /* next or previous slide. At either end of the page, carry on with the slides of the page next to it */
+  function go(step) {
+    if (slides[idx + step]) { show(idx + step); return; }
+    var link = document.querySelector(step > 0 ? ".nav-page-next a" : ".nav-page-previous a");
+    if (!link) return;
+    try { sessionStorage.setItem("slides", step > 0 ? "first" : "last"); } catch (e) {}
+    window.location.href = link.href;
+  }
+  try {
+    var from = sessionStorage.getItem("slides");
+    sessionStorage.removeItem("slides");
+    if (from) { idx = from === "last" ? slides.length - 1 : 0; present(true); }
+  } catch (e) {}
+  $("p-prev").onclick = function () { go(-1); };
+  $("p-next").onclick = function () { go(1); };
   if (document.fullscreenEnabled) {
     $("p-full").onclick = function () {
       if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
@@ -1617,36 +875,45 @@ Show answer
   } else $("p-full").remove();
   document.addEventListener("keydown", function (e) {
     if (!body.classList.contains("present")) return;
-    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); show(idx + 1); }
-    if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(idx - 1); }
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(1); }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(-1); }
     if (e.key === "Escape") present(false);
   });
 
   /* --- highlight the heading being read --- */
   var reading = new IntersectionObserver(function (entries) {
     if (body.classList.contains("present")) return;
-    entries.forEach(function (en) { if (en.isIntersecting) mark(sections.indexOf(en.target) + 1); });
+    entries.forEach(function (en) { if (en.isIntersecting) mark(sections.indexOf(en.target)); });
   }, { rootMargin: "-20% 0px -70% 0px" });
   sections.forEach(function (s) { reading.observe(s); });
 
-  /* --- completion dots: a section is done once its end has been on screen.
-         Saved in this browser only, by page address. --- */
-  var chapters = [].slice.call(sidebar.querySelectorAll('a.sidebar-link[href$=".html"]')).slice(1);   /* all but the home page */
+  /* --- completion dots: a page is done once its end has been on screen, and a chapter once all
+         its pages are. Saved in this browser only, by page address. --- */
   var done = JSON.parse(store.get("done") || "{}");
+  function isDone(a) {
+    var li = a.closest("li");
+    return li.matches(".sidebar-item-section") ? children(li).every(function (p) { return isDone(p.querySelector("a")); }) : !!done[a.pathname];
+  }
   function paint(a) {
     var dot = a.querySelector(".dot") || a.appendChild(document.createElement("i"));
-    dot.className = "dot" + (done[a.pathname] ? " done" : "");
-    dot.title = done[a.pathname] ? "Completed" : "Not completed yet";
+    dot.className = "dot" + (isDone(a) ? " done" : "");
+    dot.title = isDone(a) ? "Completed" : "Not completed yet";
   }
-  chapters.forEach(paint);
+  pages.slice(1).forEach(paint);   /* all but the home page */
   document.addEventListener("DOMContentLoaded", function () {   /* the previous/next links come after this script */
+    document.querySelectorAll(".nav-page a").forEach(function (a) {
+      var n = numbers[address(a)], label = a.querySelector(".nav-page-text");
+      if (!n) return;
+      if (!label.querySelector(".chapter-number")) label.insertAdjacentHTML("afterbegin", '<span class="chapter-number"></span>&nbsp; ');
+      setNumber(label.querySelector(".chapter-number"), n);
+    });
     var end = document.querySelector("nav.page-navigation");
-    if (end && chapters.indexOf(active) >= 0) {
+    if (end && active) {
       new IntersectionObserver(function (entries, o) {
         if (!entries.some(function (en) { return en.isIntersecting; })) return;
         done[active.pathname] = 1;
         store.set("done", JSON.stringify(done));
-        paint(active);
+        pages.slice(1).forEach(paint);
         o.disconnect();
       }).observe(end);
     }
@@ -2085,13 +1352,13 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
-      <a href="../../chapters/pandas/index.html" class="pagination-link" aria-label="Working with data in pandas">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Working with data in pandas</span></span>
+      <a href="../../chapters/pandas/filtering-data.html" class="pagination-link" aria-label="Filtering data">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Filtering data</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../../chapters/machine-learning/index.html" class="pagination-link" aria-label="Machine learning">
-        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Machine learning</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../../chapters/visualisation/plotting-with-seaborn.html" class="pagination-link" aria-label="Plotting with seaborn">
+        <span class="nav-page-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Plotting with seaborn</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

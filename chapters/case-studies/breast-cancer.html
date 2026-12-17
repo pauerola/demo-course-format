@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Appendix A — Logistic regression: breast cancer – Data Science and Software Engineering in Python</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<link href="../../chapters/case-studies/house-prices.html" rel="next">
+<link href="../../chapters/case-studies/index.html" rel="prev">
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked fullcontent">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <a class="flex-grow-1 no-decor" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+          <h1 class="quarto-secondary-nav-title">Appendix A — Logistic regression: breast cancer</h1>
+        </a>     
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../../index.html" class="sidebar-logo-link">
+      <img src="../../assets/logo.png" alt="" class="sidebar-logo py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Data Science and Software Engineering in Python</a> 
+    </div>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/preface/how-to-read.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to read this book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/preface/setup.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Set up your workspace</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/preface/notebooks.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting familiar with notebooks</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/foundations/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Python foundations</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/what-is-programming.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">What is programming?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/hello-python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Hello, Python!</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/variables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Variables</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/data-types.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Data types</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/operators.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Operators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/lists.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Lists</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/dictionaries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Dictionaries</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/control-structures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Control structures</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/if-statements.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">If statements</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/for-loops.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">For loops</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/while-loops.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">While loops</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/foundations/worksheet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Practice: worksheet</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/reusable-code/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Writing reusable code</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/writing-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Writing functions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/arguments.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Arguments</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/built-in-functions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Built-in functions and methods</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/importing-modules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Importing functions from modules</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/your-own-modules.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Writing your own modules</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/f-strings.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">f-strings</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/list-comprehensions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">List comprehensions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/errors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Errors and exceptions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/morse-code.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Practice: Morse code</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/reusable-code/worksheet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Practice: worksheet</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/pandas/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Working with data in pandas</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pandas/what-is-pandas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">What is pandas?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pandas/reading-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Reading data from a file</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pandas/messy-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Dealing with messy data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pandas/plotting-your-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Visualise your data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pandas/querying-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Querying your data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/pandas/filtering-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Filtering data</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/visualisation/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Data visualisation</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/visualisation/plotting-with-seaborn.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Plotting with seaborn</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/visualisation/relationships.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Plotting relationships</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/visualisation/distributions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Plotting distributions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/visualisation/categories.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Plotting categorical data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/visualisation/improving-plots.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Improving the look of a plot</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/visualisation/titanic.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Practice: the Titanic</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/machine-learning/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Machine learning</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/learning-paradigms.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Learning paradigms</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/iris-dataset.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">The iris dataset</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/supervised-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Supervised learning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/unsupervised-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Unsupervised learning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/reinforcement-learning.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Reinforcement learning</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/loading-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Loading your data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/correlation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Exploring data with correlation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/regression.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Fitting data: regression</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/testing-your-model.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Testing your model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/classification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Fitting data: classification</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/hyperparameters.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Choosing hyperparameters</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/scaling-and-pca.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Practice: feature scaling and PCA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/decision-trees.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Practice: decision trees and random forests</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/image-clustering.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Practice: clustering images</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/machine-learning/discussion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Questions for discussion</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/credits/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Credits</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../chapters/case-studies/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Case studies</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/case-studies/breast-cancer.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Logistic regression: breast cancer</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/case-studies/house-prices.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Logistic regression: house prices</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/case-studies/medical-images.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Clustering medical images</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/case-studies/feature-importance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Feature importance</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/case-studies/morphological-traits.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">PCA of morphological traits</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../chapters/case-studies/alzheimers-disease.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">F</span>&nbsp; <span class="chapter-title">Predicting Alzheimer’s disease</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title d-none d-lg-block">Appendix A — Logistic regression: breast cancer</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Let us explore another regression model and apply that to the breast cancer dataset from <code>sklearn</code>. But first let us import the necessary libraries we need for this exercise.</p>
+<div id="4e8c8f8b" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<section id="breast-cancer-dataset" class="level2" data-number="A.1">
+<h2 data-number="A.1" class="anchored" data-anchor-id="breast-cancer-dataset"><span class="header-section-number">A.1</span> Breast Cancer Dataset</h2>
+<p>The dataset contains 569 samples with 30 features derived from the images of breast mass cells. Each sample is labeled as either malignant (0) or benign (1).</p>
+<p>For each feature, the dataset provides the mean, standard error, and “worst” (mean of the three largest values) measurements, resulting in 30 total features.</p>
+</section>
+<section id="logistic-regression" class="level2" data-number="A.2">
+<h2 data-number="A.2" class="anchored" data-anchor-id="logistic-regression"><span class="header-section-number">A.2</span> Logistic Regression</h2>
+<p><a href="https://en.wikipedia.org/wiki/Logistic_regression">Logistic regression</a> functions as a supervised machine learning algorithm specifically designed for classification problems, commonly of a binary outcome (true/false, yes/no, 0/1). The primary purpose is to estimate the likelihood of an instance belonging to a particular class.</p>
+<section id="logistic-function" class="level3">
+<h3 class="anchored" data-anchor-id="logistic-function">Logistic Function</h3>
+<p>The core function used in logistic regression is the sigmoid function:<br>
+<span class="math display">\[\sigma(z)=\frac{1}{1+e^{-z}}\]</span></p>
+<p>The logistic regression model calculates a linear combination of the <span class="math inline">\(n\)</span> input features: <span class="math inline">\(z = w_0 + w_1x_1 + w_2x_2 + ... + w_nx_n\)</span>, where <span class="math inline">\(w_0\)</span> is the intercept and <span class="math inline">\(w_1 \dots w_n\)</span> are regression coefficients multiplied by some predictor values. It applies the sigmoid function to map this value to a probability: <span class="math inline">\(P(y=1|x) = \sigma(z)\)</span> and classifies an instance as positive (1) if the probability is greater than 0.5, and negative (0) otherwise.</p>
+</section>
+<section id="advantages-of-logistic-regression-for-medical-diagnostics" class="level3">
+<h3 class="anchored" data-anchor-id="advantages-of-logistic-regression-for-medical-diagnostics">Advantages of Logistic Regression for Medical Diagnostics</h3>
+<p>Logistic regression is particularly useful for medical applications because:</p>
+<ul>
+<li>Interpretability: The coefficients tell us how each feature influences the prediction.</li>
+<li>Probabilistic output: Rather than just providing a binary prediction, it gives a probability score that can be used to assess confidence in the diagnosis.</li>
+<li>Efficiency: It works well with limited data and is computationally efficient.</li>
+<li>Regularization: This can be regularized to prevent overfitting, especially important when dealing with many features.</li>
+</ul>
+</section>
+</section>
+<section id="load-dataset" class="level2" data-number="A.3">
+<h2 data-number="A.3" class="anchored" data-anchor-id="load-dataset"><span class="header-section-number">A.3</span> Load dataset</h2>
+<p>Let us now load the dataset from sklearn along with some important in-built functions for analysing and training our model.</p>
+<div id="c331c129" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.datasets <span class="im">import</span> load_breast_cancer</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split, cross_val_score, GridSearchCV</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LogisticRegression</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> confusion_matrix, classification_report, roc_curve, auc, precision_recall_curve</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div id="e3cf275c" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>breast_cancer <span class="op">=</span> load_breast_cancer()</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> breast_cancer.data</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> breast_cancer.target</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>feature_names <span class="op">=</span> breast_cancer.feature_names</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>target_names <span class="op">=</span> breast_cancer.target_names</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"># print to check the overall structure of our dataset</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># and also to find how many classes we have</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Dataset dimensions: </span><span class="sc">{</span>X<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Target classes: </span><span class="sc">{</span>target_names<span class="sc">}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Dataset dimensions: (569, 30)
+Target classes: ['malignant' 'benign']</code></pre>
+</div>
+</div>
+<p>This shows that our dataset contains <span class="math inline">\(569\)</span> samples and <span class="math inline">\(30\)</span> features (rows and columns, respectively).</p>
+<p>The target class is malignant and benign, which means our goal should be to predict whether a sample is malignant or benign.</p>
+</section>
+<section id="data-visualisation" class="level2" data-number="A.4">
+<h2 data-number="A.4" class="anchored" data-anchor-id="data-visualisation"><span class="header-section-number">A.4</span> Data Visualisation</h2>
+<p>Now that we have loaded our dataset let us inspect how they look like.</p>
+<div id="9d0e86b0" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.DataFrame(X, columns<span class="op">=</span>feature_names)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'target'</span>] <span class="op">=</span> y</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'diagnosis'</span>] <span class="op">=</span> df[<span class="st">'target'</span>].<span class="bu">map</span>({<span class="dv">0</span>: <span class="st">'malignant'</span>, <span class="dv">1</span>: <span class="st">'benign'</span>})</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Data overview:"</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.head())</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Target distribution:"</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df[<span class="st">'diagnosis'</span>].value_counts())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Data overview:
+   mean radius  mean texture  mean perimeter  mean area  mean smoothness  \
+0        17.99         10.38          122.80     1001.0          0.11840   
+1        20.57         17.77          132.90     1326.0          0.08474   
+2        19.69         21.25          130.00     1203.0          0.10960   
+3        11.42         20.38           77.58      386.1          0.14250   
+4        20.29         14.34          135.10     1297.0          0.10030   
+
+   mean compactness  mean concavity  mean concave points  mean symmetry  \
+0           0.27760          0.3001              0.14710         0.2419   
+1           0.07864          0.0869              0.07017         0.1812   
+2           0.15990          0.1974              0.12790         0.2069   
+3           0.28390          0.2414              0.10520         0.2597   
+4           0.13280          0.1980              0.10430         0.1809   
+
+   mean fractal dimension  ...  worst perimeter  worst area  worst smoothness  \
+0                 0.07871  ...           184.60      2019.0            0.1622   
+1                 0.05667  ...           158.80      1956.0            0.1238   
+2                 0.05999  ...           152.50      1709.0            0.1444   
+3                 0.09744  ...            98.87       567.7            0.2098   
+4                 0.05883  ...           152.20      1575.0            0.1374   
+
+   worst compactness  worst concavity  worst concave points  worst symmetry  \
+0             0.6656           0.7119                0.2654          0.4601   
+1             0.1866           0.2416                0.1860          0.2750   
+2             0.4245           0.4504                0.2430          0.3613   
+3             0.8663           0.6869                0.2575          0.6638   
+4             0.2050           0.4000                0.1625          0.2364   
+
+   worst fractal dimension  target  diagnosis  
+0                  0.11890       0  malignant  
+1                  0.08902       0  malignant  
+2                  0.08758       0  malignant  
+3                  0.17300       0  malignant  
+4                  0.07678       0  malignant  
+
+[5 rows x 32 columns]
+
+Target distribution:
+diagnosis
+benign       357
+malignant    212
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<div id="29d23f8d" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">6</span>))</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>sns.countplot(x<span class="op">=</span><span class="st">'diagnosis'</span>, data<span class="op">=</span>df)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Distribution of Diagnosis Classes'</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="breast-cancer_files/figure-html/cell-6-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="splitting-dataset-for-training" class="level2" data-number="A.5">
+<h2 data-number="A.5" class="anchored" data-anchor-id="splitting-dataset-for-training"><span class="header-section-number">A.5</span> Splitting dataset for training</h2>
+<p>To train the dataset, first we need to split it into two parts: training dataset and testing/validating dataset.</p>
+<p>We can do so by using <code>train_test_split</code> and defining the size of test dataset as well as the random state to shuffle the dataset.</p>
+<div class="slide-break">
+
+</div>
+<div id="9f872b22" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>X_train, X_test, y_train, y_test <span class="op">=</span> train_test_split(X, y, test_size<span class="op">=</span><span class="fl">0.25</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Training set shape: </span><span class="sc">{</span>X_train<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Testing set shape: </span><span class="sc">{</span>X_test<span class="sc">.</span>shape<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co"># check feature distributions by class</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">15</span>, <span class="dv">10</span>))</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>features_to_plot <span class="op">=</span> [<span class="st">'mean radius'</span>, <span class="st">'mean texture'</span>, <span class="st">'mean perimeter'</span>]</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i, feature <span class="kw">in</span> <span class="bu">enumerate</span>(features_to_plot):</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    plt.subplot(<span class="dv">2</span>, <span class="dv">3</span>, i<span class="op">+</span><span class="dv">1</span>)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    sns.boxplot(x<span class="op">=</span><span class="st">'target'</span>, y<span class="op">=</span>feature, data<span class="op">=</span>df)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    plt.title(<span class="ss">f'</span><span class="sc">{</span>feature<span class="sc">}</span><span class="ss"> by Class'</span>)</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    plt.xlabel(<span class="st">'Class (0: Malignant, 1: Benign)'</span>)</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Training set shape: (426, 30)
+Testing set shape: (143, 30)</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="breast-cancer_files/figure-html/cell-7-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>To verify if the training and testing data were split correctly (<span class="math inline">\(75:25\)</span> ratio), you can check if <span class="math inline">\(143\)</span> is <span class="math inline">\(25\%\)</span> of <span class="math inline">\(569\)</span>.</p>
+<div class="slide-break">
+
+</div>
+<p>Another approach to understand the relationship between features and tumour classifications (malignant vs.&nbsp;benign) is to visualise the means of each feature across both classes.</p>
+<p>If you’d like to explore additional features, you can refer to the complete feature set available in the <a href="https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic">Wisconsin Breast Cancer Diagnostic dataset</a>.</p>
+</section>
+<section id="scaling-the-dataset-and-fitting-the-model" class="level2" data-number="A.6">
+<h2 data-number="A.6" class="anchored" data-anchor-id="scaling-the-dataset-and-fitting-the-model"><span class="header-section-number">A.6</span> Scaling the dataset and fitting the model</h2>
+<p>Now that we have our dataset ready for training, let us fit the logistic regression model.</p>
+<div id="27675b6e" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># initialise the scaler</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># this is basically pre-processing of the data to standardise the features</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>scaler <span class="op">=</span> StandardScaler()</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="co"># fit the scaler on training data</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>scaler.fit(X_train)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co"># transform both training and test data</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>X_train_scaled <span class="op">=</span> scaler.transform(X_train)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>X_test_scaled <span class="op">=</span> scaler.transform(X_test)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a><span class="co"># fit the model and initialise and train a basic logistic regression model</span></span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> LogisticRegression(random_state<span class="op">=</span><span class="dv">42</span>, max_iter<span class="op">=</span><span class="dv">1000</span>)</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>model.fit(X_train_scaled, y_train)</span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a><span class="co"># evaluate the basic model</span></span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>y_pred <span class="op">=</span> model.predict(X_test_scaled)</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Logistic Regression Results:"</span>)</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(classification_report(y_test, y_pred, target_names<span class="op">=</span>[<span class="st">'Malignant'</span>, <span class="st">'Benign'</span>]))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Logistic Regression Results:
+              precision    recall  f1-score   support
+
+   Malignant       0.96      0.98      0.97        54
+      Benign       0.99      0.98      0.98        89
+
+    accuracy                           0.98       143
+   macro avg       0.98      0.98      0.98       143
+weighted avg       0.98      0.98      0.98       143
+</code></pre>
+</div>
+</div>
+<p>Here, we see four classification metrics of the model: precision, recall, f1-score, and support.</p>
+<ul>
+<li><p><strong><a href="https://en.wikipedia.org/wiki/Precision_and_recall">Precision:</a></strong> Measures the accuracy of positive predictions. It is the ratio of true positives to all predicted positives. Here, a precision of <span class="math inline">\(0.96\)</span> for malignant means <span class="math inline">\(96\%\)</span> of tumors predicted as malignant were actually malignant.</p></li>
+<li><p><strong><a href="https://en.wikipedia.org/wiki/Precision_and_recall">Recall:</a></strong> It is the ratio of true positives to all actual positives. A recall of <span class="math inline">\(0.98\)</span> for malignant means the model identified <span class="math inline">\(98\%\)</span> of all malignant tumors.</p></li>
+<li><p><strong><a href="https://en.wikipedia.org/wiki/F-score">F1-Score:</a></strong> The harmonic mean of precision and recall provides a balance between these two sometimes competing metrics. An F1-score of <span class="math inline">\(0.97\)</span> for malignant indicates an excellent balance between identifying positive cases and avoiding false alarms.</p></li>
+<li><p><strong><a href="https://www.scikit-yb.org/en/latest/api/classifier/classification_report.html">Support:</a></strong> The actual number of samples in each class within the dataset being evaluated. The support values (<span class="math inline">\(54\)</span> malignant, <span class="math inline">\(89\)</span> benign) provide context for interpreting the other metrics and indicate the relative frequency of each class in the test data.</p></li>
+</ul>
+</section>
+<section id="cross-validation" class="level2" data-number="A.7">
+<h2 data-number="A.7" class="anchored" data-anchor-id="cross-validation"><span class="header-section-number">A.7</span> Cross Validation</h2>
+<p>Cross-validation helps us estimate how well our model will generalise to new data by the following measures:</p>
+<ul>
+<li>Dividing the training data into multiple subsets (folds)</li>
+<li>Training and testing/validating the model on different combinations of these folds</li>
+<li>Averaging the results to get a more reliable performance estimate</li>
+</ul>
+<div id="b422a395" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>cv_scores <span class="op">=</span> cross_val_score(LogisticRegression(random_state<span class="op">=</span><span class="dv">42</span>, max_iter<span class="op">=</span><span class="dv">1000</span>), </span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>                           X_train_scaled, y_train, cv<span class="op">=</span><span class="dv">5</span>, scoring<span class="op">=</span><span class="st">'accuracy'</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Cross-validation scores: </span><span class="sc">{</span>cv_scores<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Mean CV accuracy: </span><span class="sc">{</span>cv_scores<span class="sc">.</span>mean()<span class="sc">:.4f}</span><span class="ss"> ± </span><span class="sc">{</span>cv_scores<span class="sc">.</span>std()<span class="sc">:.4f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Cross-validation scores: [0.98837209 0.96470588 1.         0.96470588 0.95294118]
+Mean CV accuracy: 0.9741 ± 0.0173</code></pre>
+</div>
+</div>
+<p>As we had 5-fold cross-validation, we see <span class="math inline">\(5\)</span> different scores in each fold. And the average accuracy is around <span class="math inline">\(97\%\)</span>.</p>
+</section>
+<section id="visualise-model-performance" class="level2" data-number="A.8">
+<h2 data-number="A.8" class="anchored" data-anchor-id="visualise-model-performance"><span class="header-section-number">A.8</span> Visualise Model Performance</h2>
+<p>A <a href="https://www.w3schools.com/python/python_ml_confusion_matrix.asp">confusion matrix</a> is a performance evaluation tool that provides a detailed breakdown of correct and incorrect predictions for each class, allowing you to assess the performance of your classification model. The rows represent the actual classes the outcomes should have been. While the columns represent the predictions we have made. Using this table it is easy to see which predictions are wrong.</p>
+<div id="bf9f0050" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">6</span>))</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>cm <span class="op">=</span> confusion_matrix(y_test, y_pred)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>sns.heatmap(cm, annot<span class="op">=</span><span class="va">True</span>, fmt<span class="op">=</span><span class="st">'d'</span>, cmap<span class="op">=</span><span class="st">'Blues'</span>, </span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>            xticklabels<span class="op">=</span>[<span class="st">'Malignant'</span>, <span class="st">'Benign'</span>],</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>            yticklabels<span class="op">=</span>[<span class="st">'Malignant'</span>, <span class="st">'Benign'</span>])</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Confusion Matrix'</span>)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Predicted'</span>)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Actual'</span>)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="breast-cancer_files/figure-html/cell-10-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>From this confusion matrix, we learn how the binary classification model predicts cases of malignant and benign.</p>
+<p>Of the <span class="math inline">\(54\)</span> malignant cases, <span class="math inline">\(53\)</span> were correctly classified (true positives) and <span class="math inline">\(1\)</span> was incorrectly classified as benign (a false negative). Of the <span class="math inline">\(89\)</span> benign cases, <span class="math inline">\(87\)</span> were correctly classified (true negatives) and <span class="math inline">\(2\)</span> were incorrectly classified as malignant (false positives).</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+/* Adds to every page: top bar, present mode, the current section's headings in
+   the sidebar, completion dots and the "Comfortable reading" switch.
+   Nothing here is specific to one course. */
+(function () {
+  var body = document.body;
+  var main = document.getElementById("quarto-document-content");
+  var sidebar = document.getElementById("quarto-sidebar");
+  if (!main || !sidebar) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var text = function (el) { return el ? el.textContent.replace(/\s+/g, " ").trim() : ""; };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var active = sidebar.querySelector(".sidebar-link.active");
+
+  /* --- numbers. Quarto counts pages from 1 to the end of the book. Number them by
+         chapter instead: 3 for a chapter, 3.2 for its pages, 3.2.1 for their headings. --- */
+  var pages = [].slice.call(sidebar.querySelectorAll('a.sidebar-link[href$=".html"]'));
+  var numbers = {};   /* page address: number */
+  var address = function (a) { return a.pathname.replace(/index\.html$/, ""); };
+  var isPage = function (a) { return a && a.matches('[href$=".html"]'); };
+  var children = function (li) { return [].slice.call(li.querySelectorAll(":scope > ul > li")); };
+  function numberChapter(li, n) {
+    numbers[address(li.querySelector("a"))] = n;
+    li.querySelector(".menu-text").insertAdjacentHTML("afterbegin", '<span class="chapter-number"></span>&nbsp; ');
+    var k = 0;
+    children(li).forEach(function (page) {
+      if (page.querySelector(".chapter-number")) numbers[address(page.querySelector("a"))] = n + "." + (++k);
+    });
+  }
+  var chapterCount = 0;
+  sidebar.querySelectorAll(".sidebar-menu-container > ul > .sidebar-item-section").forEach(function (li) {
+    if (isPage(li.querySelector("a"))) numberChapter(li, String(++chapterCount));
+    else children(li).forEach(function (appendix, i) { numberChapter(appendix, String.fromCharCode(65 + i)); });
+  });
+  function setNumber(el, n) { if (el && n) el.textContent = n; }
+  pages.forEach(function (a) { setNumber(a.querySelector(".chapter-number"), numbers[address(a)]); });
+  var here = active && numbers[address(active)];
+  if (here) {
+    document.querySelectorAll("h1.title, h1.quarto-secondary-nav-title").forEach(function (h) {
+      var title = h.querySelector(".quarto-section-identifier") || h;
+      title.innerHTML = title.innerHTML.replace(/^\s*Appendix [A-Z]\s+—\s+/, "");
+      if (!h.querySelector(".chapter-number")) h.insertAdjacentHTML("afterbegin", '<span class="chapter-number"></span>&nbsp; ');
+      h.querySelector(".chapter-number").textContent = here;
+    });
+    main.querySelectorAll(".header-section-number").forEach(function (n) { n.textContent = n.textContent.replace(/^[^.]+/, here); });
+    document.title = here + " " + document.title.replace(/^(Appendix [A-Z]\s+—\s+|\d+\s+)/, "");
+  }
+  main.querySelectorAll("a.quarto-xref").forEach(function (a) {
+    var n = numbers[address(a)];
+    if (n) a.textContent = a.textContent.replace(/^(Chapter|Appendix|Section)?\s*(\d+|[A-Z])(?=[\s.]|$)/, function (m, word) { return (word ? "Section " : "") + n; });
+  });
+
+  /* a chapter's own page ends with the list of its sections */
+  var chapterItem = active && active.closest("li");
+  if (chapterItem && chapterItem.matches(".sidebar-item-section")) {
+    var list = document.createElement("ul");
+    list.className = "chapter-sections";
+    children(chapterItem).forEach(function (page) {
+      var link = document.createElement("a");
+      link.href = page.querySelector("a").href;
+      link.innerHTML = page.querySelector(".menu-text").innerHTML;
+      list.appendChild(document.createElement("li")).appendChild(link);
+    });
+    main.appendChild(list);
+  }
+
+  /* unwrap the level 1 section that only the book's home page has, and the sections of minor
+     headings (###), so that slide breaks work under them */
+  main.querySelectorAll(":scope > section.level1, section.level3, section.level4").forEach(function (s) {
+    s.firstElementChild.id = s.id;
+    s.replaceWith.apply(s, [].slice.call(s.childNodes));
+  });
+
+  /* --- slides: the opener, then one per ## section, split at each .slide-break.
+         Sections marked .no-slide are left out. --- */
+  var sections = [].slice.call(main.querySelectorAll(":scope > section.level2"));
+  var opener = document.createElement("div");
+  while (main.firstChild && main.firstChild !== sections[0]) opener.appendChild(main.firstChild);
+  main.insertBefore(opener, main.firstChild);
+  var parts = [], slides = [], idx = 0;
+  function addSlide(el) { el.classList.add("slide"); parts.push(el); }
+
+  /* --- slides longer than MAX_LINES are split between paragraphs, list items, code and output.
+         Long boxes and long code are split too. Tables and pictures stay whole. --- */
+  var MAX_LINES = 20, CHARS = 85, PICTURE = 10;   /* characters in a line, and lines that a picture counts as */
+  function lines(el) {
+    if (el.matches("script, style, button, .code-with-filename-file, .no-slide, .deeper, .callout-caution")) return 0;
+    if (el.matches("pre")) return el.textContent.trim().split("\n").length;
+    if (el.matches("details")) return 1;
+    if (el.matches("table")) return el.rows.length;
+    if (el.matches("img, svg")) return PICTURE;
+    var blocks = [].filter.call(el.children, function (c) {
+      return c.matches("p, div, ul, ol, li, dl, dt, dd, pre, table, figure, blockquote, details, h3, h4, img, svg");
+    });
+    if (blocks.length) return blocks.reduce(function (sum, c) { return sum + lines(c); }, 0);
+    return Math.ceil(el.textContent.trim().length / CHARS);
+  }
+  /* put the lines of a long piece of code in groups, ending at a blank line if there is one */
+  function groupLines(code) {
+    var nodes = [];
+    [].slice.call(code.childNodes).forEach(function (node) {   /* plain text: one node for each line */
+      if (node.nodeType !== 3) { nodes.push(node); return; }
+      (node.data.match(/[^\n]*\n|[^\n]+$/g) || []).forEach(function (line) { nodes.push(document.createTextNode(line)); });
+      node.remove();
+    });
+    var rows = [[]];
+    nodes.forEach(function (node) {
+      rows[rows.length - 1].push(node);
+      if (/\n$/.test(node.textContent)) rows.push([]);
+    });
+    if (!rows[rows.length - 1].length) rows.pop();
+    while (rows.length) {
+      var size = Math.min(MAX_LINES, rows.length);
+      if (size < rows.length) {
+        for (var k = size; k > 3; k--) if (!rows[k - 1].map(function (n) { return n.textContent; }).join("").trim()) { size = k; break; }
+      }
+      var group = code.appendChild(document.createElement("span"));
+      group.className = "lines";
+      rows.splice(0, size).forEach(function (row) { row.forEach(function (n) { group.appendChild(n); }); });
+    }
+  }
+  function split(slide) {   /* returns, for each slide, the elements to hide */
+    var units = [], wrappers = [];
+    (function collect(parent) {
+      [].forEach.call(parent.children, function (c) {
+        if (c.matches("header, h2, button, .callout-header, .code-with-filename-file")) return;   /* shown on every slide */
+        var long = lines(c) > MAX_LINES;
+        if (long && c.matches("pre")) {
+          var code = c.querySelector("code") || c;
+          groupLines(code);
+          wrappers.push(c);
+          [].forEach.call(code.children, function (g) { units.push({ el: g, lines: g.textContent.trim().split("\n").length }); });
+        } else if (long && (c.matches(".cell, ul, ol, li:has(> p), .callout, .callout-body-container, .code-with-filename, div.sourceCode") ||
+            (c.matches(".cell-output, .cell-output-display") && !c.querySelector("table, img, svg")))) {
+          if (c.matches("ol")) [].forEach.call(c.children, function (li, i) { li.value = c.start + i; });
+          wrappers.push(c);
+          collect(c);
+        } else units.push({ el: c, lines: lines(c) });
+      });
+    })(slide);
+    var groups = [[]], count = function (g) { return g.reduce(function (sum, u) { return sum + u.lines; }, 0); };
+    units.forEach(function (u) {
+      var group = groups[groups.length - 1];
+      if (count(group) > 3 && u.lines && count(group) + u.lines > MAX_LINES) {   /* three lines or fewer never stay alone */
+        /* a minor heading, or a line that introduces what comes next, moves with it */
+        var last = group[group.length - 1], carry = [];
+        if (group.length > 1 && (last.el.matches("h3, h4") || (/:$/.test(text(last.el)) && last.lines + u.lines <= MAX_LINES))) carry.push(group.pop());
+        groups.push(group = carry);
+      }
+      group.push(u);
+    });
+    /* don't leave a line or two alone at the end */
+    var end = groups[groups.length - 1], before = groups[groups.length - 2];
+    if (before && before.length > 1 && count(end) < 3 && count(end) + before[before.length - 1].lines <= MAX_LINES) end.unshift(before.pop());
+    return groups.map(function (group) {
+      var shown = group.map(function (u) { return u.el; });
+      return units.map(function (u) { return u.el; }).filter(function (el) { return shown.indexOf(el) < 0; })
+        .concat(wrappers.filter(function (w) { return !shown.some(function (el) { return w.contains(el); }); }));
+    });
+  }
+  [opener].concat(sections).forEach(function (s) {
+    if (s.classList.contains("no-slide")) return;
+    if (!s.querySelector(":scope > .slide-break")) { addSlide(s); return; }
+    var heading = s.querySelector(":scope > h2, :scope > header h1.title"), part = null;
+    [].slice.call(s.childNodes).forEach(function (node) {
+      var isBreak = node.nodeType === 1 && node.classList.contains("slide-break");
+      if (isBreak || !part) {
+        part = document.createElement("div");
+        s.insertBefore(part, node);
+        addSlide(part);
+        if (isBreak && heading) {   /* repeat the heading, on the slide only */
+          var copy = part.appendChild(document.createElement("h2"));
+          copy.className = "slide-only";
+          copy.innerHTML = heading.innerHTML;
+        }
+      }
+      if (isBreak) node.remove(); else part.appendChild(node);
+    });
+  });
+
+  parts.forEach(function (el) {
+    split(el).forEach(function (hide, i) { slides.push({ el: el, hide: hide, continued: i > 0 }); });
+  });
+
+  /* --- top bar and present-mode bar --- */
+  opener.insertAdjacentHTML("beforebegin",
+    '<div class="topbar"><button class="ib" id="sb-toggle" aria-label="Show or hide the menu" type="button">' +
+    '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="14" height="12" rx="2"/><path d="M7 3v12"/></svg></button>' +
+    '<div class="crumb"><span></span> · <b></b></div>' +
+    '<div class="seg" role="group" aria-label="Reading mode"><button id="m-read" aria-pressed="true" type="button">Read</button><button id="m-pres" aria-pressed="false" type="button">Present</button></div></div>');
+  var parent = active && active.closest("ul.sidebar-section");   /* the chapter, or the book if there isn't one */
+  parent = parent && parent.parentNode.querySelector("a");
+  main.querySelector(".crumb span").textContent = text(isPage(parent) ? parent : sidebar.querySelector(".sidebar-title a"));
+  main.querySelector(".crumb b").textContent = text(active);
+  body.insertAdjacentHTML("beforeend",
+    '<div class="pbar"><button class="ib" id="p-prev" aria-label="Previous slide" type="button">←</button><div class="trk"><i id="p-fill"></i></div><span id="p-count"></span><button class="ib" id="p-next" aria-label="Next slide" type="button">→</button><button class="ib" id="p-full" aria-label="Full screen" title="Full screen" type="button">⛶</button></div>');
+
+  /* --- headings of the current page, in the sidebar --- */
+  var links = [];
+  if (active && sections.length) {
+    var ul = document.createElement("ul");
+    ul.className = "sub-toc";
+    sections.forEach(function (s) {
+      var a = document.createElement("a");
+      a.href = "#" + s.id;
+      a.textContent = text(s.querySelector("h2"));
+      ul.appendChild(document.createElement("li")).appendChild(a);
+      links.push(a);
+    });
+    active.closest(".sidebar-item-container").after(ul);
+  }
+  function mark(i) { links.forEach(function (a, k) { a.classList.toggle("on", k === i); }); }
+  if (active) active.scrollIntoView({ block: "nearest" });
+
+  /* --- present mode --- */
+  /* text has the same size on every slide, in proportion to the window (--window).
+     If a slide is too full, its pictures shrink first, down to a third of the window (--picture),
+     then its text (--fit). Headings never change. */
+  function fit() {
+    if (!body.classList.contains("present")) return;
+    var page = document.documentElement, slide = slides[idx].el, code = [].slice.call(slide.querySelectorAll("pre:not(.sk-top-container pre), div.sourceCode"));
+    function set(name, value) { slide.style.setProperty(name, value); }
+    function fits() {
+      return page.scrollHeight <= window.innerHeight && page.scrollWidth <= window.innerWidth &&
+        code.every(function (c) { return c.scrollWidth <= c.clientWidth + 1; });
+    }
+    function largest(name, low, high) {   /* the largest value that fits; low if none does */
+      set(name, high);
+      if (fits()) return;
+      for (var i = 0; i < 8; i++) {
+        var mid = (low + high) / 2;
+        set(name, mid);
+        if (fits()) low = mid; else high = mid;
+      }
+      set(name, low);
+    }
+    set("--window", Math.min(Math.max(window.innerWidth / 1280, 0.7), window.innerHeight / 720));
+    set("--fit", 1);
+    largest("--picture", 0.33, 0.75);
+    largest("--fit", 0.1, 1);
+  }
+  /* anything that can change a slide's size: the window, fonts, images, opening "Show the code" */
+  window.addEventListener("resize", fit);
+  main.addEventListener("toggle", fit, true);
+  main.addEventListener("load", fit, true);
+  if (document.fonts) document.fonts.addEventListener("loadingdone", fit);
+
+  function show(n) {
+    idx = Math.max(0, Math.min(slides.length - 1, n));
+    main.querySelectorAll(".cur, .off, .continued").forEach(function (el) { el.classList.remove("cur", "off", "continued"); });
+    var slide = slides[idx];
+    slide.el.classList.add("cur");
+    slide.el.classList.toggle("continued", slide.continued);
+    slide.hide.forEach(function (el) { el.classList.add("off"); });
+    $("p-fill").style.width = ((idx + 1) / slides.length * 100) + "%";
+    $("p-count").textContent = (idx + 1) + " / " + slides.length;
+    fit();
+    window.scrollTo(0, 0);
+  }
+  function present(on) {
+    body.classList.toggle("present", on);
+    $("m-read").setAttribute("aria-pressed", String(!on));
+    $("m-pres").setAttribute("aria-pressed", String(on));
+    if (on) show(idx);
+    if (!on && document.fullscreenElement) document.exitFullscreen();
+  }
+  $("m-read").onclick = function () { present(false); };
+  $("m-pres").onclick = function () { present(true); };
+  $("sb-toggle").onclick = function () { body.classList.toggle("sb-closed"); };
+  /* next or previous slide. At either end of the page, carry on with the slides of the page next to it */
+  function go(step) {
+    if (slides[idx + step]) { show(idx + step); return; }
+    var link = document.querySelector(step > 0 ? ".nav-page-next a" : ".nav-page-previous a");
+    if (!link) return;
+    try { sessionStorage.setItem("slides", step > 0 ? "first" : "last"); } catch (e) {}
+    window.location.href = link.href;
+  }
+  try {
+    var from = sessionStorage.getItem("slides");
+    sessionStorage.removeItem("slides");
+    if (from) { idx = from === "last" ? slides.length - 1 : 0; present(true); }
+  } catch (e) {}
+  $("p-prev").onclick = function () { go(-1); };
+  $("p-next").onclick = function () { go(1); };
+  if (document.fullscreenEnabled) {
+    $("p-full").onclick = function () {
+      if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+    };
+  } else $("p-full").remove();
+  document.addEventListener("keydown", function (e) {
+    if (!body.classList.contains("present")) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(1); }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(-1); }
+    if (e.key === "Escape") present(false);
+  });
+
+  /* --- highlight the heading being read --- */
+  var reading = new IntersectionObserver(function (entries) {
+    if (body.classList.contains("present")) return;
+    entries.forEach(function (en) { if (en.isIntersecting) mark(sections.indexOf(en.target)); });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  sections.forEach(function (s) { reading.observe(s); });
+
+  /* --- completion dots: a page is done once its end has been on screen, and a chapter once all
+         its pages are. Saved in this browser only, by page address. --- */
+  var done = JSON.parse(store.get("done") || "{}");
+  function isDone(a) {
+    var li = a.closest("li");
+    return li.matches(".sidebar-item-section") ? children(li).every(function (p) { return isDone(p.querySelector("a")); }) : !!done[a.pathname];
+  }
+  function paint(a) {
+    var dot = a.querySelector(".dot") || a.appendChild(document.createElement("i"));
+    dot.className = "dot" + (isDone(a) ? " done" : "");
+    dot.title = isDone(a) ? "Completed" : "Not completed yet";
+  }
+  pages.slice(1).forEach(paint);   /* all but the home page */
+  document.addEventListener("DOMContentLoaded", function () {   /* the previous/next links come after this script */
+    document.querySelectorAll(".nav-page a").forEach(function (a) {
+      var n = numbers[address(a)], label = a.querySelector(".nav-page-text");
+      if (!n) return;
+      if (!label.querySelector(".chapter-number")) label.insertAdjacentHTML("afterbegin", '<span class="chapter-number"></span>&nbsp; ');
+      setNumber(label.querySelector(".chapter-number"), n);
+    });
+    var end = document.querySelector("nav.page-navigation");
+    if (end && active) {
+      new IntersectionObserver(function (entries, o) {
+        if (!entries.some(function (en) { return en.isIntersecting; })) return;
+        done[active.pathname] = 1;
+        store.set("done", JSON.stringify(done));
+        pages.slice(1).forEach(paint);
+        o.disconnect();
+      }).observe(end);
+    }
+  });
+
+  /* --- "Comfortable reading" switch --- */
+  sidebar.querySelector(".sidebar-menu-container").insertAdjacentHTML("beforeend",
+    '<div class="form-check form-switch dys-switch" title="Softer, light stone page, which some readers find easier on the eyes">' +
+    '<input class="form-check-input" type="checkbox" role="switch" id="dys-toggle">' +
+    '<label class="form-check-label" for="dys-toggle">Comfortable reading</label></div>');
+  var dys = $("dys-toggle");
+  function comfortable(on) { body.classList.toggle("dys", on); dys.checked = on; store.set("dys", on ? "1" : "0"); }
+  dys.addEventListener("change", function () { comfortable(dys.checked); });
+  if (store.get("dys") === "1") comfortable(true);
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../chapters/case-studies/index.html" class="pagination-link" aria-label="Case studies">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Case studies</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../chapters/case-studies/house-prices.html" class="pagination-link" aria-label="Logistic regression: house prices">
+        <span class="nav-page-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Logistic regression: house prices</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
