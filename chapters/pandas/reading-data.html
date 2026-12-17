@@ -602,7 +602,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="reading-our-first-file" class="level2" data-number="24.1">
 <h2 data-number="24.1" class="anchored" data-anchor-id="reading-our-first-file"><span class="header-section-number">24.1</span> Reading our first file</h2>
 <p>You can get access to Pandas by importing the <code>pandas</code> module. By convention, it is imported as <code>pd</code>:</p>
-<div id="a7eb3843" class="cell" data-execution_count="2">
+<div id="00b0f480" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>We can use the pandas function <code>read_csv()</code> to read a file and convert it to a <code>DataFrame</code>. Full documentation for this function can be found <a href="https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_csv.html">here</a>.</p>
@@ -668,15 +668,12 @@ If you have difficulty downloading and extracting the zip file
 </div>
 </div>
 <p>Now we can call</p>
-<div id="d768475c" class="cell" data-execution_count="3">
+<div id="0e2b3e78" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>rain <span class="op">=</span> pd.read_csv(<span class="st">"./data/rain.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>This gives us the data from the file as a type of object called a <code>DataFrame</code>. This is the core of Pandas and we will be exploring many of the things that it can do throughout this book.</p>
-<div class="slide-break">
-
-</div>
 <p>We can get Jupyter to display the data by putting the variable name in a cell by itself:</p>
-<div id="efabb983" class="cell" data-execution_count="4">
+<div id="aba3888b" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>rain</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>

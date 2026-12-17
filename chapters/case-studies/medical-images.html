@@ -607,10 +607,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><a href="../../data/mole3.jpg">Picture of mole 3</a></li>
 </ul>
 <p>Let’s start by loading our first image from our directory and examining its features:</p>
-<div class="slide-break">
-
-</div>
-<div id="bd885c09" class="cell" data-execution_count="2">
+<div id="849e2a57" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> skimage <span class="im">import</span> io</span>
@@ -627,7 +624,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 Size is 810000</code></pre>
 </div>
 </div>
-<div id="041d12d3" class="cell" data-execution_count="3">
+<div id="542d0441" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>plt.imshow(img)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
@@ -638,12 +635,9 @@ Size is 810000</code></pre>
 </div>
 </div>
 </div>
-<div class="slide-break">
-
-</div>
 <p>At the moment, the image is in 3 dimensions: 450 (height) x 600 (width) x 3 (colour). Color is 3 corresponding to RGB (red, green, blue). We want to flatten the image to two dimensional array (pixel x colour).</p>
 <p>We then want to put this into a pandas data frame for better plotting and processing. The data frame will have four columns: Red, Green, Blue and Colour - indicating the hex code of the pixel.</p>
-<div id="2375c517" class="cell" data-execution_count="4">
+<div id="f26e478e" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>img <span class="op">=</span> np.array(img, dtype<span class="op">=</span>np.float64) <span class="op">/</span> <span class="dv">255</span>  <span class="co"># Scale values</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>w, h, d <span class="op">=</span> original_shape <span class="op">=</span> <span class="bu">tuple</span>(img.shape)  <span class="co"># Get the current shape</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>img_array <span class="op">=</span> np.reshape(img, (w <span class="op">*</span> h, d))  <span class="co"># Reshape to to 2D</span></span>
@@ -677,15 +671,12 @@ Size is 810000</code></pre>
 <h3 class="anchored" data-anchor-id="exploring-the-data">Exploring the data</h3>
 <p>It is useful to plot the data before running the clustering.</p>
 <p>Since we have a high amount of pixels (810000) running the algorithm may be slow. Therefore we can run it over a small subset of data.</p>
-<div id="435b3467" class="cell" data-execution_count="5">
+<div id="eec5973f" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>pixels_sample <span class="op">=</span> pixels.sample(frac<span class="op">=</span><span class="fl">0.05</span>) <span class="co">#look at 5% of the data</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Since RGB pixels are a 3D dataset, we will plot three 2D plots of the pairs red/green, red/blue and green/blue.</p>
-<div class="slide-break">
-
-</div>
 <p>To make our lives easier, we can define a function plot_colours() which will plot the three pairs of columns against each other. To make the plots visually useful we will also colour each point in the plot with the colour of the pixel it came from using our fourth column, ‘Colour’.</p>
-<div id="6bc4ebfd" class="cell" data-execution_count="6">
+<div id="9c9d0958" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plot_colours(df, c1, c2, c3):</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Given a DataFrame and three column names,</span></span>
@@ -707,20 +698,14 @@ Size is 810000</code></pre>
 </div>
 </div>
 </div>
-<div class="slide-break">
-
-</div>
 <ul>
 <li><strong>The 1st plot</strong>: Red vs green, represents a non-linear relationship between red and green, red increases and green increases at a different rate.</li>
 <li><strong>The 2nd plot</strong>: Red vs blue, a curved upward trend where red values have higher blue values. However, the spread is more eminent at lower levels of red intensity.</li>
 <li><strong>The 3rd plot</strong>: Green vs blue, a curved relationship with strong positive correlation with limited spread. Meaning as green increases blue increases.</li>
 </ul>
 <p>Overall this shows we have a strong correlation between colour channels and the colours are highly dependent as shown by high correlation.</p>
-<div class="slide-break">
-
-</div>
 <p>Sometimes viewing the data in 3D can help since planar projections can lose some nuances of the data. We can display 3D plots using the <code>mplot3d</code> package.</p>
-<div id="3e0ed1c1" class="cell" data-execution_count="7">
+<div id="33a4b9d1" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> mpl_toolkits <span class="im">import</span> mplot3d</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> plt.figure(figsize<span class="op">=</span>(<span class="dv">10</span>,<span class="dv">8</span>))</span>
@@ -744,11 +729,8 @@ Size is 810000</code></pre>
 <section id="assigning-points-to-clusters" class="level3">
 <h3 class="anchored" data-anchor-id="assigning-points-to-clusters">Assigning points to clusters</h3>
 <p>Now we can begin the clustering. We will be using a method called <strong>k-means clustering</strong>. It works by initialising K cluster centres, assigning each data point (pixel in this case) to the nearest centre. It then works through the data set, assigning each pixel and updating the clusters if needed. The process continues until no more updates to the clusters are required.</p>
-<div class="slide-break">
-
-</div>
 <p>We can run the clustering and display our cluster centres using the code below:</p>
-<div id="c9f5ee8e" class="cell" data-execution_count="8">
+<div id="e56aa369" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.cluster <span class="im">import</span> KMeans</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>kmeans <span class="op">=</span> KMeans(n_clusters<span class="op">=</span><span class="dv">5</span>, n_init<span class="op">=</span><span class="st">"auto"</span>).fit(pixels_sample[[<span class="st">"Red"</span>, <span class="st">"Green"</span>, <span class="st">"Blue"</span>]])</span>
@@ -763,18 +745,15 @@ Size is 810000</code></pre>
 </div>
 </div>
 <p>Now we have our clusters which we can use as our representative clusters for the image. We can now go through the original image and assign each pixel to a cluster that it is nearest to.</p>
-<div id="d6a82298" class="cell" data-execution_count="9">
+<div id="d563c147" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> kmeans.predict(pixels[[<span class="st">"Red"</span>, <span class="st">"Green"</span>, <span class="st">"Blue"</span>]])</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>labels</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="8">
-<pre><code>array([1, 1, 1, ..., 3, 3, 3], shape=(270000,), dtype=int32)</code></pre>
+<pre><code>array([0, 0, 0, ..., 3, 3, 3], shape=(270000,), dtype=int32)</code></pre>
 </div>
-</div>
-<div class="slide-break">
-
 </div>
 <p>To quantify these predictions we can plot a bar graph to show how many pixels are in each cluster</p>
-<div id="e569ea1d" class="cell" data-execution_count="10">
+<div id="11b7fd7d" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pandas <span class="im">import</span> DataFrame, Series</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>Series(labels).value_counts(sort<span class="op">=</span><span class="va">False</span>).plot.bar(color<span class="op">=</span>kmeans.cluster_centers_)</span>
@@ -789,14 +768,11 @@ Size is 810000</code></pre>
 </div>
 <p>To assess how well the algorithm has clustered the images, we can plot the clustered pixels next to the original image to observe the differences.</p>
 <p>First we need to convert our clustered pixels back to a 3D array (width x height x colour):</p>
-<div id="245ea0a6" class="cell" data-execution_count="11">
+<div id="51060315" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>reduced <span class="op">=</span> np.array([kmeans.cluster_centers_[p] <span class="cf">for</span> p <span class="kw">in</span> labels]).reshape(original_shape)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div class="slide-break">
-
-</div>
 <p>We can then plot the images next to each other.</p>
-<div id="cfb5d838" class="cell" data-execution_count="12">
+<div id="1537c3bf" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>f, axarr <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, sharex<span class="op">=</span><span class="va">True</span>, sharey<span class="op">=</span><span class="va">True</span>, figsize<span class="op">=</span>(<span class="dv">18</span>, <span class="dv">9</span>))</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>axarr[<span class="dv">0</span>].imshow(img)</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>axarr[<span class="dv">0</span>].set_title(<span class="st">"Original"</span>)</span>
@@ -835,10 +811,7 @@ Optional Exercise
 <h2 data-number="C.2" class="anchored" data-anchor-id="clustering-multiple-images"><span class="header-section-number">C.2</span> Clustering Multiple Images</h2>
 <p>In the next step we are going to use this clustering technique to measure the surface area of dermatological features in a set of 3 images. This could be used as a technique to measure features in a large data set that are hard or tedious to quantify.</p>
 <p>First we need to load and inspect the images in the same way we did in the previous exercise</p>
-<div class="slide-break">
-
-</div>
-<div id="e83ab166" class="cell" data-execution_count="13">
+<div id="45b57156" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> skimage <span class="im">import</span> io</span>
@@ -904,11 +877,8 @@ Image 3 size is 810000</code></pre>
 </div>
 </div>
 </div>
-<div class="slide-break">
-
-</div>
 <p>We also need to flatten them and convert into a pandas data frames</p>
-<div id="90bddb23" class="cell" data-execution_count="14">
+<div id="f8744e1f" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pandas <span class="im">import</span> DataFrame</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib <span class="im">import</span> colors</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -983,9 +953,6 @@ Image 3 size is 810000</code></pre>
 [270000 rows x 4 columns]</code></pre>
 </div>
 </div>
-<div class="slide-break">
-
-</div>
 <div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1011,7 +978,7 @@ Show answer
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="9a141f35" class="cell" data-execution_count="15">
+<div id="581000f7" class="cell" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Set a directory variable name containing images</span></span>
@@ -1066,7 +1033,7 @@ Show answer
 </div>
 </div>
 <p>To run the clustering on a set of images we need to stack the data frames into one. We will add a new column to indicate which image the data came from.</p>
-<div id="64052c38" class="cell" data-execution_count="16">
+<div id="e1b27784" class="cell" data-execution_count="15">
 <div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># First we need to add a new column to our data sets to indicate which image they came from </span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1107,11 +1074,8 @@ Optional Exercise
 <p>Explore the data in the same way as the previous exercise. Do you notice anything from the correlations?</p>
 </div>
 </div>
-<div class="slide-break">
-
-</div>
 <p>We can now run K-means clustering in the same way as before. First by sampling a subset of pixels and assign our cluster centres. In order to compare the size of the dermatological features across the images, we want to measure the pixels that are and aren’t dark space. We could try to use 2 clusters for this.</p>
-<div id="e85e6f56" class="cell" data-execution_count="17">
+<div id="e3215887" class="cell" data-execution_count="16">
 <div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>pixels_sample <span class="op">=</span> pixels.sample(frac<span class="op">=</span><span class="fl">0.05</span>) <span class="co">#look at 5% of the data</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.cluster <span class="im">import</span> KMeans</span>
@@ -1128,45 +1092,39 @@ Optional Exercise
 </div>
 </div>
 <p>We can now run our clustering with our whole data set.</p>
-<div id="03deb698" class="cell" data-execution_count="18">
+<div id="38a9384a" class="cell" data-execution_count="17">
 <div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> kmeans.predict(pixels[[<span class="st">"Red"</span>, <span class="st">"Green"</span>, <span class="st">"Blue"</span>]])</span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>labels</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="17">
-<pre><code>array([0, 0, 0, ..., 0, 0, 0], shape=(810000,), dtype=int32)</code></pre>
+<pre><code>array([1, 1, 1, ..., 1, 1, 1], shape=(810000,), dtype=int32)</code></pre>
 </div>
-</div>
-<div class="slide-break">
-
 </div>
 <p>Now we have used the clustering algorithm to cluster pixels into dark and light areas, we can manipulate our data frame to compare the size of the features in the images.</p>
 <p>First we want to add the clustering array to the pandas data frame</p>
-<div id="1e8fdece" class="cell" data-execution_count="19">
+<div id="f46b580f" class="cell" data-execution_count="18">
 <div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Add the clustering array as a new column </span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>pixels[<span class="st">'cluster'</span>] <span class="op">=</span> labels.tolist()</span>
 <span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pixels)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>             Red     Green      Blue   colour image  cluster
-0       0.949020  0.662745  0.698039  #f2a9b2     1        0
-1       0.964706  0.678431  0.713725  #f6adb6     1        0
-2       0.964706  0.678431  0.713725  #f6adb6     1        0
-3       0.964706  0.686275  0.717647  #f6afb7     1        0
-4       0.968627  0.690196  0.705882  #f7b0b4     1        0
+0       0.949020  0.662745  0.698039  #f2a9b2     1        1
+1       0.964706  0.678431  0.713725  #f6adb6     1        1
+2       0.964706  0.678431  0.713725  #f6adb6     1        1
+3       0.964706  0.686275  0.717647  #f6afb7     1        1
+4       0.968627  0.690196  0.705882  #f7b0b4     1        1
 ...          ...       ...       ...      ...   ...      ...
-809995  0.827451  0.560784  0.525490  #d38f86     3        0
-809996  0.831373  0.564706  0.521569  #d49085     3        0
-809997  0.839216  0.580392  0.525490  #d69486     3        0
-809998  0.839216  0.580392  0.525490  #d69486     3        0
-809999  0.823529  0.576471  0.509804  #d29382     3        0
+809995  0.827451  0.560784  0.525490  #d38f86     3        1
+809996  0.831373  0.564706  0.521569  #d49085     3        1
+809997  0.839216  0.580392  0.525490  #d69486     3        1
+809998  0.839216  0.580392  0.525490  #d69486     3        1
+809999  0.823529  0.576471  0.509804  #d29382     3        1
 
 [810000 rows x 6 columns]</code></pre>
 </div>
 </div>
-<div class="slide-break">
-
-</div>
 <p>We can then plot the amount of dark space for each image</p>
-<div id="9774e05f" class="cell" data-execution_count="20">
+<div id="4bac5560" class="cell" data-execution_count="19">
 <div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Cluster numbers are arbitrary, so find the darkest cluster centre</span></span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>dark_cluster <span class="op">=</span> kmeans.cluster_centers_.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>).argmin()</span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>pixels_fil <span class="op">=</span> pixels[pixels[<span class="st">"cluster"</span>] <span class="op">==</span> dark_cluster]</span>
@@ -1227,13 +1185,10 @@ Data augmentation techniques increase the effectiveness of smaller datasets, vas
 <li><p><em>Mixing images:</em> blending and mixing multiple images.</p></li>
 </ol></li>
 </ul>
-<div class="slide-break">
-
-</div>
 <section id="geometric-transformations" class="level3">
 <h3 class="anchored" data-anchor-id="geometric-transformations">Geometric Transformations</h3>
 <p>Here we will focus on geometric transformations only including: rotating images, flipping and blurring the images.</p>
-<div id="b79a4537" class="cell" data-execution_count="21">
+<div id="28d4eb37" class="cell" data-execution_count="20">
 <div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the necessary libraries</span></span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> skimage</span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -1244,17 +1199,14 @@ Data augmentation techniques increase the effectiveness of smaller datasets, vas
 <span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> skimage <span class="im">import</span> io, transform, filters, exposure</span>
 <span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>matplotlib.rcParams[<span class="st">'font.size'</span>] <span class="op">=</span> <span class="dv">18</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="f0398648" class="cell" data-execution_count="22">
+<div id="a528f8ff" class="cell" data-execution_count="21">
 <div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># We are working with one file at a time for now.</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Read in the image data</span></span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>image <span class="op">=</span> io.imread(<span class="st">"data/mole.jpg"</span>) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div class="slide-break">
-
-</div>
 <section id="rotate-the-image" class="level4">
 <h4 class="anchored" data-anchor-id="rotate-the-image">Rotate the image</h4>
-<div id="fdd1f250" class="cell" data-execution_count="23">
+<div id="c7f40255" class="cell" data-execution_count="22">
 <div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Rotate the image</span></span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>rotated <span class="op">=</span> transform.rotate(image, <span class="dv">90</span>)  <span class="co"># Rotate 90 degrees</span></span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>plt.imshow(rotated)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -1266,13 +1218,10 @@ Data augmentation techniques increase the effectiveness of smaller datasets, vas
 </div>
 </div>
 </div>
-<div class="slide-break">
-
-</div>
 </section>
 <section id="flip-the-image-horizontally" class="level4">
 <h4 class="anchored" data-anchor-id="flip-the-image-horizontally">Flip the image horizontally</h4>
-<div id="1c9c3f3c" class="cell" data-execution_count="24">
+<div id="24b7e4c2" class="cell" data-execution_count="23">
 <div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Flip the image horizontally</span></span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>flipped_h <span class="op">=</span> image[:, ::<span class="op">-</span><span class="dv">1</span>]</span>
 <span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>plt.imshow(flipped_h) </span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -1284,13 +1233,10 @@ Data augmentation techniques increase the effectiveness of smaller datasets, vas
 </div>
 </div>
 </div>
-<div class="slide-break">
-
-</div>
 </section>
 <section id="flip-the-image-vertically" class="level4">
 <h4 class="anchored" data-anchor-id="flip-the-image-vertically">Flip the image vertically</h4>
-<div id="4f7550fb" class="cell" data-execution_count="25">
+<div id="4ca45017" class="cell" data-execution_count="24">
 <div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a>flipped_v <span class="op">=</span> image[::<span class="op">-</span><span class="dv">1</span>, :]  </span>
 <span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>plt.imshow(flipped_v)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
@@ -1301,13 +1247,10 @@ Data augmentation techniques increase the effectiveness of smaller datasets, vas
 </div>
 </div>
 </div>
-<div class="slide-break">
-
-</div>
 </section>
 <section id="blur-the-image" class="level4">
 <h4 class="anchored" data-anchor-id="blur-the-image">Blur the image</h4>
-<div id="0d190e9c" class="cell" data-execution_count="26">
+<div id="131c7b83" class="cell" data-execution_count="25">
 <div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Blur the image</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>blurred <span class="op">=</span> filters.gaussian(image, sigma<span class="op">=</span><span class="dv">2</span>)</span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>plt.imshow(blurred)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -1324,7 +1267,7 @@ Data augmentation techniques increase the effectiveness of smaller datasets, vas
 </section>
 <section id="visualise-all-images-including-the-original-image" class="level2" data-number="C.4">
 <h2 data-number="C.4" class="anchored" data-anchor-id="visualise-all-images-including-the-original-image"><span class="header-section-number">C.4</span> Visualise all images including the original image</h2>
-<div id="2e890784" class="cell" data-execution_count="27">
+<div id="5fa23fbd" class="cell" data-execution_count="26">
 <div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualise the original and modified forms of the image all together</span></span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">5</span>, figsize<span class="op">=</span>(<span class="dv">15</span>, <span class="dv">5</span>))</span>
 <span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>titles <span class="op">=</span> [<span class="st">"Original"</span>, <span class="st">"Rotated"</span>, <span class="st">"Flipped H"</span>, <span class="st">"Flipped V"</span>, <span class="st">"Blurred"</span>]</span>
@@ -1369,7 +1312,7 @@ Show answer
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="1f5cf757" class="cell" data-execution_count="28">
+<div id="cb0be9b1" class="cell" data-execution_count="27">
 <div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> skimage <span class="im">import</span> io, transform, filters</span>

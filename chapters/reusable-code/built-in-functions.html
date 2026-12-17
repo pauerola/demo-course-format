@@ -633,12 +633,12 @@ Show answer
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>To get input from the person running your code, you can use the function <a href="https://docs.python.org/3/library/functions.html#input"><code>input()</code></a>. And to get the length of your variable you can call <a href="https://docs.python.org/3/library/functions.html#len"><code>len()</code></a>.</p>
-<div id="d442480b" class="cell" data-execution_count="2">
+<div id="914c558b" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>my_name <span class="op">=</span> <span class="bu">input</span>(<span class="st">"Please tell me your name: "</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>name_length <span class="op">=</span> <span class="bu">len</span>(my_name)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Hello"</span>, my_name, <span class="st">"your name is"</span>, name_length, <span class="st">"characters long"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="5d4eef30" class="cell" data-execution_count="3">
+<div id="73e7a894" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-stdout">
 <pre><code>Hello Jean your name is 4 characters long</code></pre>
 </div>
@@ -652,16 +652,13 @@ Show answer
 <p>Python has a bunch of built-in <em>data types</em>, the details of these can be found on a page called <a href="https://docs.python.org/3/library/stdtypes.html">Built-in Types</a>. This is the place to check what you can do with a <code>str</code>, an <code>int</code>, a <code>list</code> or a <code>dict</code>. There’s also a few other built-in types you might want to look into in the future such as <code>complex</code>, <code>set</code> and <code>tuple</code>.</p>
 <p>These types being built-in mean that you don’t need to explicitly enable their use and most have core-language syntax to create them.</p>
 <p>For example, the code</p>
-<div id="fa2f60a7" class="cell" data-execution_count="4">
+<div id="c02557c8" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>animal <span class="op">=</span> <span class="st">"horse"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>creates a variable called <code>animal</code> from the string literal <code>"horse"</code> which is of the type <code>str</code>. This data type is built into the language and so the functionality that it has is documented on <a href="https://docs.python.org/3/library/stdtypes.html#text-sequence-type-str">built-in type <code>str</code></a>.</p>
 <p>This means that when we do:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>animal.capitalize()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>it is looking at the data type of the variable <code>animal</code>, seeing that it is a <code>str</code> and then using the <code>capitalize</code> function that’s available for that type to do the work.</p>
-<div class="slide-break">
-
-</div>
 <div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -693,7 +690,7 @@ Show answer
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>You can split any string using the <a href="https://docs.python.org/3/library/stdtypes.html#str.split"><code>str.split</code></a> function. By default it splits on spaces:</p>
-<div id="600d1733" class="cell" data-execution_count="5">
+<div id="e92a7db0" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> <span class="st">"what is your name"</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>s.split()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
@@ -702,21 +699,21 @@ Show answer
 </div>
 <p><strong>Join a list</strong></p>
 <p>You can join a list together by using the <a href="https://docs.python.org/3/library/stdtypes.html#str.join"><code>str.join</code></a> function. Note that in front of the dot you put the string that you want to join <em>with</em>, and you pass the list you want to join <em>together</em> as an argument.</p>
-<div id="e4b3b52e" class="cell" data-execution_count="6">
+<div id="6965d185" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>l <span class="op">=</span> [<span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"c"</span>]</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">"-"</span>.join(l)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <pre><code>'a-b-c'</code></pre>
 </div>
 </div>
-<div id="be5a210c" class="cell" data-execution_count="7">
+<div id="1cd8a93b" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>l <span class="op">=</span> [<span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"c"</span>]</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">":"</span>.join(l)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
 <pre><code>'a:b:c'</code></pre>
 </div>
 </div>
-<div id="a3544405" class="cell" data-execution_count="8">
+<div id="4e4f90e5" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>l <span class="op">=</span> [<span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"c"</span>]</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co">" "</span>.join(l)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="6">

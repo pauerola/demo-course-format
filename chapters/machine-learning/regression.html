@@ -668,7 +668,7 @@ Trainer notes
 </ol>
 <p>As we saw by plotting the data, the relationship between <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> is linear. In scikit-learn, linear regression is available as <a href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html"><code>scikit-learn.linear_model.LinearRegression</code></a>.</p>
 <p>We import the model and create an instance of it. By default the <code>LinearRegression</code> model will fit the y-intercept, but to make that choice clear we explicitly pass <code>fit_intercept=True</code>. <code>fit_intercept</code> is an example of a <em>hyperparameter</em>, which are variables or options in a model which you set up-front rather than letting them be learned from the data.</p>
-<div id="4975b3da" class="cell" data-execution_count="3">
+<div id="99462380" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LinearRegression</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> LinearRegression(fit_intercept<span class="op">=</span><span class="va">True</span>)</span>
@@ -1647,11 +1647,11 @@ forceTheme('sk-container-id-1');</script>
 </ol>
 <p>In our case we only have one feature, <span class="math inline">\(x\)</span>, and 50 data points so it should be in the shape <span class="math inline">\((50, 1)\)</span>. If we just request <code>data["x"]</code> then that will be a 1D array (actually a pandas <code>Series</code>) of shape <span class="math inline">\((50)\)</span> so we must request the data with <code>data[["x"]]</code> (which returns it as a single-column, but still two-dimensional, <code>DataFrame</code>).</p>
 <p>If you’re using pandas to store your data (as we are) then just remember that the first argument should be a <code>DataFrame</code> and the second should be a <code>Series</code>.</p>
-<div id="d50fa9b6" class="cell" data-execution_count="4">
+<div id="df961694" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> data[[<span class="st">"x"</span>]]</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> data[<span class="st">"y"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="41e7a1f5" class="cell" data-execution_count="5">
+<div id="54ce1228" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>model.fit(X, y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <style>.sk-global {
@@ -2699,7 +2699,7 @@ forceTheme('sk-container-id-2');</script>
 <p>We can use this to plot the fit over the original data to compare the result. By getting the predicted <span class="math inline">\(y\)</span> values for the minimum and maximum <span class="math inline">\(x\)</span> values, we can plot a straight line between them to visualise the model.</p>
 <p>The <code>predict()</code> function takes an array of the same shape as the original input data (<span class="math inline">\((N_{samples}, N_{features})\)</span>) so we put our list of <span class="math inline">\(x\)</span> values into a <code>DataFrame</code> before passing it to <code>predict()</code>.</p>
 <p>We then plot the original data in the same way as before and draw the prediction line in the same plot.</p>
-<div id="c34fa6ef" class="cell" data-execution_count="6">
+<div id="26005707" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pred <span class="op">=</span> pd.DataFrame({<span class="st">"x"</span>: [<span class="dv">0</span>, <span class="dv">10</span>]})  <span class="co"># Make a new DataFrame containing the X values</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>pred[<span class="st">"y"</span>] <span class="op">=</span> model.predict(pred)  <span class="co"># Make a prediction and add that data into the table</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>pred</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -2732,10 +2732,7 @@ forceTheme('sk-container-id-2');</script>
 </div>
 </div>
 </div>
-<div class="slide-break">
-
-</div>
-<div id="8a5dd8f3" class="cell" data-execution_count="7">
+<div id="aa0d33fc" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>sns.relplot(data<span class="op">=</span>data, x<span class="op">=</span><span class="st">"x"</span>, y<span class="op">=</span><span class="st">"y"</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>sns.lineplot(data<span class="op">=</span>pred, x<span class="op">=</span><span class="st">"x"</span>, y<span class="op">=</span><span class="st">"y"</span>, c<span class="op">=</span><span class="st">"red"</span>, linestyle<span class="op">=</span><span class="st">":"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -2748,7 +2745,7 @@ forceTheme('sk-container-id-2');</script>
 </div>
 </div>
 <p>As well as plotting the line in a graph, we can also extract the calculated values of the gradient and y-intercept. The gradient is available as a list of values, <code>model.coef_</code>, one for each dimension or feature. The intercept is available as <code>model.intercept_</code>:</p>
-<div id="87d6374c" class="cell" data-execution_count="8">
+<div id="4e366ccb" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">" Model gradient: "</span>, model.coef_[<span class="dv">0</span>])</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Model intercept:"</span>, model.intercept_)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -2758,9 +2755,6 @@ Model intercept: -4.90331072553111</code></pre>
 </div>
 <p>The equation that we have extracted can therefore be represented as:</p>
 <p><span class="math display">\[y = 1.97 x - 4.90\]</span></p>
-<div class="slide-break">
-
-</div>
 <p>The original data was produced (with random wobble applied) from a straight line with gradient <span class="math inline">\(2\)</span> and y-intercept of <span class="math inline">\(-5\)</span>. Our model has managed to predict values very close to the original.</p>
 <div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise">
 <div class="callout-header d-flex align-content-center">
@@ -2790,12 +2784,12 @@ Show answer
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="1f1ad1f6" class="cell" data-execution_count="9">
+<div id="063e96f0" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> pd.read_csv(<span class="st">"./data/linear.csv"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="0a4c2874" class="cell" data-execution_count="10">
+<div id="009d846d" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LinearRegression</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> LinearRegression(fit_intercept<span class="op">=</span><span class="va">False</span>)</span>
@@ -3838,11 +3832,11 @@ function forceTheme(elementId) {
 forceTheme('sk-container-id-3');</script>
 </div>
 </div>
-<div id="83d0b816" class="cell" data-execution_count="11">
+<div id="3e120f29" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>pred <span class="op">=</span> pd.DataFrame({<span class="st">"x"</span>: [<span class="dv">0</span>, <span class="dv">10</span>]})</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>pred[<span class="st">"y"</span>] <span class="op">=</span> model.predict(pred)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="055b435e" class="cell" data-execution_count="12">
+<div id="f6fd2c6b" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>sns.relplot(data<span class="op">=</span>data, x<span class="op">=</span><span class="st">"x"</span>, y<span class="op">=</span><span class="st">"y"</span>)</span>
@@ -3855,7 +3849,7 @@ forceTheme('sk-container-id-3');</script>
 </div>
 </div>
 </div>
-<div id="6a9855e6" class="cell" data-execution_count="13">
+<div id="ff8b913a" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">" Model gradient: "</span>, model.coef_[<span class="dv">0</span>])</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Model intercept:"</span>, model.intercept_)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">

@@ -590,7 +590,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>We have seen how we can take sections of code and make them reusable in different contexts without having to copy and paste the code every time we want to use it in our script. By using functions we give the code block a name and define what it needs in order to do its job.</p>
 <p>Functions are a step in the right direction but they still have the problem that to use functions from one script in another you will have to copy and paste them over. The answer to this is to move the functions to a common location which both scripts can access. The Python solution for this is <em>modules</em>. Just like we used modules from The Python Standard Library earlier, we can create our own modules too.</p>
 <p>Continuing with the example of the <code>ounces_to_grams</code> function from earlier, let’s see how we can use the function in other code, outside of that one script.</p>
-<div id="c0b11267" class="cell" data-execution_count="2">
+<div id="b9892250" class="cell" data-execution_count="1">
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>convert.py</strong></pre>
@@ -609,11 +609,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>The function, <code>ounces_to_grams</code> is the sort of code which is useful in many different situations.</li>
 <li>The code below which <em>uses</em> the function. This is specific code which has been written to solve <em>today’s</em> problem of converting a specific value.</li>
 </ol>
-<div class="slide-break">
-
-</div>
 <p>We will need to create a new file to hold the function. Let’s call it <code>convert.py</code>. Make sure this is in the same directory as your notebook. A <code>.py</code> file is a file containing Python code. Let’s put the function we wrote earlier into that file:</p>
-<div id="506ba1c8" class="cell" data-execution_count="3">
+<div id="c266da81" class="cell" data-execution_count="2">
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>convert.py</strong></pre>
@@ -624,13 +621,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now, we want to try and run our function. Go back to your notebook and make a new code cell.</p>
-<div id="29f8c526" class="cell" data-execution_count="4">
+<div id="00d5dcc4" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>weight_in_grams <span class="op">=</span> ounces_to_grams(<span class="dv">12</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(weight_in_grams, <span class="st">"g"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>You will get an error that it doesn’t know what <code>ounces_to_grams</code> is:</p>
-<div id="f2e00a94" class="cell" data-filename="recipes.py" data-execution_count="6">
+<div id="52f0236a" class="cell" data-filename="recipes.py" data-execution_count="5">
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
 <pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
@@ -643,26 +640,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div class="slide-break">
-
-</div>
 <p>This is because that function is indeed not defined in this script. We need to tell it to load the file which contains the function we want to use, using the <code>import</code> statement:</p>
-<div id="8cf06044" class="cell" data-execution_count="7">
+<div id="51d910ba" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> convert</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>weight_in_grams <span class="op">=</span> convert.ounces_to_grams(<span class="dv">12</span>)</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(weight_in_grams, <span class="st">"g"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="878b8c90" class="cell" data-execution_count="8">
+<div id="219af2b1" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-stdout">
 <pre><code>340.19399999999996 g</code></pre>
 </div>
 </div>
 <p>Here we have done a few things. First, on the first line we have <em>imported</em> our module. This is Python’s way of getting access to code which is inside other modules. You’ll notice that the way we do this is identical to when we were importing modules from the Standard Library (e.g.&nbsp;<code>math</code>) earlier.</p>
-<div class="slide-break">
-
-</div>
 <p>The name of a module is the same as the name of the file but without the <code>.py</code> extension. So, since we saved our <em>file</em> above as <code>convert.py</code>, the name of the <em>module</em> is <code>convert</code>. Then, when calling the function, we need to explicitly state that we’re using the <code>ounces_to_grams</code> function from the <code>convert</code> module using <code>convert.ounces_to_grams</code>.</p>
 <div class="callout callout-style-default callout-warning callout-titled" title="Importing your own modules in notebooks">
 <div class="callout-header d-flex align-content-center">
@@ -680,7 +671,7 @@ Importing your own modules in notebooks
 <li><p><strong>Restart the kernel:</strong> You can do this by clicking the <strong>Restart Kernel</strong> button in your notebook interface (it looks like a refresh button). This will clear everything from memory and reload your module the next time you import it. This will delete all your variables and imports though, so you will need to <strong>re-run any previous cells</strong> to get your environment back to the state it was in.</p></li>
 <li><p><strong>Use notebook magics:</strong> the <code>autoreload</code> extension reloads your modules automatically every time you run a cell:</p></li>
 </ul>
-<div id="d3686d57" class="cell" data-execution_count="9">
+<div id="8cde28b9" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>load_ext autoreload</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>autoreload <span class="dv">2</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -690,9 +681,6 @@ Importing your own modules in notebooks
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(weight_in_grams, <span class="st">"g"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </div>
-</div>
-<div class="slide-break">
-
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Defining aliases">
 <div class="callout-header d-flex align-content-center">
@@ -705,14 +693,14 @@ Defining aliases
 </div>
 <div class="callout-body-container callout-body">
 <p>You can assign an <em>alias</em> to a module, so you don’t need to type the full name every time. In the example above, we could do</p>
-<div id="58e4a7af" class="cell" data-execution_count="10">
+<div id="34b5f6dc" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> convert <span class="im">as</span> c</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>weight_in_grams <span class="op">=</span> c.ounces_to_grams(<span class="dv">12</span>)</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(weight_in_grams, <span class="st">"g"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="79edf219" class="cell" data-execution_count="11">
+<div id="d8129a37" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-stdout">
 <pre><code>340.19399999999996 g</code></pre>
 </div>

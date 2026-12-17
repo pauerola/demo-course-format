@@ -640,23 +640,14 @@ In this section
 <p>Naïvely we might think to compare our model against the same data we used to fit it. However, this is a dangerous thing to do as it encourages you to tweak your model to best fit the data that you have in hand rather than trying to make a model which can predict things about the <em>process which generated</em> your data. Making your model fit your local subset well, at the expense of the global superset is known as <em>overfitting</em>.</p>
 <p>For example, imagine we have a true physical model:</p>
 <p><img src="../../assets/overfit_just_model.svg" class="img-fluid" width="400"></p>
-<div class="slide-break">
-
-</div>
 <p>If we want to understand the underlying model, we can make measurements of it:</p>
 <p><img src="../../assets/overfit_model.svg" class="img-fluid" width="400"></p>
 <p>However, we cannot see the underlying model directly so all that we see is:</p>
 <p><img src="../../assets/overfit_samples.svg" class="img-fluid" width="400"></p>
-<div class="slide-break">
-
-</div>
 <p>We can fit this model with perhaps varying degrees of polynomial. Mathematically, if we increase the degree of polynomial far enough we can fit any function. For example, fitting the data with a 15<sup>th</sup>-order polynomial creates a model which goes through most of the data points but clearly represent the underlying model badly:</p>
 <p><img src="../../assets/overfit_15.svg" class="img-fluid" width="400"></p>
 <p>Here we can <em>see</em> that the model is not doing a good job of representing the underlying function (because we saw it above) but in the real world you do not usually have the underlying model available. In those cases overfitting is harder to see as it just manifests as a “well-performing” model. Seen in isolation, this model looks like it is performing quite well, whereas a 3<sup>rd</sup>-order polynomial looks slightly worse (as fewer of the bumps are accounted for):</p>
 <p><img src="../../assets/overfit_3.svg" class="img-fluid" width="400"></p>
-<div class="slide-break">
-
-</div>
 <p>The simplest solution to overfitting is to fit your model with one subset of data and then assess its quality with another subset. If those two subsets are independent then any specific features in the former which your model might try to overfit to will not be present in the latter and so it will be judged poorly.</p>
 <p><img src="../../assets/overfit_split.svg" class="img-fluid" width="400"></p>
 <p>Bringing up our data from the last section again:</p>
@@ -666,21 +657,15 @@ In this section
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> data[[<span class="st">"x"</span>]]</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> data[<span class="st">"y"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<div class="slide-break">
-
-</div>
 <p>scikit-learn provides a built-in function, <a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html"><code>train_test_split</code></a>, to split your data into a subset of data to fit with and a subset of data to test against:</p>
-<div id="9de7f8bc" class="cell" data-execution_count="3">
+<div id="94c20d3e" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>train_X, test_X, train_y, test_y <span class="op">=</span> train_test_split(X, y, random_state<span class="op">=</span><span class="dv">42</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p><code>train_test_split</code> will split your data randomly and so to get a reproducible “random” split we set the <code>random_state</code> argument.</p>
-<div class="slide-break">
-
-</div>
 <p>To see that <code>train</code> and <code>test</code> are taken from the same distribution let’s plot them:</p>
-<div id="bf34b538" class="cell" data-execution_count="4">
+<div id="e53d8477" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Label the original DataFrame with the test/train split</span></span>
@@ -698,10 +683,7 @@ In this section
 </div>
 </div>
 <p>Now that we have <code>train</code> and <code>test</code> we should only ever pass <code>train</code> to the <code>fit</code> function:</p>
-<div class="slide-break">
-
-</div>
-<div id="849543bf" class="cell" data-execution_count="5">
+<div id="13dd7341" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LinearRegression</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>model <span class="op">=</span> LinearRegression(fit_intercept<span class="op">=</span><span class="va">True</span>)</span>
@@ -1743,7 +1725,7 @@ forceTheme('sk-container-id-1');</script>
 </div>
 </div>
 <p>To find out how good the fit was, we can call the <a href="https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html#scikit-learn.linear_model.LinearRegression.score"><code>score</code></a> method on the model. It is important here that we pass in our <em>test</em> data set as we expect that to provide an independent validation of the model.</p>
-<div id="ef02d0d7" class="cell" data-execution_count="6">
+<div id="1e9f9ac1" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>model.score(test_X, test_y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
 <pre><code>0.9676069631786152</code></pre>
@@ -1752,9 +1734,6 @@ forceTheme('sk-container-id-1');</script>
 <p>A score of <span class="math inline">\(1.0\)</span> is a perfect match and anything less than that is less-well performing. A score of <span class="math inline">\(0.97\)</span> suggests we have a very good model.</p>
 <p>Going back to our example from the start, we can see that when we compare our 3<sup>rd</sup>- and 15<sup>th</sup>-order polynomials against the <em>test data</em>, the 3<sup>rd</sup>-order score will be much better:</p>
 <p><img src="../../assets/overfit_3_15_split.svg" class="img-fluid" width="400"></p>
-<div class="slide-break">
-
-</div>
 <div class="exercise callout callout-style-default callout-note callout-titled" title="Exercise">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1788,7 +1767,7 @@ Show answer
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="7b7497d0" class="cell" data-execution_count="7">
+<div id="9fe7f072" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.datasets <span class="im">import</span> load_diabetes</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LinearRegression</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1887,7 +1866,7 @@ Show answer
 </div>
 </div>
 </div>
-<div id="9d0c0b76" class="cell" data-execution_count="8">
+<div id="d97e00ab" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>train_X, test_X, train_y, test_y <span class="op">=</span> train_test_split(X, y, random_state<span class="op">=</span><span class="dv">42</span>)</span>
@@ -2930,19 +2909,19 @@ function forceTheme(elementId) {
 forceTheme('sk-container-id-2');</script>
 </div>
 </div>
-<div id="9dce2912" class="cell" data-execution_count="9">
+<div id="29b0cfc2" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>model.score(test_X[[<span class="st">"bmi"</span>]], test_y)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="8">
 <pre><code>0.3172099449537781</code></pre>
 </div>
 </div>
-<div id="089bca8e" class="cell" data-execution_count="10">
+<div id="1f71ef37" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>pred <span class="op">=</span> pd.DataFrame({<span class="st">"bmi"</span>: [X[<span class="st">"bmi"</span>].<span class="bu">min</span>(), X[<span class="st">"bmi"</span>].<span class="bu">max</span>()]})</span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>pred[<span class="st">"y"</span>] <span class="op">=</span> model.predict(pred)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="0151fc22" class="cell" data-execution_count="11">
+<div id="50bdf18e" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>sns.relplot(data<span class="op">=</span>X, x<span class="op">=</span><span class="st">"bmi"</span>, y<span class="op">=</span>y)</span>

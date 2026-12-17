@@ -670,7 +670,7 @@ Question
 </div>
 </div>
 <p>Many of the four measurements are strongly related, so they contain redundant information. <em>Principal Component Analysis</em> (PCA) finds new axes (<em>principal components</em>) that capture as much of the variation as possible. We standardise the measurements, keep the first two components and plot every flower in this new 2D space.</p>
-<div id="3f3644ae" class="cell" data-execution_count="2">
+<div id="2695e562" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
@@ -720,7 +720,7 @@ Question
 </div>
 </div>
 <p><em>k-means</em> splits the data into <span class="math inline">\(k\)</span> groups (<em>clusters</em>) by placing <span class="math inline">\(k\)</span> centres and assigning each flower to its nearest centre. We ask for three clusters and compare them with the real species using the <em>adjusted Rand index</em> (ARI): 1 means a perfect match, 0 a random assignment.</p>
-<div id="5391364c" class="cell" data-execution_count="3">
+<div id="2bcd8b32" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Show the code</summary>
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.cluster <span class="im">import</span> KMeans</span>

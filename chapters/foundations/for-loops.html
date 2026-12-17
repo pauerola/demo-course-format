@@ -589,7 +589,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p>It is possible to make Python repeat certain lines of code using <em>loops</em>. The ability to run a line of code multiple times is the first large step on your road to making your code more <em>structured</em> and <em>reusable</em>.</p>
 <p>Imagine we have three strings in a <code>list</code> that we want to print. We could start by calling <code>print</code> three times to create a program like:</p>
-<div id="cbf455d9" class="cell" data-execution_count="2">
+<div id="6144406e" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>my_words <span class="op">=</span> [<span class="st">"Jean"</span>, <span class="st">"Golding"</span>, <span class="st">"Institute"</span>]</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_words[<span class="dv">0</span>])</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(my_words[<span class="dv">1</span>])</span>
@@ -604,7 +604,7 @@ Institute</code></pre>
 <pre><code>FOR EACH word IN my_words
     DO SOMETHING WITH word    </code></pre>
 <p>We can write a <code>for</code> loop in Python which will perform a task once for each word in our list:</p>
-<div id="443a7eef" class="cell" data-execution_count="3">
+<div id="ff21d132" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>my_words <span class="op">=</span> [<span class="st">"Jean"</span>, <span class="st">"Golding"</span>, <span class="st">"Institute"</span>]</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> word <span class="kw">in</span> my_words:</span>
@@ -616,9 +616,6 @@ Institute</code></pre>
 </div>
 </div>
 <p>Even in this tiny example, we have taken a script that was four lines of code and have reduced it to three lines, and more interestingly the same loop will work no matter how many items there are in the list <code>my_words</code>.</p>
-<div class="slide-break">
-
-</div>
 <p>This maps to real life where you may want, for example, to pay for each item on your shopping list. Another way of saying that could be “for each item on my shopping list, add its price to my total”, or as you would write that in Python:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> item <span class="kw">in</span> shopping_list:</span>
@@ -653,7 +650,7 @@ Show answer
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Adding more items to the list makes the loop go around more times</p>
-<div id="6b307ced" class="cell" data-execution_count="4">
+<div id="70be7e8f" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>my_words <span class="op">=</span> [<span class="st">"Hello"</span>, <span class="st">"Python"</span>, <span class="st">"Goodbye"</span>, <span class="st">"Python"</span>]</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> word <span class="kw">in</span> my_words:</span>
@@ -666,7 +663,7 @@ Python</code></pre>
 </div>
 </div>
 <p>A list with a mixture of data types can be printed without issue</p>
-<div id="aac30d17" class="cell" data-execution_count="5">
+<div id="1e62777c" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>my_words <span class="op">=</span> [<span class="st">"Hello"</span>, <span class="st">"Python"</span>, <span class="dv">404</span>, <span class="st">"Goodbye"</span>, <span class="st">"Python"</span>, <span class="dv">42</span>]</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> word <span class="kw">in</span> my_words:</span>
@@ -681,7 +678,7 @@ Python
 </div>
 </div>
 <p>Looping over an empty list does not print anything</p>
-<div id="ad60383b" class="cell" data-execution_count="6">
+<div id="290bf3ca" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>my_words <span class="op">=</span> []</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> word <span class="kw">in</span> my_words:</span>
@@ -689,9 +686,6 @@ Python
 </div>
 </div>
 </div>
-</div>
-<div class="slide-break">
-
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="`for` statement syntax">
 <div class="callout-header d-flex align-content-center">
@@ -726,11 +720,8 @@ Finally, if we want the loop to actually <em>do</em> something then we need to g
 </pre>
 </div>
 </div>
-<div class="slide-break">
-
-</div>
 <p>If we want to write more code after the end of a loop, we have to make sure that it is <em>not</em> indented. So the below code will print:</p>
-<div id="366fc423" class="cell" data-execution_count="7">
+<div id="c8e63f4a" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>my_words <span class="op">=</span> [<span class="st">"Hello"</span>, <span class="st">"Python"</span>]</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> word <span class="kw">in</span> my_words:</span>
@@ -744,7 +735,7 @@ Python
 </div>
 </div>
 <p>In contrast, the below code will print <code>...Goodbye</code> in each iteration. This is because it was inside the body of the loop since it was indented.</p>
-<div id="514196d3" class="cell" data-execution_count="8">
+<div id="c7ea8447" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>my_words <span class="op">=</span> [<span class="st">"Hello"</span>, <span class="st">"Python"</span>]</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> word <span class="kw">in</span> my_words:</span>
@@ -762,7 +753,7 @@ Python
 <h2 data-number="10.1" class="anchored" data-anchor-id="what-can-we-loop-over"><span class="header-section-number">10.1</span> What can we loop over?</h2>
 <p>A lot of the power of loops comes from being able to put a lot of different types of data.</p>
 <p>Most simply, instead of putting a variable name there, you can put a list directly:</p>
-<div id="1f39235a" class="cell" data-execution_count="9">
+<div id="7bce6c35" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> word <span class="kw">in</span> [<span class="st">"Hello"</span>, <span class="st">"Python"</span>]:</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(word)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -771,7 +762,7 @@ Python</code></pre>
 </div>
 </div>
 <p>As well as lists we can put anything which Python considers <em>iterable</em>. For now we haven’t come across many of those but as we keep learning we’ll discover many more. One that we have already come across is strings: looping over a string will always give you one letter at a time.</p>
-<div id="066b630a" class="cell" data-execution_count="10">
+<div id="8397206f" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>phrase <span class="op">=</span> <span class="st">"Hello Python"</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> letter <span class="kw">in</span> phrase:</span>
@@ -817,7 +808,7 @@ Show answer
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Starting with the same list we used before, each item in the list gets printed on its own line.</p>
-<div id="247d1fcf" class="cell" data-execution_count="11">
+<div id="31d9d97d" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>words <span class="op">=</span> [<span class="st">"Hello"</span>, <span class="st">"Python"</span>]</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> word <span class="kw">in</span> words:</span>
@@ -828,7 +819,7 @@ Python</code></pre>
 </div>
 </div>
 <p>On the contrary, if we loop over a string we see that each character gets printed on its own line.</p>
-<div id="e5a48fe5" class="cell" data-execution_count="12">
+<div id="adcce02a" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>phrase <span class="op">=</span> <span class="st">"Hello Python"</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> letter <span class="kw">in</span> phrase:</span>
@@ -855,7 +846,7 @@ n</code></pre>
 <section id="looping-over-a-range-of-numbers" class="level2" data-number="10.2">
 <h2 data-number="10.2" class="anchored" data-anchor-id="looping-over-a-range-of-numbers"><span class="header-section-number">10.2</span> Looping over a range of numbers</h2>
 <p>There’s a built in function in Python called <code>range</code> which provides you with numbers (integers) in a range. If you put in a number as an argument, it will give you integers, starting from zero and going up to, <em>but not including</em>, the number you gave as an argument. We can put this call to the <code>range</code> function directly into our loop as the object to loop over and it will print:</p>
-<div id="439462ae" class="cell" data-execution_count="13">
+<div id="af3acb83" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> number <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(number)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -867,7 +858,7 @@ n</code></pre>
 </div>
 </div>
 <p>The <code>range</code> function can also be given two arguments, in which case, the first argument is the number to start counting from and the second argument is used as above:</p>
-<div id="b1f5f863" class="cell" data-execution_count="14">
+<div id="549d185f" class="cell" data-execution_count="13">
 <div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> number <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>, <span class="dv">13</span>):</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(number)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -880,7 +871,7 @@ n</code></pre>
 <section id="looping-over-dictionaries" class="level2" data-number="10.3">
 <h2 data-number="10.3" class="anchored" data-anchor-id="looping-over-dictionaries"><span class="header-section-number">10.3</span> Looping over dictionaries</h2>
 <p>Python also allows you to loop over dictionaries. To discover how it works, let’s do the naïve thing first and just see what happens when we loop over a dictionary:</p>
-<div id="bb971811" class="cell" data-execution_count="15">
+<div id="b332c63b" class="cell" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>sounds <span class="op">=</span> {</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cat"</span>: <span class="st">"meow"</span>,</span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dog"</span>: <span class="st">"woof"</span>,</span>
@@ -897,7 +888,7 @@ horse</code></pre>
 </div>
 <p>You will recognise those as the keys from the dictionary. So, it seems that when looping over a dictionary we will be given the <em>keys</em>.</p>
 <p>What if, for example, you wanted to loop over the <em>values</em> instead. Well, there is a method on dictionaries called <code>values</code> which gives you just those so that you can loop over them:</p>
-<div id="da621496" class="cell" data-execution_count="16">
+<div id="b7f2c6c6" class="cell" data-execution_count="15">
 <div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>sounds <span class="op">=</span> {</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cat"</span>: <span class="st">"meow"</span>,</span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dog"</span>: <span class="st">"woof"</span>,</span>
@@ -912,11 +903,8 @@ woof
 neigh</code></pre>
 </div>
 </div>
-<div class="slide-break">
-
-</div>
 <p>If we want to loop over the dictionary and get both the keys <em>and</em> the values, there is a method called <code>items</code>. Since it will be giving us two things in each loop iteration, we give two variable names in the <code>for</code> loop declaration:</p>
-<div id="eb179ae8" class="cell" data-execution_count="17">
+<div id="b645d30c" class="cell" data-execution_count="16">
 <div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>sounds <span class="op">=</span> {</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"cat"</span>: <span class="st">"meow"</span>,</span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"dog"</span>: <span class="st">"woof"</span>,</span>
@@ -957,7 +945,7 @@ Show answer
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="3307ecfd" class="cell" data-execution_count="18">
+<div id="5143555f" class="cell" data-execution_count="17">
 <div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>capital <span class="op">=</span> {</span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"England"</span>: <span class="st">"London"</span>,</span>
 <span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"France"</span> : <span class="st">"Paris"</span>,</span>
