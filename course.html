@@ -85,7 +85,7 @@
 
   /* --- slides longer than MAX_LINES are split between paragraphs, list items, code and output.
          Long boxes and long code are split too. Tables and pictures stay whole. --- */
-  var MAX_LINES = 12, CHARS = 85, PICTURE = 6;   /* characters in a line, and lines that a picture counts as */
+  var MAX_LINES = 20, CHARS = 85, PICTURE = 10;   /* characters in a line, and lines that a picture counts as */
   function lines(el) {
     if (el.matches("script, style, button, .code-with-filename-file, .no-slide, .deeper, .callout-caution")) return 0;
     if (el.matches("pre")) return el.textContent.trim().split("\n").length;
@@ -144,7 +144,7 @@
     var groups = [[]], count = function (g) { return g.reduce(function (sum, u) { return sum + u.lines; }, 0); };
     units.forEach(function (u) {
       var group = groups[groups.length - 1];
-      if (count(group) && u.lines && count(group) + u.lines > MAX_LINES) {
+      if (count(group) > 3 && u.lines && count(group) + u.lines > MAX_LINES) {   /* three lines or fewer never stay alone */
         /* a minor heading, or a line that introduces what comes next, moves with it */
         var last = group[group.length - 1], carry = [];
         if (group.length > 1 && (last.el.matches("h3, h4") || (/:$/.test(text(last.el)) && last.lines + u.lines <= MAX_LINES))) carry.push(group.pop());
@@ -216,22 +216,31 @@
   if (active) active.scrollIntoView({ block: "nearest" });
 
   /* --- present mode --- */
-  /* scale the current slide, up or down, to fill the window without overflowing it:
-     its height, its width and its widest line of code */
+  /* text has the same size on every slide, in proportion to the window (--window).
+     If a slide is too full, its pictures shrink first, down to a third of the window (--picture),
+     then its text (--fit). Headings never change. */
   function fit() {
     if (!body.classList.contains("present")) return;
     var page = document.documentElement, slide = slides[idx].el, code = [].slice.call(slide.querySelectorAll("pre:not(.sk-top-container pre), div.sourceCode"));
-    function fits(scale) {
-      slide.style.setProperty("--scale", scale);
+    function set(name, value) { slide.style.setProperty(name, value); }
+    function fits() {
       return page.scrollHeight <= window.innerHeight && page.scrollWidth <= window.innerWidth &&
         code.every(function (c) { return c.scrollWidth <= c.clientWidth + 1; });
     }
-    var low = 0.1, high = 1.8;
-    for (var i = 0; i < 8; i++) {
-      var mid = (low + high) / 2;
-      if (fits(mid)) low = mid; else high = mid;
+    function largest(name, low, high) {   /* the largest value that fits; low if none does */
+      set(name, high);
+      if (fits()) return;
+      for (var i = 0; i < 8; i++) {
+        var mid = (low + high) / 2;
+        set(name, mid);
+        if (fits()) low = mid; else high = mid;
+      }
+      set(name, low);
     }
-    fits(low);
+    set("--window", Math.min(Math.max(window.innerWidth / 1280, 0.7), window.innerHeight / 720));
+    set("--fit", 1);
+    largest("--picture", 0.33, 0.75);
+    largest("--fit", 0.1, 1);
   }
   /* anything that can change a slide's size: the window, fonts, images, opening "Show the code" */
   window.addEventListener("resize", fit);

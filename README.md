@@ -79,7 +79,7 @@ Start the file with a `#` title. Use `##` for subsections, which are numbered an
 
 ## Controlling the slides
 
-In present mode, the opening of each page is one slide and each `##` heading starts another. A slide with more than 12 lines is split automatically, between paragraphs, list items, code and output. Long boxes and long code are split too, but tables stay whole. A picture counts as 6 lines. To change the limit, edit `MAX_LINES` in `course.html`. "Going deeper" and "Show answer" boxes are hidden. The button at the bottom right switches to full screen. Each slide is scaled to fill the window, so if the text gets too small, split the slide or leave something out.
+In present mode, the opening of each page is one slide and each `##` heading starts another. A slide with more than 20 lines is split automatically, between paragraphs, list items, code and output. Long boxes and long code are split too, but tables stay whole. A picture counts as 10 lines. To change the limit, edit `MAX_LINES` in `course.html`. "Going deeper" and "Show answer" boxes are hidden. The button at the bottom right switches to full screen. Headings and text have the same size on every slide, in proportion to the window. If a slide is too full, its pictures shrink first, then its text. If the text gets too small, split the slide or leave something out.
 
 | To | Write |
 |---|---|

@@ -162,20 +162,25 @@ body.present {
   /* use the full width, with or without the menu */
   #quarto-content.page-columns { display: flow-root; }
   main.content { width: auto; padding-inline: 4vw; }
+  /* --window, --picture and --fit are set in course.html. Sizes are for a 1280 x 720 window */
   .slide {
-    display: none; padding: 32px 0; align-content: center;
-    zoom: var(--scale, 1);   /* set in course.html, so that the slide fits the window */
-    min-height: calc((100vh - 178px) / var(--scale, 1));   /* window minus the top and bottom bars */
+    display: none; padding: 16px 0 72px; font-size: 1.1rem;
+    zoom: calc(var(--window, 1) * var(--fit, 1));
   }
-  .slide.cur { display: grid; }
-  .slide p, .slide li { font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.55; overflow-wrap: anywhere;
-    max-width: calc(75ch / min(var(--scale, 1), 1)); }   /* smaller text gets longer lines, to use the space */
+  .slide.cur { display: block; }
+  /* one size for all text, and a slightly smaller one for code, output and tables */
+  .slide :is(p, li, dt, dd, .callout-body) { font-size: 1em; line-height: 1.5; overflow-wrap: anywhere; }
+  .slide :is(p, li, dd) { max-width: calc(75ch / var(--fit, 1)); }   /* smaller text gets longer lines, to use the space */
+  .slide :is(pre, table) { font-size: .85em; }
+  .slide :is(pre code, table p) { font-size: 1em; }
   .slide pre.sourceCode, .slide pre.sourceCode code { white-space: pre-wrap; }   /* wrap long lines of code */
+  .slide img { max-height: calc(var(--picture, 1) * 100vh / var(--window, 1)); object-fit: contain; object-position: left; }
   .off { display: none !important; }
-  .slide h2, .slide.continued h1.title { font-size: clamp(2rem, 4.4vw, 3.2rem); }
+  /* headings keep their size when the text of a slide shrinks */
+  h1.title { font-size: calc(2.5rem / var(--fit, 1)); }
+  .slide h2, .slide.continued h1.title { font-size: calc(2rem / var(--fit, 1)); }
+  .slide h3 { font-size: calc(1.5rem / var(--fit, 1)); }
   main .slide h2 { margin-top: 0; }
-  .slide h3 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); }
-  h1.title { font-size: clamp(2.6rem, 6vw, 4.4rem); }
   .pbar {
     display: flex; position: fixed; inset: auto 0 0; height: 56px; align-items: center; gap: 14px; z-index: 1030;
     background: var(--page); border-top: 1px solid $line; padding-inline: 16px;
