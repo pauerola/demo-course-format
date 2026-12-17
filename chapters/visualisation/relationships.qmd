@@ -25,9 +25,6 @@ sns.relplot(
 )
 ```
 
-::: slide-break
-:::
-
 By default it creates a scatter plot and uses the column names as axis labels. To set the axis labels to something more useful, you can call `set()` on the object returned by `relplot()`:
 
 ```{python}
@@ -43,9 +40,6 @@ sns.relplot(
 
 In the example above we chose two variables from our table of data and used them as a visual dimension in our plot. We wanted the total bill to be represented as the distance from left-to-right and the tip amount to be represented as the distance from bottom-to-top.
 
-::: slide-break
-:::
-
 seaborn provides a bunch of different dimensions onto which you can map your data:
 
 - `x=`: see above
@@ -54,9 +48,6 @@ seaborn provides a bunch of different dimensions onto which you can map your dat
 - `size=`: vary the size of the marker depending on the value
 - `style=`: use a different marker type (e.g. ▲, ◆, ●, ◼) for the variable. Only makes sense for discrete variables.
 - `row=` and `col=`: for discrete variables, draw a separate subplot along a row or column for each category
-
-::: slide-break
-:::
 
 If you have multiple dimensions to visualise, you can therefore plot up to 7 dimensional data. Here's an example using 5 dimensions for different variables:
 
@@ -74,9 +65,6 @@ sns.relplot(
 )
 ```
 
-::: slide-break
-:::
-
 But this very quickly gets very hard to interpret and understand. It is instead recommended to keep the number of variables plotted at once small and instead use the plotting dimensions redundantly, i.e. using both the marker style and the hue for the same data variable. This can make the plot more accessible when printed in black-and-white or when viewed by someone with colour-blindness:
 
 ```{python}
@@ -91,9 +79,6 @@ sns.relplot(
     ylabel="Tip (£)",
 )
 ```
-
-::: slide-break
-:::
 
 ::: {.callout-note .exercise title="Exercise"}
 - Using the `bill_per_person` and `percent_tip` columns from the previous chapter, plot the relationship between the percentage tip, and the bill per-person.

@@ -20,9 +20,6 @@ census.plot()
 
 From this we can quickly see the missing data showing as gaps in the graph, and also that there are no clearly anomalous entries.
 
-::: slide-break
-:::
-
 If you want to dive deeper into how this graph can be improved visually, see @sec-improving-plots.
 
 ::: {.callout-note .exercise title="Exercise"}

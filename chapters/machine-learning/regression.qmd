@@ -94,9 +94,6 @@ pred["y"] = model.predict(pred)  # Make a prediction and add that data into the 
 pred
 ```
 
-::: slide-break
-:::
-
 ```{python}
 import seaborn as sns
 sns.relplot(data=data, x="x", y="y")
@@ -113,9 +110,6 @@ print("Model intercept:", model.intercept_)
 The equation that we have extracted can therefore be represented as:
 
 $$y = 1.97 x - 4.90$$
-
-::: slide-break
-:::
 
 The original data was produced (with random wobble applied) from a straight line with gradient $2$ and y-intercept of $-5$. Our model has managed to predict values very close to the original.
 

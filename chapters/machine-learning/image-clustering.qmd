@@ -87,9 +87,6 @@ print(f"{img.shape[0]} rows × {img.shape[1]} columns = {img.shape[0] * img.shap
 The shape is (height, width, colour channels): 450 × 600 pixels, each with a red, a green and a blue value.
 :::
 
-::: slide-break
-:::
-
 ::: {.callout-note .exercise title="Task 2 · From image to table (3 min)"}
 1. Reshape the image into a 2D array with one row per pixel and three columns (hint: `img.reshape(-1, 3)`).
 2. Store it in a pandas DataFrame with columns `Red`, `Green` and `Blue`.
@@ -108,9 +105,6 @@ pixels.head()
 ```
 :::
 
-::: slide-break
-:::
-
 ::: {.callout-note .exercise title="Task 3 · Explore the colour space (3 min)"}
 Make a seaborn scatter plot of `Red` against `Green` for the sample, colouring each point with the pixel's own colour (pass `c=pixels_sample.to_numpy()` to `sns.scatterplot`). Can you see groups of colours? How strongly are the channels related?
 :::
@@ -125,9 +119,6 @@ for ax, (a, b) in zip(axs, [("Red", "Green"), ("Red", "Blue"), ("Green", "Blue")
 ```
 
 The channels are strongly correlated: darker pixels are low in all three, and lighter skin pixels are high in all three. Most pixels form a dense band of skin tones, with a tail of darker mole pixels towards the origin.
-:::
-
-::: slide-break
 :::
 
 ::: {.callout-note .exercise title="Task 4 · Cluster the colours (5 min)"}
@@ -160,9 +151,6 @@ for ax, image, title in zip(axs, [img, clustered], ["Original", "5 colours (k-me
 With only 5 colours the image is still easy to recognise: the main dark regions of the mole are preserved, although fine details such as hairs and subtle shading are lost.
 :::
 
-::: slide-break
-:::
-
 ::: {.callout-note .exercise title="Task 5 · How many clusters? (5 min)"}
 1. Fit k-means on the sample for $k$ from 1 to 10 and record `kmeans.inertia_` each time. Plot the inertia against $k$ with `sns.lineplot`. Where is the elbow?
 2. Show the clustered image for $k$ = 2, 4 and 8. What is each value of $k$ good for?
@@ -190,9 +178,6 @@ for ax, k in zip(axs, [2, 4, 8]):
 ```
 
 With $k$ = 2 the image is split into "dark" (mole) and "light" (skin), which is ideal for segmentation. More clusters reproduce the image more faithfully (shading, hairs), which is useful for compression or a detailed description, but no longer gives a single "mole" region.
-:::
-
-::: slide-break
 :::
 
 ::: {.callout-note .exercise title="Task 6 · Measure the moles in several images (7 min)"}

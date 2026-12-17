@@ -3,9 +3,6 @@
 This page contains a number of questions and exercises to give you a chance to practise what you have learned in this chapter.
 You should create a new `.py` Python file for each exercise.
 
-::: slide-break
-:::
-
 ::: {.callout-note .exercise title="Exercise 1"}
 The first exercise is to practice searching the documentation. From the list of modules in the standard library, find one that contains a function to give the current date and time.
 
@@ -50,9 +47,6 @@ time_now = datetime.datetime.now()
 print(time_now.isoformat())
 ```
 
-:::
-
-::: slide-break
 :::
 
 ::: {.callout-note .exercise title="Exercise 2"}
@@ -106,9 +100,6 @@ sentence = "This is a collection of words"
 word = first_word(sentence)
 print(word)
 ```
-:::
-
-::: slide-break
 :::
 
 ::: {.callout-note .exercise title="Exercise 3"}
@@ -183,9 +174,6 @@ print(count2)
 ```
 :::
 
-::: slide-break
-:::
-
 ::: {.callout-note .exercise title="Exercise 4"}
 For this exercise, you should write a function which can find references, like `[4]`, in some text.
 
@@ -256,9 +244,6 @@ references = find_references(example_text)
 print(references)
 ```
 
-:::
-
-::: slide-break
 :::
 
 ::: {.callout-note .exercise title="Exercise 5"}

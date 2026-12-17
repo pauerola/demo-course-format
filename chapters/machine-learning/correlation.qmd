@@ -8,9 +8,6 @@ Correlation is usually taught as being the degree to which two variables are *li
 
 However, correlation is a much broader idea than that and when doing machine learning, it's worth understanding the bigger picture. At its core, correlation is a measure of how *related* two data sets are. The way I like to think of it is, if I know the value of one of the two variables, how much information do I have about the value of the other.
 
-::: slide-break
-:::
-
 To highlight this, consider the following two variables, $x$ and $y$:
 
 ![](/assets/quadratic.svg){width=400}
@@ -36,9 +33,6 @@ housing.head()
 ```
 
 It has a row for each census block and a column for each feature, e.g. "median income of the block", "average house age of the block" etc.
-
-::: slide-break
-:::
 
 To get the linear correlation between all these features, we call the `corr()` method on the `DataFrame`:
 
@@ -160,9 +154,6 @@ The top-right triangle of the plot is a repeat of the bottom-left triangle, just
 
 The square boxes along the diagonal from the top-left to the bottom-right are those intersections of a variable with itself and so are used, not to show correlation, but to show the distribution of values of each single variable as a histogram.
 
-::: slide-break
-:::
-
 ```{python}
 from pandas.plotting import scatter_matrix
 
@@ -174,9 +165,6 @@ In general, when calculating a regression, you want your features to be as uncor
 In some cases this is not a problem as adding one extra variable does not slow down or harm the algorithm used but some methods benefit from choosing carefully the parameters which are being fitted over.
 
 It's also possible in some cases to transform the data in some way to reduce the correlation between variables. One example of a method which does this is principal component analysis (PCA).
-
-::: slide-break
-:::
 
 On the other hand, you *do* want correlation between $X$ and $y$ as if there is no mutual information then there is no predictive power.
 

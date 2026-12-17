@@ -18,9 +18,6 @@ Congratulations, you’ve just written and executed your very first Python code!
 
 Python has special integration with Jupyter Notebooks and so can display output directly into the page. For example `pandas` will format tables of data nicely and `matplotlib` will embed graphs directly. Try copying the below code into a new cell and run it (**we don't expect you to understand it**):
 
-::: slide-break
-:::
-
 ```{python}
 import pandas as pd
 temp = pd.DataFrame(

@@ -37,9 +37,6 @@ Note that we have seen two examples of places where dot `.` is used when calling
 1. calling a method on a variable like with `my_list.append()` or `my_string.split()`,
 2. calling a function from an imported module like `math.sqrt()`.
 
-::: slide-break
-:::
-
 In both these cases the dot is doing a very similar job. It's saying "look inside the thing on the left of the dot for a thing called ...". In some cases, it's looking inside a data type, and in other it's looking inside a module.
 
 ::: {.callout-note .exercise title="Exercise"}

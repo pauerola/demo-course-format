@@ -90,9 +90,6 @@ To train the dataset, first we need to split it into two parts: training dataset
 
 We can do so by using `train_test_split` and defining the size of test dataset as well as the random state to shuffle the dataset.
 
-::: slide-break
-:::
-
 ```{python}
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
 
@@ -112,9 +109,6 @@ plt.show()
 ```
 
 To verify if the training and testing data were split correctly ($75:25$ ratio), you can check if $143$ is $25\%$ of $569$.
-
-::: slide-break
-:::
 
 Another approach to understand the relationship between features and tumour classifications (malignant vs. benign) is to visualise the means of each feature across both classes.
 

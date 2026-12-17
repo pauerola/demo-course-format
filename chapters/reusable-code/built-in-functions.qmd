@@ -80,9 +80,6 @@ animal.capitalize()
 
 it is looking at the data type of the variable `animal`, seeing that it is a `str` and then using the `capitalize` function that's available for that type to do the work.
 
-::: slide-break
-:::
-
 ::: {.callout-note .exercise title="Exercise"}
 Have a look at the documentation page for the [functions that you can call on strings](https://docs.python.org/3/library/stdtypes.html#string-methods).
 

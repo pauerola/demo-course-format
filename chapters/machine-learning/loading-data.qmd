@@ -48,9 +48,6 @@ In this case we have one single $x$ column but in a more complicated data set we
 
 Our $y$ column is the thing that we are going to create a model to predict the value of. The $y$ column of the input data is often called the *label* or the *target*.
 
-::: slide-break
-:::
-
 Let's check how many rows we have:
 
 ```{python}
@@ -65,9 +62,6 @@ Tidy data is data where:
 - Each variable is a column;  each column is a variable.
 - Each observation is a row;  each row is an observation.
 - Each value is a cell;  each cell is a single value.
-:::
-
-::: slide-break
 :::
 
 Let's have a look at what the data looks like when plotted:

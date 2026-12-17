@@ -39,9 +39,6 @@ tips = pd.read_csv("./data/tips.csv")
 
 Before diving in, it's worth thinking about what kinds of plots we can do and what kind of information we want to show. When communicating your results to an audience you should consider the story you are trying to tell. Not story in the "fiction" sense but story in the "narrative" sense. Visualisations should be used to discover and back up conclusions and so the choice of what you show, as well as the choice of what you don't is important.
 
-::: slide-break
-:::
-
 There are three major kinds of visualisation that you may want to use:
 
 Plotting <em>relationships between</em> variables in the data set

@@ -33,9 +33,6 @@ A package manager is a tool that helps you install, update, and manage software 
 
 ### Install `uv`
 
-::: slide-break
-:::
-
 Package manager installation should only need to be done **once** on your computer. If you encounter any issues, see [here](https://docs.astral.sh/uv/getting-started/installation/) for more installation methods to try.
 
 ::: {.panel-tabset}
@@ -75,9 +72,6 @@ To set up your Python environment, you need to be in your project directory. Fol
 1. Open your terminal.
 2. Create or navigate to your project directory.
 
-::: slide-break
-:::
-
 ### Create a Virtual Environment
 
 Enter the following command to create a minimal virtual environment:
@@ -110,9 +104,6 @@ Now you can open JupyterLab with:
 ```bash
 uv run jupyter lab
 ```
-
-::: slide-break
-:::
 
 This will take some time, and you will see text being
 printed in the terminal. Once JupyterLab is running, a browser

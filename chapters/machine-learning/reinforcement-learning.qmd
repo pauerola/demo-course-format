@@ -20,9 +20,6 @@ A botanist wants to identify iris flowers while taking as few measurements as po
 
 Each **episode** is one hidden flower. The **state** is the set of measurements taken so far (each described as small, medium or large). The **actions** are to measure one of the four features (reward −1) or to name a species (+10 if correct, −10 if wrong). The agent is never told which measurement is most useful or what the correct species is; it only receives rewards. It learns with *Q-learning*, keeping a table $Q(\text{state}, \text{action})$ of the total reward it expects, and updating it after every step.
 
-::: slide-break
-:::
-
 ```{python}
 #| code-fold: true
 #| code-summary: "Show the code"

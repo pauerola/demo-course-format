@@ -29,9 +29,6 @@ X = data[["x1", "x2"]]
 y = data["y"]
 ```
 
-::: slide-break
-:::
-
 ```{python}
 #| echo: false
 import pandas as pd
@@ -60,9 +57,6 @@ The `GridSearchCV` constructor takes two things:
  1. the model that we want to explore,
  2. a dictionary containing the hyper-parameter values we want to test.
 
-::: slide-break
-:::
-
 In this case, we are asking it to try every value of `n_neighbors` from 1 to 174 and it will use the training data to choose the best value.
 
 ```{python}
@@ -76,18 +70,12 @@ model = GridSearchCV(KNeighborsClassifier(), hyperparameters)
 model.fit(train_X, train_y)
 ```
 
-::: slide-break
-:::
-
 The best way to visualise the data is to plot it. We can do this by grabbing the `cv_results_` attribute of `GridSearchCV` and plotting the `mean_test_score` against the value of `n_neighbors`. `GridSearchCV` will run each experiment multiple times with different splits of training and validation data to provide some measure of uncertainty of the score:
 
 ```{python}
 cv_results = pd.DataFrame(model.cv_results_)
 cv_results.plot.scatter("param_n_neighbors", "mean_test_score", yerr="std_test_score", figsize=(10,8))
 ```
-
-::: slide-break
-:::
 
 One thing that `GridSearchCV` does, once it has scanned through all the parameters, is do a final fit using the whole training data set using the best hyperparameters from the search. This allows you to use the `GridSearchCV` object `model` as if it were a `KNeighborsClassifier` object.
 
@@ -108,9 +96,6 @@ new_X = pd.DataFrame({
 
 model.predict(new_X)
 ```
-
-::: slide-break
-:::
 
 or measure its performance against the test data set:
 

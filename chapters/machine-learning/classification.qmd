@@ -31,9 +31,6 @@ import pandas as pd
 data = pd.read_csv("https://bristol-training.github.io/data-analysis-python-2/data/moons.csv")
 ```
 
-::: slide-break
-:::
-
 ```{python}
 #| echo: false
 import pandas as pd
@@ -54,9 +51,6 @@ import seaborn as sns
 
 sns.scatterplot(data=data, x="x1", y="x2", hue="y", palette="Dark2")
 ```
-
-::: slide-break
-:::
 
 We can grab out the features and target parts now to use in scikit-learn shortly:
 
@@ -86,9 +80,6 @@ model = KNeighborsClassifier(n_neighbors=5)
 model.fit(train_X, train_y)
 ```
 
-::: slide-break
-:::
-
 At this point, our `model` is ready to use. I'll point out one important difference between k-NN and other algorithms and that is how it stores the information you have given it.
 
 Thinking back to the example of the linear regression from earlier, in that case we gave the model some data (50 $x$,$y$ values) and based on those it calculated two parameters of interest, the gradient and the y-intercept. No matter how many training examples we give it, it will always generalise those data down to two parameters.
@@ -106,9 +97,6 @@ model.score(test_X, test_y)
 That looks like a very good score indeed. Is that believable or do you think we've done something wrong?
 
 Let's take a look at the distribution of predictions compared to the input data.
-
-::: slide-break
-:::
 
 We'll use a built-in function from sklearn called `DecisionBoundaryDisplay.from_estimator` to plot the predictions of the model, compared to the input data.:
 

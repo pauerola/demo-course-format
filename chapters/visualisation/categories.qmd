@@ -23,9 +23,6 @@ sns.catplot(
 )
 ```
 
-::: slide-break
-:::
-
 While the day of week is a categorical variable, it also has an understood common ordering to it where we would expect the days to presented in that order. We can specify the ordering with the `order` parameter:
 
 ```{python}
@@ -36,9 +33,6 @@ sns.catplot(
     order=["Thur", "Fri", "Sat", "Sun"],
 )
 ```
-
-::: slide-break
-:::
 
 This is showing that it seems like Thursday and Friday have a slightly lower average that the other days. The default "strip plot" is good because it doesn't summarise the data too much, but when looking for averages something like a box plot might be better. Pass the argument `kind="box"` to do this:
 

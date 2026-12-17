@@ -23,9 +23,6 @@ The first thing that you usually want to be able to do is to pull apart the over
 
 When using `list`s and `dict`s in Python, the square-bracket syntax was used to fetch an item from the container. In Pandas we can use the same syntax but it's a much more powerful tool.
 
-::: slide-break
-:::
-
 If you pass a single string to the square brackets of a `DataFrame` it will return to you just that one column:
 
 ```{python}
@@ -44,9 +41,6 @@ tips[["total_bill", "tip"]]
 Note that the outer square brackets are saying "I'm selecting data" and the inner square brackets are saying "I'm giving you a `list` of column names".
 :::
 
-::: slide-break
-:::
-
 In this case it gives you back another `DataFrame`, just with only the required columns present.
 
 ### Getting rows
@@ -62,9 +56,6 @@ If you want to grab a single value from the table, you can follow the row label 
 ```{python}
 tips.loc[2, "total_bill"]
 ```
-
-::: slide-break
-:::
 
 ::: {.callout-note .exercise title="Exercise"}
 The `size` column in the data is the number of people in the dining party. Extract this column from the DataFrame.
@@ -94,9 +85,6 @@ tips["total_bill"].sum()
 tips["total_bill"].mean()
 ```
 
-::: slide-break
-:::
-
 You can see a list of all the possible functions you can call in the [documentation for `Series`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.Series.html). So for example, you can also ask for the maximum value from a column with the `max()` method. 
 
 ```{python}
@@ -110,9 +98,6 @@ tips["total_bill"].idxmax()
 ```
 
 So we know that the maximum bill was found in the row with the label `170`.
-
-::: slide-break
-:::
 
 You can then use this information with the `.loc` attribute to get the rest of the information for that row:
 
@@ -173,9 +158,6 @@ Of course, if we want the tip *percentage* so we need to multiply the value by 1
 ```{python}
 (tips["tip"] / tips["total_bill"])*100
 ```
-
-::: slide-break
-:::
 
 It can get messy and hard-to-read doing too many things on one line, so it's a good idea to split each part of your calculation onto its own line, giving each step its own variable name along the way.
 

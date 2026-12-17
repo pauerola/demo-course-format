@@ -52,9 +52,6 @@ def <b style="color:darkred">ounces_to_grams</b>(weight):
     return new_weight
 </pre>
 
-::: slide-break
-:::
-
 Function definitions must then be followed by a pair of round brackets. This is a similar syntax to that used when *calling* a function and giving it arguments but here we're just defining it. Between those brackets go the names of the parameters we want the function to accept (can be zero or more parameters). Here we are defining one:
 
 <pre>
@@ -116,9 +113,6 @@ weight_in_grams = ounces_to_grams(weight_in_ounces)
 print(weight_in_grams, "g")
 ```
 
-::: slide-break
-:::
-
 Note that we can also pass the values to the function directly, e.g. type:
 
 ```{python}
@@ -161,9 +155,6 @@ doubled = double(my_num)
 
 print(doubled)
 ```
-:::
-
-::: slide-break
 :::
 
 ::: {.callout-note .exercise title="Exercise"}

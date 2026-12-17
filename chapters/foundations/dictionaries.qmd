@@ -16,9 +16,6 @@ What we did here was create a dictionary on the first line. A dictionary is crea
 
 On the next line we access the data in the dictionary `sounds`. Again, like lists we use the square brackets to ask questions of our data. In this case we're asking the dictionary to give us the value associated with the key `"cat"` and so it will return to us `"meow"`.
 
-::: slide-break
-:::
-
 Since dictionaries can be quite large and it can sometimes be hard to see which parts are keys and which are values, it is possible to write dictionaries over multiple lines, one line per key-value item:
 
 ```{python}

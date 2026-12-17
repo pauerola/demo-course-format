@@ -25,9 +25,6 @@ df["species"] = iris.target_names[df["target"]]
 df.drop(columns="target").sample(5, random_state=1)
 ```
 
-::: slide-break
-:::
-
 Each **row** is an *instance* (one flower). The four measurements are the **features** ($X$), and the species is the **label** ($y$) that we may want to predict.
 
 ```{python}

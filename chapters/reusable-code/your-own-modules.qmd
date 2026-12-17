@@ -23,9 +23,6 @@ There are two main categories of code in this file:
 1. The function, `ounces_to_grams` is the sort of code which is useful in many different situations.
 2. The code below which *uses* the function. This is specific code which has been written to solve *today's* problem of converting a specific value.
 
-::: slide-break
-:::
-
 We will need to create a new file to hold the function. Let's call it `convert.py`. Make
 sure this is in the same directory as your notebook. A `.py` file is a file containing
 Python code. Let's put the function we wrote earlier into that file:
@@ -63,9 +60,6 @@ weight_in_grams = ounces_to_grams(12)
 print(weight_in_grams, "g")
 ```
 
-::: slide-break
-:::
-
 This is because that function is indeed not defined in this script. We need to tell it to load the file which contains the function we want to use, using the `import` statement:
 
 ```{python}
@@ -91,9 +85,6 @@ print(weight_in_grams, "g")
 
 Here we have done a few things. First, on the first line we have *imported* our module. This is Python's way of getting access to code which is inside other modules. You'll notice that the way we do this is identical to when we were importing modules from the Standard Library (e.g. `math`) earlier.
 
-::: slide-break
-:::
-
 The name of a module is the same as the name of the file but without the `.py` extension. So, since we saved our *file* above as `convert.py`, the name of the *module* is `convert`. Then, when calling the function, we need to explicitly state that we're using the `ounces_to_grams` function from the `convert` module using `convert.ounces_to_grams`.
 
 ::: {.callout-warning title="Importing your own modules in notebooks"}
@@ -116,9 +107,6 @@ weight_in_grams = convert.ounces_to_grams(12)
 print(weight_in_grams, "g")
 ```
 
-:::
-
-::: slide-break
 :::
 
 ::: {.callout-tip title="Defining aliases"}

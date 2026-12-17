@@ -33,9 +33,6 @@ print(iris.keys())
 
 ### Plot of pairs of features of the Iris dataset
 
-::: slide-break
-:::
-
 Let's first explore the relationships between the features of the Iris dataset by plotting pairwise scatter plots. This helps us visually assess the distribution of the data and the potential for dimensionality reduction before applying PCA.
 
 ```{python}
@@ -54,17 +51,11 @@ The diagonal of the plot shows the distribution of each feature. We observe that
 
 ### Plot a PCA representation
 
-::: slide-break
-:::
-
 Now that we’ve seen the original feature relationships, let’s reduce the dimensionality of the dataset using PCA.
 
 We’ll apply PCA to the Iris dataset and project the data onto its first three principal components.
 
 This 3D scatter plot allows us to visualize how well the three Iris species can be separated in the reduced space.
-
-::: slide-break
-:::
 
 ```{python}
 import matplotlib.pyplot as plt
@@ -107,9 +98,6 @@ ax.add_artist(legend1)
 
 plt.show()
 ```
-
-::: slide-break
-:::
 
 PCA will create 3 new features that are a linear combination of the 4 original
 features. In addition, this transformation maximizes the variance. With this

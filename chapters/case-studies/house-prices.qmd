@@ -43,9 +43,6 @@ from sklearn.metrics import accuracy_score, confusion_matrix, ConfusionMatrixDis
 ### What Are We Doing Here?
 We’re starting by loading the California Housing dataset, which tells us about small areas in California (not individual houses, but regions called "block groups"). We’ll peek at the data, set up our prediction task (high-priced or low-priced areas), and draw a picture to see how income relates to house prices.
 
-::: slide-break
-:::
-
 ### Why This Step?
 We need to understand our data before predicting anything—it’s like checking your ingredients before cooking! Here, we’ll turn house prices into a “yes or no” question: is this area high-priced?
 
@@ -138,9 +135,6 @@ print("Top 5 real results：", y_test.values[:5])
 ### What Are We Doing Here?
 Let’s see how good our logistic regression model is! We’ll check how many predictions it got right, draw a “confusion matrix” to see where it messed up, and figure out which features (like income or rooms) mattered most to its decisions.
 
-::: slide-break
-:::
-
 ### Why This Step?
 It’s like grading a test — we want to know if our model learned well or if it needs more practice. This helps us understand what it’s good at and where it struggles.
 
@@ -179,9 +173,6 @@ Here are a few ways you can try to boost the model’s accuracy. Pick one (or mo
 1. **Add More Features**: We only used `MedInc`, `AveRooms`, and `Population`. What if we include other features like `HouseAge`, `Latitude`, or `Longitude`? Maybe they’ll help the model learn more patterns.
 2. **Tune the Model’s Settings**: logistic regression has a setting called `C` (it controls how strict the model is). The default is 1.0, but you could try smaller (like 0.1) or larger (like 10) values to see if it improves accuracy.
 3. **Adjust the Decision Threshold**: Right now, we predict “high price” if the probability is above 0.5 (default by LogisticRegression). What if we change it to 0.7 or 0.3? This might catch more high-priced areas (or fewer false positives).
-
-::: slide-break
-:::
 
 ### Try It Out!
 Below is a basic code framework to get you started. Pick one idea, tweak the code, and see if the accuracy improves. Don’t be afraid to experiment!

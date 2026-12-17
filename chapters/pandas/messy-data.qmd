@@ -23,9 +23,6 @@ year;London;Paris;Rome
 
 This file has some issues that `read_csv` will not be able to automatically deal with but let's start by trying to read it in directly:
 
-::: slide-break
-:::
-
 ```{python}
 import pandas as pd
 

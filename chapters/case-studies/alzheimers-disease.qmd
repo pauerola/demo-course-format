@@ -72,9 +72,6 @@ NPTX2_tidy.head()
 import seaborn as sns
 ```
 
-::: slide-break
-:::
-
 To compare NPTX2 abundance in control vs AD groups open the data in Jupyter Notebooks. Use a suitable plot to visualise the distribution of NPTX2 abundance between the control and AD patients. What do you notice and what does this indicate about the suitability of this protein as a biomarker?
 
 ```{python}
@@ -84,9 +81,6 @@ sns.catplot(data=NPTX2_tidy, x="AD status", y="NPTX2 abundance")
 From this initial glance, it is apparent that the two groups have similar distributions of NPTX2 abundance, which indicates that this may not be a good biomarker for AD status in this dataset, as we would expect AD patients to have higher levels of NPTX2. 
 
 ### Further data analysis
-
-::: slide-break
-:::
 
 **How are the different variables distributed (e.g. AD status, age, within different collection sites)?**
 
@@ -105,17 +99,11 @@ This reveals that there are more AD than control patients. **Is this important?*
 NPTX2_tidy.groupby(by=["AD status"]).mean(numeric_only =True) #Grouping by AD status to see how all numerical conditions vary across AD vs control
 ```
 
-::: slide-break
-:::
-
 Looking at the mean ages and NPTX2 abundances shows that the NPTX2 is very similar between the 2 groups (as mentioned earlier). Also, there is difference in age between the two groups. **How might this affect our interpretation of the data?**
 
 ```{python}
 sns.catplot(data=NPTX2_tidy, x="AD status", y="Age", hue="AD status")
 ```
-
-::: slide-break
-:::
 
 This scatterplot also shows that the control group has a population of younger patients not present in the AD group. Let's see if that population clusters with another variable (e.g. collection site)
 
@@ -130,9 +118,6 @@ pd.crosstab(index=NPTX2_tidy["AD status"], columns=NPTX2_tidy["Collection site"]
 This shows that all of the patients from the Kiel subset are control -- there are no AD patients -- and this cohort is disproportionately younger than the other chorts. **How might this affect the dataset, or the way that we analyse it?**
 
 **As an extension task, after you fit your model the first time, try it without the Kiel dataset. Does this affect your result?**
-
-::: slide-break
-:::
 
 ```{python}
 df = pd.DataFrame(NPTX2_tidy)
@@ -155,9 +140,6 @@ binary = pd.concat([df_encoded, df], axis=1)
 binary.head()
 ```
 
-::: slide-break
-:::
-
 Visualising the data, plotting age against NPTX2 abundance
 
 ```{python}
@@ -174,9 +156,6 @@ train_X, test_X, train_y, test_y = train_test_split(X, y)
 model = KNeighborsClassifier(n_neighbors=10)
 model.fit(train_X, train_y)
 ```
-
-::: slide-break
-:::
 
 I am asking the question "Is patient y 0 or 1 (negative or positive) for AD?"
 

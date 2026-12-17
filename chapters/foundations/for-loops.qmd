@@ -29,9 +29,6 @@ for word in my_words:
 
 Even in this tiny example, we have taken a script that was four lines of code and have reduced it to three lines, and more interestingly the same loop will work no matter how many items there are in the list `my_words`.
 
-::: slide-break
-:::
-
 This maps to real life where you may want, for example, to pay for each item on your shopping list. Another way of saying that could be "for each item on my shopping list, add its price to my total", or as you would write that in Python:
 
 ```{.python}
@@ -77,9 +74,6 @@ for word in my_words:
 ```
 :::
 
-::: slide-break
-:::
-
 ::: {.callout-tip title="`for` statement syntax"}
 A `for` statement has scaffolding, the parts of the line which must always be the same and tell Python that you're trying to make a loop, composed by the word `for`, the word `in` and the colon (`:`) at the end of the line. These must always be there and in that order:
 <pre>
@@ -110,9 +104,6 @@ for word in my_words<b style="color:darkred">:</b>
 <i style="color:gray">indentation</i>
 </pre>
 
-:::
-
-::: slide-break
 :::
 
 If we want to write more code after the end of a loop, we have to make sure that it is *not* indented. So the below code will print:
@@ -224,9 +215,6 @@ sounds = {
 for sound in sounds.values():
     print(sound)    
 ```
-
-::: slide-break
-:::
 
 If we want to loop over the dictionary and get both the keys *and* the values, there is a method called `items`. Since it will be giving us two things in each loop iteration, we give two variable names in the `for` loop declaration:
 

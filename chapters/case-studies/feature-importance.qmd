@@ -54,13 +54,7 @@ for index, column_name in enumerate(column_names):
 
 Machine learning models such as linear regression and random forests have built-in capabilities to directly output feature importance scores. These scores provide insight into the contribution of each feature to the final prediction made by the model. Understanding feature importance is crucial, as it helps identify which input variables are the most influential in determining the model's output.
 
-::: slide-break
-:::
-
 For example, Random Forests Model evaluates how much each feature contributes to reducing the error in the model's predictions. The attribute `feature_importances_` can be used to access this information. In Random Forests, features that lead to larger reductions in prediction error across the trees are assigned higher importance scores. The importance score for a feature is typically calculated by aggregating the reduction in impurity (e.g., Gini impurity or entropy) across all the trees in the forest, weighted by the number of samples each tree uses.
-
-::: slide-break
-:::
 
 ```{python}
 from sklearn.datasets import load_breast_cancer
@@ -83,9 +77,6 @@ plt.xlabel('Feature Index')
 plt.ylabel('Feature Importance')
 plt.show()
 ```
-
-::: slide-break
-:::
 
 For features with high feature importance, it indicates that the feature is very useful in distinguishing between malignant and benign tumors, and the model relies on it to make predictions.
 
@@ -124,9 +115,6 @@ Permutation Importance evaluates the importance of each feature by randomly shuf
 
 In sklearn, the `permutation_importance` function can be used to compute permutation importance scores. This function takes the fitted model, the validation data, and the target values as inputs and returns the importance scores for each feature based on how much the model's performance drops when the feature is permuted.
 
-::: slide-break
-:::
-
 ```{python}
 from sklearn.datasets import load_breast_cancer
 from sklearn.ensemble import RandomForestClassifier
@@ -153,9 +141,6 @@ plt.ylabel('Permutation Importance')
 plt.show()
 ```
 
-::: slide-break
-:::
-
 A feature with high permutation importance indicates that when its values are randomly shuffled, the model's performance (e.g., accuracy, mean squared error) drops significantly. This suggests that the feature contains crucial information that strongly influences the target variable.
 
 A feature with low permutation importance means that when its values are randomly shuffled, the model's performance remains nearly unchanged. This implies that the feature may be irrelevant, redundant, or contain too much noise. Such features can be considered for removal or further analysis to assess their necessity.
@@ -165,9 +150,6 @@ A feature with low permutation importance means that when its values are randoml
 Analysis of Variance (ANOVA) is a statistical method used to analyze the differences among group means and their associated variances. In the context of feature importance analysis, ANOVA is used to determine how strongly each feature is related to the target variable.
 
 In sklearn, the `f_classif()` function is commonly used to perform ANOVA for classification tasks. It calculates the F-statistic for each feature, which measures the ratio of variance between groups to the variance within the groups.
-
-::: slide-break
-:::
 
 ```{python}
 from sklearn.datasets import load_breast_cancer
@@ -191,9 +173,6 @@ plt.ylabel('F-value')
 plt.show()
 ```
 
-::: slide-break
-:::
-
 A feature with a higher F-value indicates that it provides more information about the target variable. It suggests that the feature is more discriminative in separating different classes.
 
 A low F-value means that the feature is not very useful for distinguishing between the target variable’s categories, suggesting a weaker relationship.
@@ -203,9 +182,6 @@ A low F-value means that the feature is not very useful for distinguishing betwe
 The Chi-Square Test is a statistical method used to assess whether there is a significant relationship between two categorical variables. In the context of feature importance analysis, the Chi-Square test is commonly used to evaluate the independence of each feature from the target variable.
 
 In sklearn, the `chi2()` function is used to perform the Chi-Square test for feature selection. It calculates the Chi-Square statistic for each feature, which measures how much the observed frequency of feature categories deviates from the expected frequency if the feature and target were independent.
-
-::: slide-break
-:::
 
 ```{python}
 from sklearn.datasets import load_breast_cancer
@@ -228,9 +204,6 @@ plt.xlabel('Feature Index')
 plt.ylabel('chi-2')
 plt.show()
 ```
-
-::: slide-break
-:::
 
 A feature with a high Chi-Square statistic suggests that the feature is dependent on the target variable. This means the feature has a significant relationship with the target and is likely useful for prediction.
 

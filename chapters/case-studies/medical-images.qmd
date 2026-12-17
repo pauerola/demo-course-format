@@ -26,9 +26,6 @@ Make sure to download our data from here:
 
 Let's start by loading our first image from our directory and examining its features:
 
-::: slide-break
-:::
-
 ```{python}
 from PIL import Image
 import numpy as np
@@ -47,9 +44,6 @@ print("Size is", img.size)
 plt.imshow(img)
 plt.show()
 ```
-
-::: slide-break
-:::
 
 At the moment, the image is in 3 dimensions: 450 (height) x 600 (width) x 3 (colour). Color is 3 corresponding to RGB (red, green, blue). We want to flatten the image to two dimensional array (pixel x colour).
 
@@ -82,9 +76,6 @@ pixels_sample = pixels.sample(frac=0.05) #look at 5% of the data
 
 Since RGB pixels are a 3D dataset, we will plot three 2D plots of the pairs red/green, red/blue and green/blue. 
 
-::: slide-break
-:::
-
 To make our lives easier, we can define a function plot_colours() which will plot the three pairs of columns against each other. To make the plots visually useful we will also colour each point in the plot with the colour of the pixel it came from using our fourth column, 'Colour'.
 
 ```{python}
@@ -103,17 +94,11 @@ plot_colours(pixels_sample, "Red", "Green", "Blue")
 plt.show()
 ```
 
-::: slide-break
-:::
-
 * **The 1st plot**: Red  vs green, represents a non-linear relationship between red and green, red increases and green increases at a different rate.
 * **The 2nd plot**: Red vs blue, a curved upward trend  where red values have higher blue values. However, the spread is more eminent at lower levels of red intensity.
 * **The 3rd plot**: Green vs blue, a curved relationship with strong positive correlation with limited spread. Meaning as green increases blue increases.
 
 Overall this shows we have a strong correlation between colour channels and the colours are highly dependent as shown by high correlation.
-
-::: slide-break
-:::
 
 Sometimes viewing the data in 3D can help since planar projections can lose some nuances of the data. We can display 3D plots using the `mplot3d` package.
 
@@ -135,9 +120,6 @@ plt.show()
 
 Now we can begin the clustering. We will be using a method called **k-means clustering**. It works by initialising K cluster centres, assigning each data point (pixel in this case) to the nearest centre. It then works through the data set, assigning each pixel and updating the clusters if needed. The process continues until no more updates to the clusters are required. 
 
-::: slide-break
-:::
-
 We can run the clustering and display our cluster centres using the code below:
 
 ```{python}
@@ -155,9 +137,6 @@ labels = kmeans.predict(pixels[["Red", "Green", "Blue"]])
 labels
 ```
 
-::: slide-break
-:::
-
 To quantify these predictions we can plot a bar graph to show how many pixels are in each cluster 
 
 ```{python}
@@ -174,9 +153,6 @@ First we need to convert our clustered pixels back to a 3D array (width x height
 ```{python}
 reduced = np.array([kmeans.cluster_centers_[p] for p in labels]).reshape(original_shape)
 ```
-
-::: slide-break
-:::
 
 We can then plot the images next to each other.
 
@@ -203,9 +179,6 @@ Take a look at this other image clustering exercise, in @sec-image-clustering. H
 In the next step we are going to use this clustering technique to measure the surface area of dermatological features in a set of 3 images. This could be used as a technique to measure features in a large data set that are hard or tedious to quantify.
 
 First we need to load and inspect the images in the same way we did in the previous exercise
-
-::: slide-break
-:::
 
 ```{python}
 from PIL import Image
@@ -241,9 +214,6 @@ plt.imshow(img3)
 plt.show()
 ```
 
-::: slide-break
-:::
-
 We also need to flatten them and convert into a pandas data frames
 
 ```{python}
@@ -277,9 +247,6 @@ pixels3 = DataFrame(img3_array, columns=["Red", "Green", "Blue"]) #convert to pa
 pixels3["colour"] = [colors.to_hex(p) for p in img3_array] #add colours column 
 print(pixels3)
 ```
-
-::: slide-break
-:::
 
 ::: {.callout-note .exercise title="Exercise"}
 At the moment we are loading and editing each image separately - this can be time consuming with large data sets. How can we make this process faster? 
@@ -338,9 +305,6 @@ print(pixels)
 Explore the data in the same way as the previous exercise. Do you notice anything from the correlations?
 :::
 
-::: slide-break
-:::
-
 We can now run K-means clustering in the same way as before. First by sampling a subset of pixels and assign our cluster centres. In order to compare the size of the dermatological features across the images, we want to measure the pixels that are and aren't dark space. We could try to use 2 clusters for this.
 
 ```{python}
@@ -360,9 +324,6 @@ labels = kmeans.predict(pixels[["Red", "Green", "Blue"]])
 labels
 ```
 
-::: slide-break
-:::
-
 Now we have used the clustering algorithm to cluster pixels into dark and light areas, we can manipulate our data frame to compare the size of the features in the images. 
 
 First we want to add the clustering array to the pandas data frame 
@@ -373,9 +334,6 @@ First we want to add the clustering array to the pandas data frame
 pixels['cluster'] = labels.tolist()
 print(pixels)
 ```
-
-::: slide-break
-:::
 
 We can then plot the amount of dark space for each image  
 
@@ -432,9 +390,6 @@ An example use case is in image analysis for health care where it helps improve 
 
   4. *Mixing images:* blending and mixing multiple images. 
 
-::: slide-break
-:::
-
 ### Geometric Transformations
 
 Here we will focus on geometric transformations only including: rotating images, flipping and blurring the images.
@@ -457,9 +412,6 @@ matplotlib.rcParams['font.size'] = 18
 image = io.imread("data/mole.jpg") 
 ```
 
-::: slide-break
-:::
-
 #### Rotate the image
 
 ```{python}
@@ -467,9 +419,6 @@ image = io.imread("data/mole.jpg")
 rotated = transform.rotate(image, 90)  # Rotate 90 degrees
 plt.imshow(rotated)
 ```
-
-::: slide-break
-:::
 
 #### Flip the image horizontally
 
@@ -479,18 +428,12 @@ flipped_h = image[:, ::-1]
 plt.imshow(flipped_h) 
 ```
 
-::: slide-break
-:::
-
 #### Flip the image vertically
 
 ```{python}
 flipped_v = image[::-1, :]  
 plt.imshow(flipped_v)
 ```
-
-::: slide-break
-:::
 
 #### Blur the image
 

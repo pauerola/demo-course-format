@@ -29,9 +29,6 @@ for i in range(4):
 s
 ```
 
-::: slide-break
-:::
-
 We end up outputting $0^2$, $1^2$, $2^2$ and $3^2$. The equivalent with a list comprehension would be:
 
 ```{python}
@@ -60,8 +57,5 @@ The last part is where it differs. Rather than the body of the loop going on a n
   ↓
 [<b style="color:darkred">i*i</b> for i in range(4)]
 </pre>
-
-::: slide-break
-:::
 
 List comprehensions are powerful because they allow you to do a lot in a single line but that can be an issue if you try to do too much and it becomes very *noisy*. We would suggest that you try to keep your list comprehensions not much more complicated than the example we saw above.

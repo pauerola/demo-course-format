@@ -36,9 +36,6 @@ You can even have a mixture of different type of data types:
 my_list = [5, 34.6, "Hello", -6, False]
 ```
 
-::: slide-break
-:::
-
 ::: {.callout-note .exercise title="Exercise"}
 Edit `my_list` so it has some more items in it. Try adding some different data types or rearranging items. Check that the output matches what you expect.
 

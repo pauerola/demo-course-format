@@ -28,9 +28,6 @@ There are some extra flow control instructions in `while` loops that we are not 
 - `continue`: skips the rest of the current iteration and moves to the next
 - `else`: executes when the loop condition becomes `False`
 
-::: slide-break
-:::
-
 ```{.python}
 while True:
     user_input = input("Enter 'q' to quit: ")

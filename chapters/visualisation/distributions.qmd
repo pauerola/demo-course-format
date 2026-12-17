@@ -21,9 +21,6 @@ Note: `displot` was added in version 0.11 of seaborn. If you are on an earlier v
 
 For example, to show a histogram of the total bill, you do the following:
 
-::: slide-break
-:::
-
 ```{python}
 sns.displot(
     data=tips,
@@ -32,9 +29,6 @@ sns.displot(
 ```
 
 As with `relplot` we can ask seaborn to show additional dimensions of our data with the following arguments (which have the same meaning as in `relplot`): `x`, `y`, `hue`, `row` and `col`.
-
-::: slide-break
-:::
 
 So, to compare the distribution of total bills between lunch time and dinner time, arraying them by column, you can do:
 
@@ -45,9 +39,6 @@ sns.displot(
     col="time",  # Added this line
 )
 ```
-
-::: slide-break
-:::
 
 Since `displot` shows the *count* of the values in each bin by default, the first thing that you would conclude is that there are more dinner data than lunch. If this is the story you are exploring then it's all good. However, we want to show how the *distribution* varies from lunch to dinner. To have it ignore the absolute values of the counts and to instead normalise the counts within each category, you can set `common_norm=False` which allows each subset to normalise individually:
 
@@ -63,9 +54,6 @@ sns.displot(
 
 We can now see that the lunch bills have a higher single peak which suggests that it has a tighter distribution. However, plotting them side-by-side makes it difficult to compare the point at which the peak happens in each data set. Do they align or are they shifted?
 
-::: slide-break
-:::
-
 To solve this, we can plot the two overlaid by using the `hue` semantic instead of the `col`:
 
 ```{python}
@@ -79,9 +67,6 @@ sns.displot(
 ```
 
 We can now see that the lunch orders peak at a similar value to dinner but are shifted slightly to the left. They also have a tighter distribution.
-
-::: slide-break
-:::
 
 To simplify the view down further, you can smooth the bins by applying a "kernel density estimation" which allows you to turn it into a line graph:
 

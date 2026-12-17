@@ -72,9 +72,6 @@ rain = pd.read_csv("./data/rain.csv")
 
 This gives us the data from the file as a type of object called a `DataFrame`. This is the core of Pandas and we will be exploring many of the things that it can do throughout this book.
 
-::: slide-break
-:::
-
 We can get Jupyter to display the data by putting the variable name in a cell by itself:
 
 ```{python}

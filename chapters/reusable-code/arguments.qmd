@@ -27,9 +27,6 @@ weight_in_grams = ounces_to_grams(12, 10)  # We've passed too many arguments now
 print(weight_in_grams, "g")
 ```
 
-::: slide-break
-:::
-
 It is possible to define functions that take no arguments:
 
 ```{python}

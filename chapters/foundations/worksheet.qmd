@@ -2,9 +2,6 @@
 
 This page contains a number of exercises to give you a chance to practice what you have learned in this chapter. You should create a new notebook for each of them.
 
-::: slide-break
-:::
-
 ::: {.callout-note .exercise title="Exercise 1"}
 Create a list containing 5 different animal types, for example:
 
@@ -23,9 +20,6 @@ animal_list = ["cat", "dog", "elephant", "minnow", "beaver"]
 
 print(animal_list)
 ```
-:::
-
-::: slide-break
 :::
 
 ::: {.callout-note .exercise title="Exercise 2"}
@@ -49,9 +43,6 @@ for animal in animal_list:
 ```
 :::
 
-::: slide-break
-:::
-
 ::: {.callout-note .exercise title="Exercise 3"}
 Create a list containing 10 different numbers, ranging from 0 to 100. For example: 65, 54, 17, 78, 66, 24, 32, 80, 79, 95.
 
@@ -66,9 +57,6 @@ for num in my_numbers:
     if num > 50:
         print(num)
 ```
-:::
-
-::: slide-break
 :::
 
 ::: {.callout-note .exercise title="Exercise 4"}
@@ -92,9 +80,6 @@ for i in range(1, 21):
     else:
         print(i)
 ```
-:::
-
-::: slide-break
 :::
 
 ::: {.callout-note .exercise title="Exercise 5"}

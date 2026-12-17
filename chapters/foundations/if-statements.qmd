@@ -27,9 +27,6 @@ else:
     print("You are not an adult")
 ```
 
-::: slide-break
-:::
-
 For multiple conditions, you can use `elif` (else if) clauses to execute the first matching block.
 
 ```{python}
@@ -41,9 +38,6 @@ elif age < 18:
 else:
     print("You are an adult")
 ```
-
-::: slide-break
-:::
 
 ::: {.callout-tip title="`if` statement syntax"}
 An `if` statement has scaffolding as well as user-supplied parts. The scaffolding is the word `if` and the colon `:` as shown below.
@@ -69,9 +63,6 @@ if my_number > 100<b style="color:darkred">:</b>
 </pre>
 
 You can chain multiple conditions with `elif` using the same syntax. On the contrary, `else` provides a default case if no conditions are `True` and do not require a condition.
-:::
-
-::: slide-break
 :::
 
 ::: {.callout-note .exercise title="Exercise"}

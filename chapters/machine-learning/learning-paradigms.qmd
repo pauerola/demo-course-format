@@ -51,9 +51,6 @@ Once you have collected your data, you need to choose which model best represent
 
 Using $X$ and $y$ we train (or "fit") our model to predict the relationship between those two (making sure to split them into *train* and *test* subsets to validate our model). After this point the parameters of our model are fixed and can be detached from the data that were used to train it. It is now a "black box" which can make predictions.
 
-::: slide-break
-:::
-
 Imagine now that a client comes to us and asks us to estimate how much they might be able to sell their house for. They tell us how old the house is, how many rooms it has and the size of its garden. We put these three numbers ($x^\prime$) into our model and it returns for us a prediction, $\hat{y}$.
 
 Of course, $\hat{y}$ is just a prediction, it is not necessarily correct. There is usually a true value that we are hoping that we are near to, $y$. We can measure the quality of our model by seeing how close we are to the true value by subtracting one from the other: $y - \hat{y}$. This is called the *residual*.

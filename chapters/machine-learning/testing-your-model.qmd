@@ -16,9 +16,6 @@ For example, imagine we have a true physical model:
 
 ![](/assets/overfit_just_model.svg){width=400}
 
-::: slide-break
-:::
-
 If we want to understand the underlying model, we can make measurements of it:
 
 ![](/assets/overfit_model.svg){width=400}
@@ -27,9 +24,6 @@ However, we cannot see the underlying model directly so all that we see is:
 
 ![](/assets/overfit_samples.svg){width=400}
 
-::: slide-break
-:::
-
 We can fit this model with perhaps varying degrees of polynomial. Mathematically, if we increase the degree of polynomial far enough we can fit any function. For example, fitting the data with a 15<sup>th</sup>-order polynomial creates a model which goes through most of the data points but clearly represent the underlying model badly:
 
 ![](/assets/overfit_15.svg){width=400}
@@ -37,9 +31,6 @@ We can fit this model with perhaps varying degrees of polynomial. Mathematically
 Here we can *see* that the model is not doing a good job of representing the underlying function (because we saw it above) but in the real world you do not usually have the underlying model available. In those cases overfitting is harder to see as it just manifests as a "well-performing" model. Seen in isolation, this model looks like it is performing quite well, whereas a 3<sup>rd</sup>-order polynomial looks slightly worse (as fewer of the bumps are accounted for):
 
 ![](/assets/overfit_3.svg){width=400}
-
-::: slide-break
-:::
 
 The simplest solution to overfitting is to fit your model with one subset of data and then assess its quality with another subset. If those two subsets are independent then any specific features in the former which your model might try to overfit to will not be present in the latter and so it will be judged poorly.
 
@@ -67,9 +58,6 @@ X = data[["x"]]
 y = data["y"]
 ```
 
-::: slide-break
-:::
-
 scikit-learn provides a built-in function, [`train_test_split`](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html),
 to split your data into a subset of data to fit with and a subset of data to test against:
 
@@ -80,9 +68,6 @@ train_X, test_X, train_y, test_y = train_test_split(X, y, random_state=42)
 ```
 
 `train_test_split` will split your data randomly and so to get a reproducible "random" split we set the `random_state` argument.
-
-::: slide-break
-:::
 
 To see that `train` and `test` are taken from the same distribution let's plot them:
 
@@ -98,9 +83,6 @@ sns.relplot(data=data, x="x", y="y", hue="train/test")
 ```
 
 Now that we have `train` and `test` we should only ever pass `train` to the `fit` function:
-
-::: slide-break
-:::
 
 ```{python}
 from sklearn.linear_model import LinearRegression
@@ -120,9 +102,6 @@ A score of $1.0$ is a perfect match and anything less than that is less-well per
 Going back to our example from the start, we can see that when we compare our 3<sup>rd</sup>- and 15<sup>th</sup>-order polynomials against the *test data*, the 3<sup>rd</sup>-order score will be much better:
 
 ![](/assets/overfit_3_15_split.svg){width=400}
-
-::: slide-break
-:::
 
 ::: {.callout-note .exercise title="Exercise"}
 - Load the [diabetes dataset](https://scikit-learn.org/stable/datasets/toy_dataset.html#diabetes-dataset) from the scikit-learn collection. You can load the dataset into pandas with:

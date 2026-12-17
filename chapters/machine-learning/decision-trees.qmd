@@ -95,9 +95,6 @@ $$
 
 where $p_k$ is the fraction of samples in the group that belong to class $k$. A **pure** group (only one class) has $G = 0$; a 50/50 mix of two classes has $G = 0.5$. The algorithm tries every feature and every threshold, calculates the weighted average impurity of the two resulting groups, and keeps the split that reduces the impurity the most (the largest **Gini gain**). It then repeats the process in each branch.
 
-::: slide-break
-:::
-
 ### Overfitting
 
 If we let a tree keep splitting, it ends up with tiny leaves that each contain a single training sample: it **memorises** the training data, including its noise, and generalises poorly to new data. Limiting the depth of the tree (`max_depth`) or the minimum size of a leaf (`min_samples_leaf`) keeps it simpler.
@@ -140,9 +137,6 @@ sns.pairplot(penguins, vars=features, hue="species", height=2);
 Gentoo penguins have much longer flippers (and lower bill depth) than the other two species. Adelie and Chinstrap have similar flippers but different bill lengths.
 :::
 
-::: slide-break
-:::
-
 ::: {.callout-note .exercise title="Task 2 · Train and visualise a tree (4 min)"}
 1. Train a `DecisionTreeClassifier(max_depth=3, random_state=42)` and calculate its accuracy on the test set.
 2. Draw the tree with `sklearn.tree.plot_tree` (use `feature_names`, `class_names=tree.classes_` and `filled=True`).
@@ -172,9 +166,6 @@ tree.predict(new_penguin)
 ```
 :::
 
-::: slide-break
-:::
-
 ::: {.callout-note .exercise title="Task 3 · Overfitting (5 min)"}
 Train trees with `max_depth` from 1 to 10 (use `random_state=42`). For each one, record the accuracy on the **training** set and on the **test** set. Plot both curves with `sns.lineplot`. What happens to each accuracy as the tree gets deeper? Which depth would you choose?
 :::
@@ -192,9 +183,6 @@ sns.lineplot(data=depth_results, x="max_depth", y="accuracy", hue="set", marker=
 ```
 
 The training accuracy keeps rising until it reaches 100% at depth 5: from there on, the tree classifies every training penguin perfectly, because it has memorised them. The test accuracy rises quickly to 94% at depth 2, improves slightly at depth 5 (95.5%), and then stays flat: the extra questions of deeper trees only fit details of the training set. Penguins are easy to separate, so the gap between training and test accuracy is small here; on noisier data, test accuracy often *decreases* for deep trees. A depth of 2–5 is a good choice; the shallower the tree, the easier it is to read.
-:::
-
-::: slide-break
 :::
 
 ::: {.callout-note .exercise title="Task 4 · A random forest (5 min)"}
@@ -220,9 +208,6 @@ X_sex.head()
 ```
 
 The forest (97.0%) is more accurate than the single tree of depth 3 (94.0%). One-hot encoding turns `sex` into two columns of 0s and 1s (`sex_Female`, `sex_Male`). With it, the forest classifies all 67 test penguins correctly, although that is only two more penguins than before: with such a small test set, the difference should not be over-interpreted.
-:::
-
-::: slide-break
 :::
 
 ::: {.callout-note .exercise title="Task 5 · Feature importance (3 min)"}

@@ -84,9 +84,6 @@ sns.scatterplot(data=X, x="alcohol", y="proline", hue=y, palette="Dark2");
 The three classes form fairly distinct groups, so a kNN classifier should do well.
 :::
 
-::: slide-break
-:::
-
 ::: {.callout-note .exercise title="Task 2 · kNN without scaling (4 min)"}
 Using only the two features `alcohol` and `proline`:
 
@@ -115,9 +112,6 @@ sns.scatterplot(data=X_subset, x="alcohol", y="proline", hue=y, palette="Dark2")
 The accuracy is only about 0.67, and the regions are horizontal stripes: the classifier is using almost only `proline`. Because `proline` varies over a range hundreds of times larger than `alcohol`, it dominates the distance between points.
 :::
 
-::: slide-break
-:::
-
 ::: {.callout-note .exercise title="Task 3 · Add a scaling step (3 min)"}
 Build a pipeline with `make_pipeline(StandardScaler(), KNeighborsClassifier())`, fit it on the same two features, and compare its accuracy and decision boundary with Task 2.
 :::
@@ -138,9 +132,6 @@ sns.scatterplot(data=X_subset, x="alcohol", y="proline", hue=y, palette="Dark2")
 The accuracy rises to about 0.87 and the regions now follow the groups of points in both directions. The pipeline calculated the scaling parameters from the training data only, then applied them to the test data when scoring.
 :::
 
-::: slide-break
-:::
-
 ::: {.callout-note .exercise title="Task 4 · Use all the features (4 min)"}
 Split the full dataset `X` (all 13 features) with `random_state=42`. Compare the test accuracy of kNN **with** and **without** a `StandardScaler`. Does scaling matter more or less than with two features?
 :::
@@ -157,9 +148,6 @@ print(f"All features, with scaling: {scaled_all.score(test_X, test_y):.2f}")
 ```
 
 Without scaling, adding features barely helps because `proline` still dominates. With scaling, all 13 features contribute and the accuracy reaches about 0.96.
-:::
-
-::: slide-break
 :::
 
 ::: {.callout-note .exercise title="Task 5 · Explore the principal components (6 min)"}
@@ -194,9 +182,6 @@ sns.scatterplot(data=X_pca, x="PC1", y="PC2", hue=y, palette="Dark2");
 ```
 
 Even with only 55% of the variance, the three varieties are clearly separated in the plane of the first two components. (Here we fitted the scaler and the PCA on all the data because we are only *exploring*; for a model, they go inside the pipeline.)
-:::
-
-::: slide-break
 :::
 
 ::: {.callout-note .exercise title="Task 6 · PCA in a pipeline (10 min)"}

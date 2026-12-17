@@ -34,9 +34,6 @@ tips["day"] == "Sat"
 
 This has created a filter object (sometimes called a *mask* or a *boolean array*) which has `True` set for the rows where the day is Saturday and `False` elsewhere.
 
-::: slide-break
-:::
-
 We could save this filter as a variable:
 
 ```{python}
@@ -56,9 +53,6 @@ It is more common to do this in one step, rather than creating and naming a filt
 ```{python}
 tips[tips["day"] == "Sat"]
 ```
-
-::: slide-break
-:::
 
 This has given us back our subset of data as another `DataFrame` which can be used in exactly the same way as the previous one (further filtering, summarising etc.).
 

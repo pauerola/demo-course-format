@@ -16,17 +16,11 @@ census = pd.read_csv(
 census
 ```
 
-::: slide-break
-:::
-
 The simplest thing you can do is plot the graph with no additional options:
 
 ```{python}
 census.plot()
 ```
-
-::: slide-break
-:::
 
 The label on the x-axis is taken directly from the column name that we made into the index, `"year"`. Let's make it have a capital letter at the start by passing the `xlabel` argument to `plot`:
 
@@ -35,9 +29,6 @@ census.plot(
     xlabel="Year",
 )
 ```
-
-::: slide-break
-:::
 
 And then also set a y-axis label in a similar way:
 
@@ -48,9 +39,6 @@ census.plot(
 )
 ```
 
-::: slide-break
-:::
-
 The y-axis currently starts around 2 which makes the difference between London and the other cities look greater than it actually is. It's usually a good idea to set your y-axis to start at zero. We can pass a tuple `(0, None)` to the `ylim` argument which tells the y-axis to start at `0` and the `None` tells it to use the default scale for the upper bound:
 
 ```{python}
@@ -60,9 +48,6 @@ census.plot(
     ylim=(0, None),
 )
 ```
-
-::: slide-break
-:::
 
 This is now a perfectly functional graph. All we might want to do now is to play with the aesthetics a little. Using [seaborn](https://seaborn.pydata.org) we can use their theme which can use nicer fonts and colours:
 
@@ -78,9 +63,6 @@ census.plot(
 )
 ```
 
-::: slide-break
-:::
-
 If we want a white background again, we can specify the seaborn style with `sns.set_style`:
 
 ```{python}
@@ -92,9 +74,6 @@ census.plot(
     ylim=(0, None),
 )
 ```
-
-::: slide-break
-:::
 
 Or, if we want, we can use seaborn directly as the plotting tool using seaborn's `sns.relplot`:
 
