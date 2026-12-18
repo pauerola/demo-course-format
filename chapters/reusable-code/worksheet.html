@@ -622,7 +622,7 @@ Show answer
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The function we can use is <a href="https://docs.python.org/3/library/datetime.html#datetime.datetime.now"><code>datetime.datetime.now()</code></a>. There is an <a href="https://docs.python.org/3/library/datetime.html#examples-of-usage-datetime">example in that module as well</a>.</p>
-<div id="25ce6cd5" class="cell" data-execution_count="1">
+<div id="25ce6cd5" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> datetime</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>time_now <span class="op">=</span> datetime.datetime.now()</span>
@@ -630,7 +630,7 @@ Show answer
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(time_now.isoformat())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Run the code cell above to see the output.</p>
-<div id="ec5ef064" class="cell" data-execution_count="2">
+<div id="ec5ef064" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-stdout">
 <pre><code>2026-12-17T13:34:54.753024</code></pre>
 </div>
@@ -673,7 +673,7 @@ Show answer
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>You could create a file called <code>ex2.py</code> containing:</p>
-<div id="f96b86f5" class="cell" data-execution_count="3">
+<div id="f96b86f5" class="cell" data-execution_count="4">
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>ex2.py</strong></pre>
@@ -685,13 +685,13 @@ Show answer
 </div>
 </div>
 <p>You can then use it in a notebook cell like:</p>
-<div id="834e48d8" class="cell" data-execution_count="4">
+<div id="834e48d8" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> ex2</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>sentence <span class="op">=</span> <span class="st">"This is a collection of words"</span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>word <span class="op">=</span> ex2.first_word(sentence)</span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(word)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="7114b931" class="cell" data-execution_count="5">
+<div id="7114b931" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-stdout">
 <pre><code>This</code></pre>
 </div>
@@ -742,7 +742,7 @@ Show answer
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>You could create a file called <code>ex3.py</code> containing:</p>
-<div id="395016a0" class="cell" data-execution_count="6">
+<div id="395016a0" class="cell" data-execution_count="7">
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>ex3.py</strong></pre>
@@ -764,14 +764,14 @@ Show answer
 </div>
 </div>
 <p>You can then use it in a notebook cell like:</p>
-<div id="5b46686c" class="cell" data-execution_count="7">
+<div id="5b46686c" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> ex3</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>count1 <span class="op">=</span> ex3.count_word_match(<span class="st">"To be or not to be"</span>, <span class="st">"to"</span>, <span class="va">True</span>)</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(count1)</span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>count2 <span class="op">=</span> ex3.count_word_match(<span class="st">"To be or not to be"</span>, <span class="st">"to"</span>, <span class="va">False</span>)</span>
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(count2)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="216eafe5" class="cell" data-execution_count="8">
+<div id="216eafe5" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-stdout">
 <pre><code>1
 2</code></pre>
@@ -812,7 +812,7 @@ Show answer
 <div class="callout-body-container callout-body">
 <p>This exercise is trickier, but if you make some assumptions about the format of the input, you can make your life easier. For example, you can assume for now that every reference like <code>[4]</code> is surrounded by spaces. This allows <code>str.split()</code> to pull each one out as a “word”. You can also assume that every reference is an integer number.</p>
 <p>You could create a file called <code>ex4.py</code> containing:</p>
-<div id="2524cd81" class="cell" data-execution_count="9">
+<div id="2524cd81" class="cell" data-execution_count="10">
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>ex4.py</strong></pre>
@@ -844,7 +844,7 @@ Show answer
 </div>
 </div>
 <p>You can then use it in a notebook cell like:</p>
-<div id="9a3caf38" class="cell" data-execution_count="10">
+<div id="9a3caf38" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> ex4</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>example_text <span class="op">=</span> <span class="st">"I recommend this book [1] but the other book [3] is better. Some people think that this website [10] is the best but I prefer this [7] one."</span></span>
@@ -853,7 +853,7 @@ Show answer
 <span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(references)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="3405b857" class="cell" data-execution_count="11">
+<div id="3405b857" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-stdout">
 <pre><code>[1, 3, 10, 7]</code></pre>
 </div>
@@ -898,7 +898,7 @@ Show answer
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Your refs module, <code>refs.py</code>, could look like this:</p>
-<div id="a6eafbe8" class="cell" data-execution_count="12">
+<div id="a6eafbe8" class="cell" data-execution_count="13">
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>refs.py</strong></pre>
@@ -917,7 +917,7 @@ Show answer
 </div>
 </div>
 <p>You can then test it in a notebook cell like this:</p>
-<div id="138633cb" class="cell" data-execution_count="13">
+<div id="138633cb" class="cell" data-execution_count="14">
 <div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> refs</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>text <span class="op">=</span> <span class="st">"I recommend this book [1] but the other book [3] is better. Some people think that this website [10] is the best but I prefer this [7] one."</span></span>
@@ -930,7 +930,7 @@ Show answer
 <span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>:</span>
 <span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Test failed:"</span>, numbers, <span class="st">"is not the same as"</span>, expected)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="167f8223" class="cell" data-execution_count="14">
+<div id="167f8223" class="cell" data-execution_count="15">
 <div class="cell-output cell-output-stdout">
 <pre><code>Test passed</code></pre>
 </div>
@@ -1086,9 +1086,14 @@ Show answer
       });
     })(slide);
     var groups = [[]], count = function (g) { return g.reduce(function (sum, u) { return sum + u.lines; }, 0); };
-    units.forEach(function (u) {
+    units.forEach(function (u, i) {
       var group = groups[groups.length - 1];
-      if (count(group) > 3 && u.lines && count(group) + u.lines > MAX_LINES) {   /* three lines or fewer never stay alone */
+      /* each exercise box starts a new slide */
+      var exercise = u.el.closest(".exercise");
+      if (exercise && (!i || units[i - 1].el.closest(".exercise") !== exercise)) {
+        if (group.length) groups.push(group = []);
+        group.exercise = true;
+      } else if (count(group) > 3 && u.lines && count(group) + u.lines > MAX_LINES) {   /* three lines or fewer never stay alone */
         /* a minor heading, or a line that introduces what comes next, moves with it */
         var last = group[group.length - 1], carry = [];
         if (group.length > 1 && (last.el.matches("h3, h4") || (/:$/.test(text(last.el)) && last.lines + u.lines <= MAX_LINES))) carry.push(group.pop());
@@ -1098,7 +1103,7 @@ Show answer
     });
     /* don't leave a line or two alone at the end */
     var end = groups[groups.length - 1], before = groups[groups.length - 2];
-    if (before && before.length > 1 && count(end) < 3 && count(end) + before[before.length - 1].lines <= MAX_LINES) end.unshift(before.pop());
+    if (before && before.length > 1 && !end.exercise && count(end) < 3 && count(end) + before[before.length - 1].lines <= MAX_LINES) end.unshift(before.pop());
     return groups.map(function (group) {
       var shown = group.map(function (u) { return u.el; });
       return units.map(function (u) { return u.el; }).filter(function (el) { return shown.indexOf(el) < 0; })

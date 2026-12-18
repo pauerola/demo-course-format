@@ -593,11 +593,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 data-number="16.1" class="anchored" data-anchor-id="the-math-module"><span class="header-section-number">16.1</span> The <code>math</code> module</h2>
 <p>Let’s start by looking at one of the modules, the “<a href="https://docs.python.org/3/library/math.html"><code>math</code> — Mathematical functions</a>” module. This module provides a bunch of mathematical tools such as square roots, logarithms and trigonometry.</p>
 <p>You can get access to the module by <em>importing</em> it by name:</p>
-<div id="de66ca81" class="cell" data-execution_count="1">
+<div id="de66ca81" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Once it is imported, you can use any of the functions inside it by typing the name of the module, followed by a dot, followed by the name of the function. So to call the <a href="https://docs.python.org/3/library/math.html#math.sqrt">square root function</a> you would do:</p>
-<div id="506c22c9" class="cell" data-execution_count="2">
+<div id="506c22c9" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(math.sqrt(<span class="dv">25</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -607,7 +607,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>You can think of this as saying “from the <code>math</code> module that I’ve just imported, get the <code>sqrt</code> function and call it”.</p>
 <p>Alternatively, if you want to grab a specific function out of a module so that you can call it without specifying the module name, you can do:</p>
-<div id="cf67ab4b" class="cell" data-execution_count="3">
+<div id="cf67ab4b" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> sqrt</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sqrt(<span class="dv">25</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -647,13 +647,13 @@ Show answer
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>One possible solution is to use the module <a href="https://docs.python.org/3/library/os.html"><code>os</code> - Miscellaneous operating system interfaces</a>.</p>
-<div id="425aecfd" class="cell" data-execution_count="4">
+<div id="425aecfd" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>current_directory <span class="op">=</span> os.getcwd()</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"CWD:"</span>, current_directory)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="691444af" class="cell" data-execution_count="5">
+<div id="691444af" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-stdout">
 <pre><code>CWD: /Users/JGI/Training/Python/intermediate-python/</code></pre>
 </div>
@@ -810,9 +810,14 @@ Show answer
       });
     })(slide);
     var groups = [[]], count = function (g) { return g.reduce(function (sum, u) { return sum + u.lines; }, 0); };
-    units.forEach(function (u) {
+    units.forEach(function (u, i) {
       var group = groups[groups.length - 1];
-      if (count(group) > 3 && u.lines && count(group) + u.lines > MAX_LINES) {   /* three lines or fewer never stay alone */
+      /* each exercise box starts a new slide */
+      var exercise = u.el.closest(".exercise");
+      if (exercise && (!i || units[i - 1].el.closest(".exercise") !== exercise)) {
+        if (group.length) groups.push(group = []);
+        group.exercise = true;
+      } else if (count(group) > 3 && u.lines && count(group) + u.lines > MAX_LINES) {   /* three lines or fewer never stay alone */
         /* a minor heading, or a line that introduces what comes next, moves with it */
         var last = group[group.length - 1], carry = [];
         if (group.length > 1 && (last.el.matches("h3, h4") || (/:$/.test(text(last.el)) && last.lines + u.lines <= MAX_LINES))) carry.push(group.pop());
@@ -822,7 +827,7 @@ Show answer
     });
     /* don't leave a line or two alone at the end */
     var end = groups[groups.length - 1], before = groups[groups.length - 2];
-    if (before && before.length > 1 && count(end) < 3 && count(end) + before[before.length - 1].lines <= MAX_LINES) end.unshift(before.pop());
+    if (before && before.length > 1 && !end.exercise && count(end) < 3 && count(end) + before[before.length - 1].lines <= MAX_LINES) end.unshift(before.pop());
     return groups.map(function (group) {
       var shown = group.map(function (u) { return u.el; });
       return units.map(function (u) { return u.el; }).filter(function (el) { return shown.indexOf(el) < 0; })

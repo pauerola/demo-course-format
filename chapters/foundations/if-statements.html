@@ -593,7 +593,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 OTHERWISE
     DO SOMETHING ELSE</code></pre>
 <p>The basic syntax for conditional statements is <code>if condition:</code>, where <code>condition</code> is an expression that evaluates to either <code>True</code> or <code>False</code>, i.e.&nbsp;a boolean. If it’s <code>True</code>, the indented code block under the if statement will run. If <code>False</code>, it will be skipped. For example, the below code will print “You are an adult” if age is 18 or higher.</p>
-<div id="dd72908b" class="cell" data-execution_count="1">
+<div id="dd72908b" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>age <span class="op">=</span> <span class="dv">18</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> age <span class="op">&gt;=</span> <span class="dv">18</span>:</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"You are an adult"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -602,7 +602,7 @@ OTHERWISE
 </div>
 </div>
 <p>You can also add an <code>else</code> clause to specify code to run if the condition is <code>False</code>:</p>
-<div id="36a5af9e" class="cell" data-execution_count="2">
+<div id="36a5af9e" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>age <span class="op">=</span> <span class="dv">17</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> age <span class="op">&gt;=</span> <span class="dv">18</span>:</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"You are an adult"</span>)</span>
@@ -613,7 +613,7 @@ OTHERWISE
 </div>
 </div>
 <p>For multiple conditions, you can use <code>elif</code> (else if) clauses to execute the first matching block.</p>
-<div id="8a6de5de" class="cell" data-execution_count="3">
+<div id="8a6de5de" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>age <span class="op">=</span> <span class="dv">14</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> age <span class="op">&lt;</span> <span class="dv">13</span>:</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"You are a child"</span>) </span>
@@ -690,12 +690,12 @@ Show answer
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> my_number <span class="op">&gt;</span> <span class="dv">100</span>:</span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(my_number, <span class="st">"is large"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>If <code>my_number</code> is smaller than 100 then the expression is false and so <code>if</code> does not trigger and nothing is printed:</p>
-<div id="c37c9a6d" class="cell" data-execution_count="4">
+<div id="c37c9a6d" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-stdout">
 <pre><code>Enter a number:  42</code></pre>
 </div>
 </div>
-<div id="9f3b2caf" class="cell" data-execution_count="5">
+<div id="9f3b2caf" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-stdout">
 <pre><code>Enter a number:  128
 128 is large</code></pre>
@@ -730,20 +730,20 @@ Show answer
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>Less than:</strong></p>
-<div id="0d6c9c4b" class="cell" data-execution_count="6">
+<div id="0d6c9c4b" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>my_number <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Enter a number: "</span>)) </span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> my_number <span class="op">&lt;</span> <span class="dv">100</span>:</span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(my_number, <span class="st">"is less than 100"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="582f5d64" class="cell" data-execution_count="7">
+<div id="582f5d64" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-stdout">
 <pre><code>Enter a number:  74
 74 is less than 100</code></pre>
 </div>
 </div>
 <p><strong>Equal to:</strong></p>
-<div id="90a13fb3" class="cell" data-execution_count="8">
+<div id="90a13fb3" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>my_number <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Enter a number: "</span>))  </span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> my_number <span class="op">==</span> <span class="dv">100</span>:</span>
@@ -751,14 +751,14 @@ Show answer
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> my_number <span class="op">==</span> <span class="dv">74</span>:</span>
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(my_number, <span class="st">"== 74"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="4c921db5" class="cell" data-execution_count="9">
+<div id="4c921db5" class="cell" data-execution_count="10">
 <div class="cell-output cell-output-stdout">
 <pre><code>Enter a number:  74
 74 == 74</code></pre>
 </div>
 </div>
 <p><strong>Not equal to:</strong></p>
-<div id="82281d0c" class="cell" data-execution_count="10">
+<div id="82281d0c" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>my_number <span class="op">=</span> <span class="bu">int</span>(<span class="bu">input</span>(<span class="st">"Enter a number: "</span>)) </span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> my_number <span class="op">!=</span> <span class="dv">100</span>:</span>
@@ -766,7 +766,7 @@ Show answer
 <span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> my_number <span class="op">!=</span> <span class="dv">74</span>:</span>
 <span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(my_number, <span class="st">"!= 74"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="45e3d84c" class="cell" data-execution_count="11">
+<div id="45e3d84c" class="cell" data-execution_count="12">
 <div class="cell-output cell-output-stdout">
 <pre><code>Enter a number:  74
 74 != 100</code></pre>
@@ -779,7 +779,7 @@ Show answer
 <h2 data-number="9.1" class="anchored" data-anchor-id="ordering-your-options"><span class="header-section-number">9.1</span> Ordering your options</h2>
 <p>When working out which lines of code will be run, Python will work down the list of <code>if</code>, <code>elif</code>s and <code>else</code> and will run the <em>first one</em> that matches. Once it’s matched one, it will not bother checking to see if any of those later on would have matched. This means that you should order your questions from most-specific to least-specific.</p>
 <p>For example, if you want to do one thing for positive numbers, but something special instead for numbers greater than 100, then you should put the more specific check first:</p>
-<div id="51d16e11" class="cell" data-execution_count="12">
+<div id="51d16e11" class="cell" data-execution_count="13">
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>if.py</strong></pre>
@@ -950,9 +950,14 @@ Show answer
       });
     })(slide);
     var groups = [[]], count = function (g) { return g.reduce(function (sum, u) { return sum + u.lines; }, 0); };
-    units.forEach(function (u) {
+    units.forEach(function (u, i) {
       var group = groups[groups.length - 1];
-      if (count(group) > 3 && u.lines && count(group) + u.lines > MAX_LINES) {   /* three lines or fewer never stay alone */
+      /* each exercise box starts a new slide */
+      var exercise = u.el.closest(".exercise");
+      if (exercise && (!i || units[i - 1].el.closest(".exercise") !== exercise)) {
+        if (group.length) groups.push(group = []);
+        group.exercise = true;
+      } else if (count(group) > 3 && u.lines && count(group) + u.lines > MAX_LINES) {   /* three lines or fewer never stay alone */
         /* a minor heading, or a line that introduces what comes next, moves with it */
         var last = group[group.length - 1], carry = [];
         if (group.length > 1 && (last.el.matches("h3, h4") || (/:$/.test(text(last.el)) && last.lines + u.lines <= MAX_LINES))) carry.push(group.pop());
@@ -962,7 +967,7 @@ Show answer
     });
     /* don't leave a line or two alone at the end */
     var end = groups[groups.length - 1], before = groups[groups.length - 2];
-    if (before && before.length > 1 && count(end) < 3 && count(end) + before[before.length - 1].lines <= MAX_LINES) end.unshift(before.pop());
+    if (before && before.length > 1 && !end.exercise && count(end) < 3 && count(end) + before[before.length - 1].lines <= MAX_LINES) end.unshift(before.pop());
     return groups.map(function (group) {
       var shown = group.map(function (u) { return u.el; });
       return units.map(function (u) { return u.el; }).filter(function (el) { return shown.indexOf(el) < 0; })

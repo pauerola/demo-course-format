@@ -707,7 +707,7 @@ x^{\prime} = \frac{x - \mu}{\sigma}
 <section id="the-data" class="level2" data-number="46.2">
 <h2 data-number="46.2" class="anchored" data-anchor-id="the-data"><span class="header-section-number">46.2</span> The data</h2>
 <p>We use the <a href="https://scikit-learn.org/stable/datasets/toy_dataset.html#wine-dataset">wine dataset</a>: chemical measurements of 178 wines from three grape varieties (classes 0, 1 and 2). Our goal is to predict the variety from the measurements.</p>
-<div id="ee8fdd4a" class="cell" data-execution_count="1">
+<div id="ee8fdd4a" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.datasets <span class="im">import</span> load_wine</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>X, y <span class="op">=</span> load_wine(as_frame<span class="op">=</span><span class="va">True</span>, return_X_y<span class="op">=</span><span class="va">True</span>)</span>
@@ -851,7 +851,7 @@ Show answer
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="1c31ccfd" class="cell" data-execution_count="2">
+<div id="1c31ccfd" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>X.describe().loc[[<span class="st">"mean"</span>, <span class="st">"std"</span>, <span class="st">"min"</span>, <span class="st">"max"</span>]].<span class="bu">round</span>(<span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
 <div>
@@ -948,7 +948,7 @@ Show answer
 </div>
 </div>
 <p><code>hue</code> and <code>nonflavanoid_phenols</code> are below 2, while <code>proline</code> goes up to almost 1700: a difference of three orders of magnitude.</p>
-<div id="c426f483" class="cell" data-execution_count="3">
+<div id="c426f483" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(data<span class="op">=</span>X, x<span class="op">=</span><span class="st">"alcohol"</span>, y<span class="op">=</span><span class="st">"proline"</span>, hue<span class="op">=</span>y, palette<span class="op">=</span><span class="st">"Dark2"</span>)<span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -994,7 +994,7 @@ Show answer
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="4317dd66" class="cell" data-execution_count="4">
+<div id="4317dd66" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.inspection <span class="im">import</span> DecisionBoundaryDisplay</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.neighbors <span class="im">import</span> KNeighborsClassifier</span>
@@ -1052,7 +1052,7 @@ Show answer
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="5ca8cd87" class="cell" data-execution_count="5">
+<div id="5ca8cd87" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.pipeline <span class="im">import</span> make_pipeline</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> StandardScaler</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1106,7 +1106,7 @@ Show answer
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="c417e402" class="cell" data-execution_count="6">
+<div id="c417e402" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>train_X, test_X, train_y, test_y <span class="op">=</span> train_test_split(X, y, random_state<span class="op">=</span><span class="dv">42</span>)</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>unscaled_all <span class="op">=</span> KNeighborsClassifier().fit(train_X, train_y)</span>
@@ -1152,7 +1152,7 @@ Show answer
 </div>
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="18b36deb" class="cell" data-execution_count="7">
+<div id="18b36deb" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
@@ -1176,7 +1176,7 @@ Show answer
 </div>
 </div>
 <p>The first two components explain about 55% of the variance, and five components are needed to reach 80%.</p>
-<div id="9b2ac356" class="cell" data-execution_count="8">
+<div id="9b2ac356" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>X_pca <span class="op">=</span> pd.DataFrame(PCA(n_components<span class="op">=</span><span class="dv">2</span>).fit_transform(X_scaled), columns<span class="op">=</span>[<span class="st">"PC1"</span>, <span class="st">"PC2"</span>])</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>sns.scatterplot(data<span class="op">=</span>X_pca, x<span class="op">=</span><span class="st">"PC1"</span>, y<span class="op">=</span><span class="st">"PC2"</span>, hue<span class="op">=</span>y, palette<span class="op">=</span><span class="st">"Dark2"</span>)<span class="op">;</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display">
@@ -1220,7 +1220,7 @@ Show answer
 </div>
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="9a2c6a41" class="cell" data-execution_count="9">
+<div id="9a2c6a41" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>scaled_pca_knn <span class="op">=</span> make_pipeline(StandardScaler(), PCA(n_components<span class="op">=</span><span class="dv">2</span>), KNeighborsClassifier())</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>scaled_pca_knn.fit(train_X, train_y)</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Scaling + PCA (2) + kNN: </span><span class="sc">{</span>scaled_pca_knn<span class="sc">.</span>score(test_X, test_y)<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -1228,7 +1228,7 @@ Show answer
 <pre><code>Scaling + PCA (2) + kNN: 0.98</code></pre>
 </div>
 </div>
-<div id="4c61f77f" class="cell" data-execution_count="10">
+<div id="4c61f77f" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> GridSearchCV</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>search <span class="op">=</span> GridSearchCV(</span>
@@ -1292,7 +1292,7 @@ Show answer
 </div>
 <div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div id="de7c94df" class="cell" data-execution_count="11">
+<div id="de7c94df" class="cell" data-execution_count="12">
 <div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.datasets <span class="im">import</span> load_iris</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> MinMaxScaler</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1484,9 +1484,14 @@ Key points
       });
     })(slide);
     var groups = [[]], count = function (g) { return g.reduce(function (sum, u) { return sum + u.lines; }, 0); };
-    units.forEach(function (u) {
+    units.forEach(function (u, i) {
       var group = groups[groups.length - 1];
-      if (count(group) > 3 && u.lines && count(group) + u.lines > MAX_LINES) {   /* three lines or fewer never stay alone */
+      /* each exercise box starts a new slide */
+      var exercise = u.el.closest(".exercise");
+      if (exercise && (!i || units[i - 1].el.closest(".exercise") !== exercise)) {
+        if (group.length) groups.push(group = []);
+        group.exercise = true;
+      } else if (count(group) > 3 && u.lines && count(group) + u.lines > MAX_LINES) {   /* three lines or fewer never stay alone */
         /* a minor heading, or a line that introduces what comes next, moves with it */
         var last = group[group.length - 1], carry = [];
         if (group.length > 1 && (last.el.matches("h3, h4") || (/:$/.test(text(last.el)) && last.lines + u.lines <= MAX_LINES))) carry.push(group.pop());
@@ -1496,7 +1501,7 @@ Key points
     });
     /* don't leave a line or two alone at the end */
     var end = groups[groups.length - 1], before = groups[groups.length - 2];
-    if (before && before.length > 1 && count(end) < 3 && count(end) + before[before.length - 1].lines <= MAX_LINES) end.unshift(before.pop());
+    if (before && before.length > 1 && !end.exercise && count(end) < 3 && count(end) + before[before.length - 1].lines <= MAX_LINES) end.unshift(before.pop());
     return groups.map(function (group) {
       var shown = group.map(function (u) { return u.el; });
       return units.map(function (u) { return u.el; }).filter(function (el) { return shown.indexOf(el) < 0; })

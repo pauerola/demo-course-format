@@ -652,7 +652,7 @@ Show answer
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>There’s some help with the answers to some parts of this exercise here.</p>
-<div id="34daba5f" class="cell" data-execution_count="1">
+<div id="34daba5f" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>titanic <span class="op">=</span> pd.read_csv(<span class="st">"./data/titanic.csv"</span>)</span>
@@ -842,18 +842,18 @@ Show answer
 </div>
 <p><strong>Summarising</strong></p>
 <p><strong>Find the average age of all people on board</strong></p>
-<div id="cea22f99" class="cell" data-execution_count="2">
+<div id="cea22f99" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>titanic[<span class="st">"age"</span>].mean()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
 <pre><code>np.float64(30.436734693877504)</code></pre>
 </div>
 </div>
 <p><strong>Use a filter to select only the males</strong></p>
-<div id="df9471fb" class="cell" data-execution_count="3">
+<div id="df9471fb" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>all_males <span class="op">=</span> titanic[titanic[<span class="st">"gender"</span>] <span class="op">==</span> <span class="st">"male"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p><strong>Find the average age of the males on board</strong></p>
-<div id="b94f847f" class="cell" data-execution_count="4">
+<div id="b94f847f" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>all_males[<span class="st">"age"</span>].mean()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <pre><code>np.float64(30.83231351981346)</code></pre>
@@ -861,7 +861,7 @@ Show answer
 </div>
 <p><strong>Filtering</strong></p>
 <p><strong>Select on the people in 3<sup>rd</sup> class</strong></p>
-<div id="ddc0341b" class="cell" data-execution_count="5">
+<div id="ddc0341b" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>titanic[titanic[<span class="st">"class"</span>] <span class="op">==</span> <span class="st">"3rd"</span>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
 <div>
@@ -1048,7 +1048,7 @@ Show answer
 </div>
 <p><strong>Select just the passengers</strong></p>
 <p>One way is to combine together multiple selectors with <code>|</code>:</p>
-<div id="3bf841e9" class="cell" data-execution_count="6">
+<div id="3bf841e9" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>passengers <span class="op">=</span> titanic[</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    (titanic[<span class="st">"class"</span>] <span class="op">==</span> <span class="st">"1st"</span>) <span class="op">|</span> </span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    (titanic[<span class="st">"class"</span>] <span class="op">==</span> <span class="st">"2nd"</span>) <span class="op">|</span> </span>
@@ -1056,13 +1056,13 @@ Show answer
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>However, it is also possible to use the <code>isin</code> method to select from a list of matching options:</p>
-<div id="6a7f1002" class="cell" data-execution_count="7">
+<div id="6a7f1002" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>passengers <span class="op">=</span> titanic[titanic[<span class="st">"class"</span>].isin([<span class="st">"1st"</span>, <span class="st">"2nd"</span>, <span class="st">"3rd"</span>])]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p><strong>Plotting</strong></p>
 <p><strong>Plot the distribution of ages for males and females</strong></p>
 <p>Using <code>displot</code> with <code>age</code> as the main variable shows the distribution. You can overlay the two genders using <code>hue="gender"</code>. To simplify the view, you can set <code>kind="kde"</code>. Since KDE mode smooths the data, you can also set a cutoff of 0 to avoid it showing negative ages:</p>
-<div id="09238fd5" class="cell" data-execution_count="8">
+<div id="09238fd5" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>sns.displot(</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>passengers,</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"age"</span>,</span>
@@ -1080,7 +1080,7 @@ Show answer
 </div>
 <p><strong>How does this differ by class?</strong></p>
 <p>All that has changed from the last plot is adding in the split by <code>class</code> over multiple columns:</p>
-<div id="42bf0b47" class="cell" data-execution_count="9">
+<div id="42bf0b47" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>sns.displot(</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    data<span class="op">=</span>passengers,</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="st">"age"</span>,</span>
@@ -1100,7 +1100,7 @@ Show answer
 </div>
 <p><strong>Combining</strong></p>
 <p>To reduce the duplication of effort here, I create a function which, given a set of data, calculated the survived fraction within. This is then called three times, once for each class:</p>
-<div id="8614b9b9" class="cell" data-execution_count="10">
+<div id="8614b9b9" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> survived_ratio(df):</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    yes <span class="op">=</span> df[df[<span class="st">"survived"</span>] <span class="op">==</span> <span class="st">"yes"</span>]</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">len</span>(yes) <span class="op">/</span> <span class="bu">len</span>(df)</span>
@@ -1266,9 +1266,14 @@ Show answer
       });
     })(slide);
     var groups = [[]], count = function (g) { return g.reduce(function (sum, u) { return sum + u.lines; }, 0); };
-    units.forEach(function (u) {
+    units.forEach(function (u, i) {
       var group = groups[groups.length - 1];
-      if (count(group) > 3 && u.lines && count(group) + u.lines > MAX_LINES) {   /* three lines or fewer never stay alone */
+      /* each exercise box starts a new slide */
+      var exercise = u.el.closest(".exercise");
+      if (exercise && (!i || units[i - 1].el.closest(".exercise") !== exercise)) {
+        if (group.length) groups.push(group = []);
+        group.exercise = true;
+      } else if (count(group) > 3 && u.lines && count(group) + u.lines > MAX_LINES) {   /* three lines or fewer never stay alone */
         /* a minor heading, or a line that introduces what comes next, moves with it */
         var last = group[group.length - 1], carry = [];
         if (group.length > 1 && (last.el.matches("h3, h4") || (/:$/.test(text(last.el)) && last.lines + u.lines <= MAX_LINES))) carry.push(group.pop());
@@ -1278,7 +1283,7 @@ Show answer
     });
     /* don't leave a line or two alone at the end */
     var end = groups[groups.length - 1], before = groups[groups.length - 2];
-    if (before && before.length > 1 && count(end) < 3 && count(end) + before[before.length - 1].lines <= MAX_LINES) end.unshift(before.pop());
+    if (before && before.length > 1 && !end.exercise && count(end) < 3 && count(end) + before[before.length - 1].lines <= MAX_LINES) end.unshift(before.pop());
     return groups.map(function (group) {
       var shown = group.map(function (u) { return u.el; });
       return units.map(function (u) { return u.el; }).filter(function (el) { return shown.indexOf(el) < 0; })
